@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Formar a quien forma · Conferencia magistral</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/paper.css">
+<link rel="stylesheet" href="css/bloques.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="stage">
+  <div id="labels"></div>
+  <main id="deck">
+
+    <!-- 01 -->
+    <section class="slide shade-left" id="s-titulo" data-scene="torre" data-part="Conferencia magistral" data-steps="2">
+      <div class="title-block">
+        <div class="kicker">Conferencia magistral</div>
+        <div class="h1">Formar a<br>quien forma</div>
+        <div class="lead">Los desafíos de la formación docente en el nivel superior y el posgrado de México en la era de la inteligencia artificial</div>
+        <div class="speaker"><b>Prof. Emmanuel A. Merchán-Cruz</b><span>Vicerrector de Desarrollo Académico y Cooperación Internacional<br>Transport and Telecommunication Institute · Riga, Letonia</span></div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide" id="s-sala" data-scene="sala" data-part="Una pregunta para ustedes" data-steps="2">
+      <div class="col-left" style="top:110px;width:1700px">
+        <div class="kicker">Una pregunta para ustedes</div>
+        <div class="h2" style="margin-top:16px">¿Usó inteligencia artificial esta semana?</div>
+      </div>
+      <div class="src" data-step="1">SEP, ENIAG 2025, dossier de resultados, p. 10. Uso cotidiano: al menos una vez a la semana.</div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide" id="s-loro" data-scene="loro" data-part="Demostración en vivo" data-steps="5">
+      <div class="col-left" style="top:96px;width:1700px">
+        <div class="kicker">Demostración en vivo · sin internet</div>
+        <div class="h2" style="margin-top:16px;font-size:68px">Una máquina que solo leyó el guion de esta conferencia</div>
+        <div class="small" id="lm-stats" style="margin-top:12px">palabras leídas</div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:700px;width:520px" data-step="1" data-until="1">
+        <div class="body" id="lm-la">Después de «la»</div>
+        <div class="small" style="margin-top:10px">Contó qué palabra venía después, y dividió. Nada más.</div>
+      </div>
+      <div class="lm-bottom" data-step="2" data-until="3"><div class="small" id="lm-order">mira 1 palabra hacia atrás</div><div class="lm-line" id="lm-line">La</div></div>
+      <div class="card" style="position:absolute;left:96px;top:430px;width:1100px" data-step="4">
+        <div class="h3">Elige la siguiente palabra por probabilidad.</div>
+        <div class="lead" style="margin-top:14px">En ninguna parte de ese cálculo hay una casilla que diga <span class="em-cempa">«esto es verdad»</span>.</div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide" id="s-docentes" data-scene="tableros" data-part="México en datos" data-steps="2">
+      <div class="col-left" style="top:110px;width:1700px">
+        <div class="kicker">Ciclo escolar 2024-2025 · las medidas del problema</div>
+        <div class="h2" style="margin-top:18px;font-size:66px"><span class="em-cempa">469,811</span> docentes de educación superior</div>
+        <div class="small" style="margin-top:14px">Cada bloque, mil personas. Los dos tableros, a la misma escala. Quien trabaja en dos escuelas puede contarse dos veces.</div>
+      </div>
+      <div class="src">SEP, Programa de Ampliación de la Oferta de Educación Superior 2026-2030 (tablas 1, 2 y 13; Formato 911, 2024-2025). Doble conteo: SEP, SICE, según UnoTV.</div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide" id="s-eniag" data-scene="eniag" data-part="México en datos" data-steps="3">
+      <div class="col-left" style="top:120px;width:820px">
+        <div class="kicker">SEP · ENIAG 2025 · publicada el 15 abr 2026</div>
+        <div class="h2" style="margin-top:18px">Por primera vez, datos propios</div>
+        <div class="stats" data-step="1">
+          <div><span class="num-l em-jade">2,900</span><span>instituciones de educación superior</span></div>
+          <div><span class="num-l em-cempa">1,539,732</span><span>estudiantes</span></div>
+          <div><span class="num-l em-rosa">163,259</span><span>docentes</span></div>
+        </div>
+      </div>
+      <div class="card quote" style="position:absolute;left:96px;top:700px;width:900px" data-step="2">
+        <div class="lead">«Es el uso que la educación haga de ella lo que puede empobrecer o limitar su potencial.»</div>
+        <div class="small" style="margin-top:8px">SEP, ENIAG 2025. Conocen el término IA generativa: 95% de los docentes, 93% de los estudiantes.</div>
+      </div>
+      <div class="src">SEP, ENIAG 2025, pp. 2-9. Encuesta censal, no probabilística; en las IES particulares respondió el 5% de la matrícula. Cada punto es una institución.</div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide" id="s-espejo" data-scene="espejo" data-part="México en datos" data-steps="4">
+      <div class="col-left" style="top:120px;width:1700px">
+        <div class="kicker">El espejo</div>
+        <div class="h2" style="margin-top:16px">Usamos mucho, sabemos poco, sin reglas</div>
+      </div>
+      <div class="src">SEP, ENIAG 2025, dossier pp. 17, 22-24. Cursos: docentes de IES públicas. Normas: docentes 76.7% y estudiantes 75.3% de IES públicas no conocen ninguna.</div>
+    </section>
+
+    <!-- 07 -->
+        <section class="slide" id="s-desafios" data-scene="seis" data-part="Seis desafíos" data-steps="2">
+      <div class="col-left" style="top:110px;width:1700px">
+        <div class="kicker">Seis bloques de la misma construcción</div>
+        <div class="h2" style="margin-top:16px">Seis desafíos para la formación docente</div>
+      </div>
+      <div class="bomwrap" data-step="1">
+        <div class="small" style="margin-bottom:10px">Los seis bloques, de abajo hacia arriba</div>
+        <table class="bom two"><tr><th>Bloque</th><th>Desafío</th></tr>
+          <tr><td>1</td><td>Entender la máquina</td></tr>
+          <tr><td>2</td><td>Evaluar de otra manera</td></tr>
+          <tr><td>3</td><td>Aprender, no solo entregar</td></tr>
+          <tr><td>4</td><td>Cerrar brechas</td></tr>
+          <tr><td>5</td><td>Reglas claras</td></tr>
+          <tr><td>6</td><td>Formar a los formadores</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide" id="s-palomita" data-scene="palomita" data-part="Desafío 1 · Entender la máquina" data-steps="4">
+      <div class="col-left" style="top:110px;width:1700px">
+        <div class="kicker">Desafío 1 · Entender la máquina</div>
+        <div class="h2" style="margin-top:16px">Produce lo probable, no lo verdadero</div>
+        <div class="small" style="margin-top:10px" data-step="1">21 primeros borradores escritos con IA, ejecutados con las mismas entradas · Arquitectura de Sistemas de Cómputo, TSI, octubre de 2026</div>
+      </div>
+      <div class="term" data-step="2">
+        <div class="term-bar"><i></i><i></i><i></i><span>mult_c_haiku_plain.c · entrada: 33 unos × 33 unos · final de la salida real</span></div>
+        <pre><span class="mut">Bit [position 32] = '1'</span>
+<span class="mut">  Sum: -12884901887 + -4294967296 = -17179869183</span>
+<span class="mut">║ Decimal: -17179869183</span>
+║ Verification: 8589934591 × 8589934591 = <span class="bad">-17179869183</span> <span class="tick">✓</span></pre>
+        <div class="term-right" id="pal-right">Correcto: <b>73,786,976,277,658,337,281</b><br><span class="small">La palomita se imprime siempre: el código no compara nada.</span></div>
+      </div>
+      <div class="src">Auditoría propia, 13 oct 2026: 21 borradores (15 convertidores de base, 6 multiplicadores binarios), un borrador por combinación de modelo, lenguaje y mensaje.</div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide" id="s-dato" data-scene="loro" data-part="Desafío 1 · Entender la máquina" data-steps="4">
+      <div class="col-left" style="top:96px;width:1700px">
+        <div class="kicker">Desafío 1 · Demostración en vivo</div>
+        <div class="h2" style="margin-top:14px">¿Verdadero o falso?</div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:300px;width:760px">
+        <div class="small">El principio que le doy a la máquina:</div>
+        <div class="lead" style="font-family:var(--serif);font-size:36px;margin-top:6px">«El 60 por ciento de los docentes…»</div>
+      </div>
+      <div class="dato" style="top:470px" data-step="1"><b>1</b><span class="lm-line" id="dato-a">…</span><span class="verdict ok" data-step="3">Verdadera · ENIAG 2025, p. 10</span></div>
+      <div class="dato" style="top:690px" data-step="2"><b>2</b><span class="lm-line" id="dato-b">…</span><span class="verdict" data-step="3">Falsa · la cifra real es 91% (ENIAG, p. 17)</span></div>
+      <div class="src">Modelo en vivo entrenado con este guion; el «60» lo da el ponente. SEP, ENIAG 2025, pp. 10 y 17.</div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" id="s-evaluacion" data-scene="evaluacion" data-part="Desafío 2 · Evaluar de otra manera" data-steps="3">
+      <div class="col-left" style="top:96px;width:1750px">
+        <div class="kicker">Desafío 2 · Evaluar de otra manera</div>
+        <div class="h2" style="margin-top:14px;font-size:58px"><span class="em-rosa">79%</span> de los estudiantes generó textos con IA en tres meses</div>
+        <div class="small" style="margin-top:10px">La SEP pregunta: ¿siguen siendo los textos el mejor referente para evaluar el aprendizaje?</div>
+      </div>
+      <div class="src"><span data-step="1">Colocación de las tareas: valoración del ponente. </span>SEP, ENIAG 2025, p. 12; Principios de acción, principio 5.</div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" id="s-detectores" data-scene="detectores" data-part="Desafío 2 · Evaluar de otra manera" data-steps="2">
+      <div class="col-left" style="top:110px;width:900px">
+        <div class="kicker">Desafío 2 · Evaluar de otra manera</div>
+        <div class="h2" style="margin-top:16px">Un detector puede acusar a un inocente</div>
+        <div class="body" style="margin-top:26px;width:700px">91 ensayos escritos por personas cuya lengua materna no es el inglés, revisados por 7 detectores de texto generado por IA.</div>
+        <div class="detstats" data-step="1">
+          <div><span class="num-l em-barro">61%</span><span>marcados como «IA», en promedio de los 7 detectores</span></div>
+          <div><span class="num-l em-cempa">97%</span><span>marcados por al menos uno</span></div>
+        </div>
+      </div>
+      <div class="src">Liang, Yuksekgonul, Mao, Wu y Zou, «GPT detectors are biased against non-native English writers», Patterns 4(7), 2023. Universidad de Stanford.</div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" id="s-taller" data-scene="taller" data-part="Desafío 2 · Evaluar de otra manera" data-steps="3">
+      <div class="col-left" style="top:96px;width:1000px">
+        <div class="kicker">Actividad · un minuto, con papel y lápiz</div>
+        <div class="h2" style="margin-top:14px;font-size:68px">Muevan una tarea en el mapa</div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:300px;width:820px">
+        <div class="small">La tarea de siempre</div>
+        <div class="lead" style="font-family:var(--serif);font-size:34px;margin-top:6px">Escribe la revisión de literatura de tu tema: cinco cuartillas, al menos quince referencias. Entrega el viernes.</div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:540px;width:820px" data-step="1" data-until="1">
+        <ol class="list qs"><li>¿Qué parte puede hacer la IA en lugar del estudiante?</li><li>¿Qué evidencia del proceso le pedirían?</li><li>¿Qué le preguntarían en una defensa de cinco minutos?</li></ol>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:540px;width:820px" data-step="2">
+        <div class="h3" style="font-size:32px;margin-bottom:8px">Una versión para comparar</div>
+        <ul class="list"><li><b class="em-barro">La IA puede:</b> casi todo, e inventar referencias que no existen</li><li><b class="em-cempa">Evidencia:</b> fichas de cinco artículos leídos, uno que contradiga tu postura, y la bitácora</li><li><b class="em-jade">Defensa:</b> ¿qué artículo cambió tu manera de ver el problema, y por qué?</li></ul>
+      </div>
+<svg class="dwg" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0">
+        <g data-step="0">
+        <circle class="ink" cx="1450" cy="600" r="250"/>
+        <path class="thin" d="M1450.0 378.0 L1450.0 350.0 M1474.7 365.3 L1476.1 351.4 M1499.1 369.2 L1502.0 355.5 M1522.9 375.6 L1527.3 362.2 M1546.0 384.4 L1551.7 371.6 M1561.0 407.7 L1575.0 383.5 M1588.7 409.1 L1596.9 397.7 M1607.9 424.6 L1617.3 414.2 M1625.4 442.1 L1635.8 432.7 M1640.9 461.3 L1652.3 453.1 M1642.3 489.0 L1666.5 475.0 M1665.6 504.0 L1678.4 498.3 M1674.4 527.1 L1687.8 522.7 M1680.8 550.9 L1694.5 548.0 M1684.7 575.3 L1698.6 573.9 M1672.0 600.0 L1700.0 600.0 M1684.7 624.7 L1698.6 626.1 M1680.8 649.1 L1694.5 652.0 M1674.4 672.9 L1687.8 677.3 M1665.6 696.0 L1678.4 701.7 M1642.3 711.0 L1666.5 725.0 M1640.9 738.7 L1652.3 746.9 M1625.4 757.9 L1635.8 767.3 M1607.9 775.4 L1617.3 785.8 M1588.7 790.9 L1596.9 802.3 M1561.0 792.3 L1575.0 816.5 M1546.0 815.6 L1551.7 828.4 M1522.9 824.4 L1527.3 837.8 M1499.1 830.8 L1502.0 844.5 M1474.7 834.7 L1476.1 848.6 M1450.0 822.0 L1450.0 850.0 M1425.3 834.7 L1423.9 848.6 M1400.9 830.8 L1398.0 844.5 M1377.1 824.4 L1372.7 837.8 M1354.0 815.6 L1348.3 828.4 M1339.0 792.3 L1325.0 816.5 M1311.3 790.9 L1303.1 802.3 M1292.1 775.4 L1282.7 785.8 M1274.6 757.9 L1264.2 767.3 M1259.1 738.7 L1247.7 746.9 M1257.7 711.0 L1233.5 725.0 M1234.4 696.0 L1221.6 701.7 M1225.6 672.9 L1212.2 677.3 M1219.2 649.1 L1205.5 652.0 M1215.3 624.7 L1201.4 626.1 M1228.0 600.0 L1200.0 600.0 M1215.3 575.3 L1201.4 573.9 M1219.2 550.9 L1205.5 548.0 M1225.6 527.1 L1212.2 522.7 M1234.4 504.0 L1221.6 498.3 M1257.7 489.0 L1233.5 475.0 M1259.1 461.3 L1247.7 453.1 M1274.6 442.1 L1264.2 432.7 M1292.1 424.6 L1282.7 414.2 M1311.3 409.1 L1303.1 397.7 M1339.0 407.7 L1325.0 383.5 M1354.0 384.4 L1348.3 371.6 M1377.1 375.6 L1372.7 362.2 M1400.9 369.2 L1398.0 355.5 M1425.3 365.3 L1423.9 351.4"/>
+        <text x="1450" y="456" font-size="24" text-anchor="middle">0</text>
+        <text x="1602" y="608" font-size="24" text-anchor="middle">15</text>
+        <text x="1450" y="760" font-size="24" text-anchor="middle">30</text>
+        <text x="1298" y="608" font-size="24" text-anchor="middle">45</text>
+        <circle id="taller-arc" cx="1450" cy="600" r="190" transform="rotate(-90 1450 600)" style="fill:none;stroke:#2f5496;stroke-width:10;stroke-dasharray:1194;stroke-dashoffset:1194"/>
+        <path id="taller-hand" class="ink" d="M1450 640 V385" style="stroke-width:4"/>
+        <circle cx="1450" cy="600" r="9" fill="#1f232b"/>
+        <text class="s" x="1450" y="890" font-size="24" text-anchor="middle">un minuto, en silencio</text>
+        </g>
+      </svg>
+      <div class="timer" id="taller-t" data-step="1" data-until="1">1:00</div>
+      <div class="src">Actividad y propuesta del ponente.</div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" id="s-rubrica" data-scene="papel" data-part="Desafío 2 · Evaluar de otra manera" data-steps="3">
+      <div class="col-left" style="top:96px;width:1700px">
+        <div class="kicker">Desafío 2 · Evaluar de otra manera</div>
+        <div class="h2" style="margin-top:14px">¿Cómo se califica una defensa de cinco minutos?</div>
+      </div>
+      <div class="card rub" data-step="1">
+        <table>
+          <tr><th></th><th>Insuficiente</th><th>Suficiente</th><th>Sólido</th></tr>
+          <tr><td class="crit"><span class="em-jade">1</span> Explica su proceso</td><td>No reconstruye lo que hizo</td><td>Describe los pasos</td><td>Explica por qué eligió cada paso</td></tr>
+          <tr><td class="crit"><span class="em-cempa">2</span> Distingue lo suyo de lo de la IA</td><td>No sabe qué aportó la IA</td><td>Dice qué aceptó y qué corrigió</td><td>Justifica cada corrección</td></tr>
+          <tr><td class="crit"><span class="em-rosa">3</span> Defiende con evidencia</td><td>Repite su texto</td><td>Cita una fuente</td><td>Responde a un contraejemplo</td></tr>
+        </table>
+      </div>
+      <div class="card count" data-step="2">
+        <div class="h3" style="font-size:34px">La cuenta, antes de prometer nada</div>
+        <div class="calc">5 min × 30 estudiantes = 150 min = <b class="em-cempa">2 h 30 min</b></div>
+        <div class="body" style="font-size:25px">En dos sesiones de clase, o en tríos: dos preguntan y uno defiende. A todos, nunca por sorteo.</div>
+      </div>
+      <div class="src">Propuesta del ponente.</div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide" id="s-bastani" data-scene="bastani" data-part="Desafío 3 · Aprender, no solo entregar" data-steps="4">
+      <div class="col-left" style="top:110px;width:1700px">
+        <div class="kicker">Desafío 3 · Casi 1,000 estudiantes de bachillerato · matemáticas</div>
+        <div class="h2" style="margin-top:16px;max-width:1250px">Con el chat se practica mejor <span data-step="2" style="display:inline-block">y <span class="em-barro">se aprende peor</span></span></div>
+      </div>
+      <div class="card note-r" style="top:190px;width:430px;right:96px" data-step="3"><div class="body">El tutor que da pistas y no respuestas ayuda en la práctica <b>sin cobrar factura</b> en el examen.</div></div>
+      <div class="cap-abs" style="left:96px;top:410px"><span class="em-cempa">■</span> práctica con IA &nbsp;&nbsp; <span class="em-jade">■</span> examen sin IA</div>
+      <div class="src">Bastani et al., «Generative AI without guardrails can harm learning», PNAS 122(26), 2025. Cambios frente al grupo sin acceso a la IA.</div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide" id="s-mejorar" data-scene="mejorar" data-part="Desafío 3 · Aprender, no solo entregar" data-steps="3">
+      <div class="col-left" style="top:96px;width:1700px">
+        <div class="kicker">Desafío 3 · Aprender, no solo entregar</div>
+        <div class="h2" style="margin-top:14px">¿Mejorar en qué?</div>
+        <div class="small" style="margin-top:10px" data-step="1">«¿Cómo ha cambiado tu desempeño académico desde que usas herramientas de IA generativa?» La SEP misma pregunta: ¿qué significa mejorar con IA?</div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:836px;width:1728px" data-step="2"><div class="body" style="font-size:28px"><b>Turquía:</b> <span class="em-cempa">+48%</span> en la práctica con IA, <span class="em-barro">−17%</span> en el examen sin ella. <b class="em-cempa">Desempeño sin aprendizaje.</b></div></div>
+      <div class="src">SEP, ENIAG 2025, dossier p. 14 · Bastani et al., PNAS 122(26), 2025.</div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide" id="s-escalera" data-scene="escalera" data-part="Desafío 3 · Aprender, no solo entregar" data-steps="3">
+      <div class="col-left" style="top:96px;width:900px">
+        <div class="kicker">Desafío 3 · Atrofia cognitiva</div>
+        <div class="h2" style="margin-top:14px">La escalera de la ayuda</div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:290px;width:700px">
+        <div class="h3" style="font-size:34px">Atrofia cognitiva</div>
+        <div class="body" style="margin-top:8px">La habilidad que no se usa se pierde, y nadie lo nota, porque el trabajo entregado sigue saliendo bien.</div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:555px;width:700px" data-step="1">
+        <div class="body">Arriba, el estudiante hace el esfuerzo que produce aprendizaje. Abajo, <b class="em-barro">solo entrega</b>.</div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:725px;width:700px" data-step="2">
+        <div class="body"><b class="em-jade">Misma tecnología, distinto peldaño.</b> Lo decide el diseño, y el diseño lo hace un docente formado.</div>
+      </div>
+      <div class="src">Merchán-Cruz, Aprendizaje Progresivo Aumentado con IA (2026), niveles de apoyo · Bastani et al., PNAS 2025 · Kestin, Miller et al., Scientific Reports 2025.</div>
+    </section>
+
+    <!-- 17 -->
+    <section class="slide" id="s-umbral" data-scene="umbral" data-part="Desafío 3 · Aprender, no solo entregar" data-steps="4">
+      <div class="col-left" style="top:96px;width:900px">
+        <div class="kicker">Desafío 3 · Competencias umbral</div>
+        <div class="h2" style="margin-top:14px">Tres preguntas para cualquier curso</div>
+      </div>
+      <div class="qstack">
+        <div class="card" data-step="1"><b class="em-anil">1</b> ¿Qué competencias umbral se desarrollan <b>a&nbsp;mano, sin IA</b>?</div>
+        <div class="card" data-step="2"><b class="em-rosa">2</b> ¿Dónde permite la IA <b>hacer más</b> de lo que se haría solo?</div>
+        <div class="card" data-step="2"><b class="em-jade">3</b> ¿Cómo se aprende a saber <b>cuándo ayuda y cuándo estorba</b>?</div>
+        <div class="lead em-cempa" style="margin-top:10px;font-family:var(--serif);font-size:38px" data-step="3">Hay una debajo de todas las demás.</div>
+      </div>
+      <div class="src">Merchán-Cruz, Aprendizaje Progresivo Aumentado con IA (2026), capítulo 1.</div>
+    </section>
+
+    <!-- 18 -->
+    <section class="slide" id="s-leer" data-scene="leer" data-part="Desafío 3 · Leer" data-steps="5">
+      <div class="col-left" style="top:96px;width:1300px">
+        <div class="kicker">La competencia umbral que más hay que cuidar</div>
+        <div class="h2" style="margin-top:14px;font-size:96px">Leer</div>
+      </div>
+      <div class="card quote" style="position:absolute;left:96px;top:300px;width:820px">
+        <div class="lead" style="font-size:32px">«Quien no ha desarrollado la comprensión lectora, ni el hábito de leer y comprender lo que lee, nunca podrá entender lo que un modelo de lenguaje le entrega.»</div>
+      </div>
+      <div class="readstats" data-step="1" data-until="2">
+        <div><span class="num-l em-jade">53%</span><span>de los estudiantes de 15 años alcanzó el nivel básico de lectura en PISA 2022 (OCDE: 74%). Hoy tienen 19 o 20 años.</span></div>
+        <div data-step="2"><span class="num-l em-cempa">1%</span><span>llegó al nivel 5: textos largos, hechos y opiniones a partir de pistas implícitas sobre la fuente.</span></div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:600px;width:820px" data-step="3" data-until="3">
+        <div class="body">Los jóvenes sí leen: casi <b>9 de cada 10</b> entre 12 y 24 años (INEGI, MOLEC 2026). Lo que falta es <b class="em-cempa">comprender</b>.</div>
+        <div class="small" style="margin-top:12px">MIT, estudio preliminar con 54 personas: quienes escribieron con ChatGPT tuvieron dificultad para citar con exactitud su propio ensayo.</div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:600px;width:820px" data-step="4">
+        <ul class="list" style="margin-top:0"><li>Leer la fuente antes de pedir el resumen, y comparar</li><li>Leer la respuesta de la IA con lápiz en mano</li><li>Comprensión lectora en todas las materias</li></ul>
+        <div class="lead em-cempa" style="margin-top:12px;font-family:var(--serif)">Todo docente es también docente de lectura.</div>
+      </div>
+      <div class="src">OCDE, PISA 2022, nota de país de México (5 dic 2023) · INEGI, MOLEC 2026, según N+ (18 nov 2026) · Kosmyna et al., arXiv:2506.08872 (2025), preprint.</div>
+    </section>
+
+    <!-- 19 -->
+    <section class="slide" id="s-brecha" data-scene="brecha" data-part="Desafío 4 · Cerrar brechas" data-steps="5">
+      <div class="col-left" style="top:96px;width:1700px">
+        <div class="kicker">Desafío 4 · Cerrar brechas</div>
+        <div class="h2" style="margin-top:14px">La IA multiplica lo que ya existe</div>
+      </div>
+      <div class="src">INEGI, ENDUTIH 2025 (boletín del 16 jun 2026) · SEP, ENIAG 2025, pp. 10-11.</div>
+    </section>
+
+    <!-- 20 -->
+    <section class="slide" id="s-normales" data-scene="normales" data-part="Desafío 4 · Quién forma a quien forma" data-steps="2">
+      <div class="col-left" style="top:96px;width:1700px">
+        <div class="kicker">Quién forma a quien forma</div>
+        <div class="h2" style="margin-top:14px;font-size:62px">Docentes con al menos un curso de IA generativa</div>
+        <div class="lead" style="margin-top:10px;font-size:32px" data-step="1"><b class="em-rosa">Normales públicas:</b> dos de cada tres docentes sin un solo curso de IA.</div>
+      </div>
+      <div class="src">SEP, ENIAG 2025, dossier p. 18. En las IES particulares y federales respondió el 5% de la matrícula.</div>
+    </section>
+
+    <!-- 21 -->
+    <section class="slide" id="s-reglas" data-scene="sala" data-part="Desafío 5 · Reglas claras" data-steps="3">
+      <div class="col-left" style="top:110px;width:1700px">
+        <div class="kicker">Desafío 5 · Reglas claras</div>
+        <div class="h2" style="margin-top:16px">¿Conoce un lineamiento de su institución sobre IA?</div>
+      </div>
+      <div class="card world" data-step="1" data-until="1">
+        <div class="kicker" style="font-size:19px">UNESCO · 2023</div>
+        <div class="num-l em-cempa" style="margin-top:10px">&lt; 10%</div>
+        <div class="body">de más de 450 escuelas y universidades del mundo tenía lineamientos formales sobre IA generativa.</div>
+      </div>
+      <div class="card principles" data-step="2">
+        <div class="kicker" style="font-size:19px">SEP · Diez principios de acción · abril 2026</div>
+        <ol>
+          <li class="hl">Reconocer que la IA ya está en las universidades</li>
+          <li class="hl">Establecer lineamientos institucionales claros</li>
+          <li class="hl">Formación docente y literacidad digital como prioridades nacionales</li>
+          <li>Transformar planes y programas de estudio</li>
+          <li class="hl">Repensar los modelos de evaluación</li>
+          <li>Garantizar la literacidad en IA de los estudiantes</li>
+          <li>Colaborar para reducir brechas de acceso, capacidades y gobernanza</li>
+          <li>Incorporar la perspectiva de género</li>
+          <li>Atender el bienestar estudiantil</li>
+          <li>Fortalecer las humanidades y las ciencias sociales</li>
+        </ol>
+      </div>
+      <div class="src">SEP, ENIAG 2025, p. 24 · «Principios de acción para un uso ético y crítico de la IAG en la educación superior mexicana», 15 abr 2026 (títulos abreviados).</div>
+    </section>
+
+    <!-- 22 -->
+    <section class="slide" id="s-unesco" data-scene="unesco" data-part="Desafío 6 · Formar a los formadores" data-steps="4">
+      <div class="col-left" style="top:96px;width:1700px">
+        <div class="kicker">Desafío 6 · Formar a los formadores</div>
+        <div class="h2" style="margin-top:14px">Competencias en IA para docentes</div>
+      </div>
+      <div class="src">UNESCO, AI competency framework for teachers, 2024: 15 competencias, 5 dimensiones, 3 niveles · SEP, ENIAG 2025, p. 22.</div>
+    </section>
+
+    <!-- 23 -->
+    <section class="slide" id="s-tiempo" data-scene="tiempo" data-part="Desafío 6 · Formar a los formadores" data-steps="4">
+      <div class="col-left" style="top:96px;width:860px">
+        <div class="kicker">Desafío 6 · Formar a los formadores</div>
+        <div class="h2" style="margin-top:14px">La IA también puede devolver tiempo</div>
+        <div class="small" style="margin-top:14px" data-step="1" data-until="1">Lo que más producen hoy los docentes con IA en México (SEP, ENIAG 2025).</div>
+        <div class="small" style="margin-top:14px" data-step="2">Inglaterra · experimento controlado · 259 docentes de ciencias de secundaria · la mitad con ChatGPT y una guía</div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:520px;width:800px" data-step="3">
+        <div class="small">Para qué la usaron</div>
+        <ul class="list"><li>crear preguntas y cuestionarios</li><li>buscar ideas de actividades</li><li>adaptar materiales a grupos concretos</li></ul>
+        <div class="calc" style="margin-top:14px">25 min × 16 semanas = <b class="em-jade">más de 6 horas</b> para formarse</div>
+      </div>
+      <div class="src">SEP, ENIAG 2025, p. 12 · Education Endowment Foundation, dic 2024 (evaluación de NFER): sin diferencia de calidad notable en una muestra revisada por un panel independiente, «con cautela».</div>
+    </section>
+
+    <!-- 24 -->
+    <section class="slide" id="s-cursos" data-scene="sueltos" data-part="Desafío 6 · Formar a los formadores" data-steps="3">
+      <div class="col-left" style="top:110px;width:900px">
+        <div class="kicker">Desafío 6 · Formar a los formadores</div>
+        <div class="h2" style="margin-top:16px"><span data-step="0" data-until="1">Un curso suelto no cambia una práctica</span></div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:330px;width:680px" data-step="2">
+        <div class="h3" style="font-size:40px">Formación construida sobre el trabajo real</div>
+        <ul class="list"><li>una evaluación propia que ya hay que aplicar</li><li>un colega que revisa</li><li>un semestre, no un fin de semana</li><li>evidencia de lo que cambió en el aula</li></ul>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:740px;width:680px" data-step="2"><div class="body"><b class="em-cempa">Posgrado:</b> la tesis. Un instructivo de la Universidad de Chile (junio de 2026) pide que toda tesis declare cómo se usó la IA.</div></div>
+      <svg class="dwg" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0">
+        <g data-step="0" data-until="0"><text class="s" x="1400" y="900" font-size="24" text-anchor="middle">un taller de un día, una plataforma, una constancia</text></g>
+        <g data-step="1" data-until="1"><text class="s" x="1400" y="900" font-size="24" text-anchor="middle">bloques sueltos: se toman, se aprueban y se olvidan</text></g>
+        <g data-step="2"><text class="s" x="1400" y="900" font-size="24" text-anchor="middle">construidos sobre el trabajo real, durante un semestre</text></g>
+      </svg>
+      <div class="src" style="max-width:820px">Universidad de Chile, Instructivo 17-2026, lineamientos para el uso transparente de IA en las tesis (junio de 2026). SEP, ENIAG 2025, p. 18.</div>
+    </section>
+
+    <!-- 25 -->
+    <section class="slide" id="s-ruta" data-scene="etapas" data-part="Propuesta" data-steps="4">
+      <div class="col-left" style="top:110px;width:1000px">
+        <div class="kicker">Propuesta</div>
+        <div class="h2" style="margin-top:16px">Una ruta, no un curso</div>
+      </div>
+      <div class="card stagecard" data-step="1" data-until="1"><div class="h3"><span class="em-rosa">1</span> · Consultora</div><div class="body">Explica, propone, pregunta. No entrega nada que se califique. El docente arma a mano su caso de prueba.</div></div>
+      <div class="card stagecard" data-step="2" data-until="2"><div class="h3"><span class="em-rosa">2</span> · Asistente</div><div class="body">Rediseño de una evaluación. La IA redacta borradores con instrucciones precisas; el docente valida cada uno.</div></div>
+      <div class="card stagecard" data-step="3"><div class="h3"><span class="em-rosa">3</span> · Co-desarrolladora</div><div class="body">Rediseño del curso completo, con registro de cada decisión, presentado ante colegas. Quien termina, forma a otros.</div></div>
+      <svg class="dwg" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0">
+        <g data-step="1"><text class="s" x="1095" y="728" font-size="23" text-anchor="middle">1 · Consultora</text></g>
+        <g data-step="2"><text class="s" x="1385" y="728" font-size="23" text-anchor="middle">2 · Asistente</text></g>
+        <g data-step="3"><text class="s" x="1675" y="728" font-size="23" text-anchor="middle">3 · Co-desarrolladora</text></g>
+        <rect data-step="1" data-until="1" x="952" y="322" width="286" height="376" rx="8" style="fill:none;stroke:#2f5496;stroke-width:3"/>
+        <rect data-step="2" data-until="2" x="1242" y="322" width="286" height="376" rx="8" style="fill:none;stroke:#2f5496;stroke-width:3"/>
+        <rect data-step="3" data-until="3" x="1532" y="322" width="286" height="376" rx="8" style="fill:none;stroke:#2f5496;stroke-width:3"/>
+        <text class="s" x="960" y="830" font-size="22" data-step="1"><tspan fill="#1f232b">gris: lo hace el docente</tspan><tspan dx="30" fill="#2f5496">azul: lo hace la IA</tspan></text>
+      </svg>
+      <div class="src">Merchán-Cruz, «Aprendizaje Progresivo Aumentado con IA» (2026): etapas Fundamentos, Aplicación e Integración, adaptadas a la formación docente.</div>
+    </section>
+
+    <!-- 26 -->
+    <section class="slide" id="s-consultor" data-scene="consultor" data-part="Propuesta" data-steps="4">
+      <div class="col-left" style="top:96px;width:1000px">
+        <div class="kicker">Para empezar la primera etapa</div>
+        <div class="h2" style="margin-top:14px">El consultor PAAL</div>
+      </div>
+      <div class="lead" style="position:absolute;left:96px;top:330px;width:820px" data-step="0" data-until="0">Construido a partir del libro. Lleva al docente por siete tareas, del análisis de su curso a un plan para transformarlo.</div>
+      <div class="chat" data-step="1" data-until="1">
+        <div class="bub me">Doy Seminario de Tesis I en una maestría en Educación en México, con grupos de 20 estudiantes. Muchos entregan la revisión de literatura hecha con ChatGPT, con referencias que no existen, y no sé cómo evaluarla. Los temas del semestre son: planteamiento del problema, pregunta de investigación, revisión de literatura, marco teórico y diseño metodológico. Por favor, respóndeme en español.</div>
+      </div>
+      <div class="chat" data-step="2" data-until="2">
+        <div class="bub me">Doy Seminario de Tesis I en una maestría en Educación […] Por favor, respóndeme en español.</div>
+        <div class="bub ai"><div class="ai-h">[…] COMPETENCIAS UMBRAL (se construyen SIN IA primero)</div><p>[…] <b>Búsqueda y verificación documental real</b><br>Las referencias inexistentes demuestran que el estudiante no sabe cómo localizar, filtrar y validar fuentes […]. Si no domina esto, no puede detectar alucinaciones ni evaluar la calidad de lo que la IA le devuelve.</p><p><b>Lectura crítica y síntesis de argumentos</b><br>La revisión de literatura no es un catálogo: es un argumento sobre qué se sabe, qué no se sabe y por qué tu estudio importa. […]</p><p>[…] ¿Quieres ajustar alguna competencia umbral u oportunidad antes de pasar a la Tarea 2 (Gramática Retórica)?</p></div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:300px;width:900px" data-step="3">
+        <div class="body"><b class="em-jade">Gratuito para quien enseña.</b> Mejor desde una computadora.</div>
+        <div class="body" style="margin-top:12px">Al empezar, elijan <b>OpenRouter</b>: cuenta y clave gratuitas en openrouter.ai; alcanza para una consulta completa al día. La pantalla está en inglés; escríbanle en español y pídanle que responda en español.</div>
+        <div class="url">eamcmx.github.io/ProgressiveAI_workshop</div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:700px;width:900px" data-step="3">
+        <div class="small">El marco completo está en el libro, ya en español</div>
+        <div class="h3" style="font-size:32px;margin-top:6px">Aprendizaje Progresivo Aumentado con IA</div>
+        <div class="body" style="margin-top:6px">En Amazon México.</div>
+      </div>
+      <div class="src">Consulta real en la edición de taller del consultor PAAL (OpenRouter, 29 nov 2026), copiada tal cual; […] marca lo omitido.</div>
+    </section>
+
+    <!-- 27 -->
+    <section class="slide" id="s-oficio" data-scene="papel" data-part="Propuesta" data-steps="4">
+      <div class="col-left" style="top:96px;width:900px">
+        <div class="kicker">Propuesta</div>
+        <div class="h2" style="margin-top:14px">Tres reglas del oficio</div>
+      </div>
+      <div class="rules">
+        <div class="card" data-step="1"><div class="h3" style="font-size:34px"><span class="em-jade">1</span> · Comprobar con la realidad</div><div class="body" style="font-size:25px">Ninguna sugerencia de la IA se acepta sin una verificación empírica o lógica.</div></div>
+        <div class="card" data-step="2"><div class="h3" style="font-size:34px"><span class="em-cempa">2</span> · La bitácora</div>
+          <div class="logrows"><span>Nuestro diálogo</span><span>Mis decisiones</span><span>Cómo lo comprobé</span><span>Qué haría mejor</span></div></div>
+        <div class="card" data-step="3"><div class="h3" style="font-size:34px"><span class="em-rosa">3</span> · El ritmo</div><div class="body" style="font-size:25px"><span class="sw anil"></span> sin IA &nbsp; <span class="sw rosa"></span> con IA. Después de cada par: ¿qué fue más difícil sin la IA?</div></div>
+      </div>
+      <svg class="dwg" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0">
+        <g data-step="3">
+        <text class="s" x="950" y="460" font-size="24">Un semestre de 16 semanas, un bloque por semana</text>
+        <rect x="950" y="520" width="52" height="70" style="fill:#3a3f48;stroke:#f3efe6;stroke-width:3"/><rect x="960" y="509" width="13" height="13" style="fill:#3a3f48"/><rect x="979" y="509" width="13" height="13" style="fill:#3a3f48"/>
+        <text x="976" y="500" font-size="18" text-anchor="middle">1</text>
+        <rect x="1002" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/><rect x="1012" y="509" width="13" height="13" style="fill:#2f5496"/><rect x="1031" y="509" width="13" height="13" style="fill:#2f5496"/>
+        <text x="1028" y="500" font-size="18" text-anchor="middle">2</text>
+        <rect x="1054" y="520" width="52" height="70" style="fill:#3a3f48;stroke:#f3efe6;stroke-width:3"/><rect x="1064" y="509" width="13" height="13" style="fill:#3a3f48"/><rect x="1083" y="509" width="13" height="13" style="fill:#3a3f48"/>
+        <text x="1080" y="500" font-size="18" text-anchor="middle">3</text>
+        <rect x="1106" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/><rect x="1116" y="509" width="13" height="13" style="fill:#2f5496"/><rect x="1135" y="509" width="13" height="13" style="fill:#2f5496"/>
+        <text x="1132" y="500" font-size="18" text-anchor="middle">4</text>
+        <rect x="1158" y="520" width="52" height="70" style="fill:#3a3f48;stroke:#f3efe6;stroke-width:3"/><rect x="1168" y="509" width="13" height="13" style="fill:#3a3f48"/><rect x="1187" y="509" width="13" height="13" style="fill:#3a3f48"/>
+        <text x="1184" y="500" font-size="18" text-anchor="middle">5</text>
+        <rect x="1210" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/><rect x="1220" y="509" width="13" height="13" style="fill:#2f5496"/><rect x="1239" y="509" width="13" height="13" style="fill:#2f5496"/>
+        <text x="1236" y="500" font-size="18" text-anchor="middle">6</text>
+        <rect x="1262" y="520" width="52" height="70" style="fill:#3a3f48;stroke:#f3efe6;stroke-width:3"/><rect x="1272" y="509" width="13" height="13" style="fill:#3a3f48"/><rect x="1291" y="509" width="13" height="13" style="fill:#3a3f48"/>
+        <text x="1288" y="500" font-size="18" text-anchor="middle">7</text>
+        <rect x="1314" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/><rect x="1324" y="509" width="13" height="13" style="fill:#2f5496"/><rect x="1343" y="509" width="13" height="13" style="fill:#2f5496"/>
+        <text x="1340" y="500" font-size="18" text-anchor="middle">8</text>
+        <rect x="1366" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/><rect x="1376" y="509" width="13" height="13" style="fill:#2f5496"/><rect x="1395" y="509" width="13" height="13" style="fill:#2f5496"/>
+        <text x="1392" y="500" font-size="18" text-anchor="middle">9</text>
+        <rect x="1418" y="520" width="52" height="70" style="fill:#3a3f48;stroke:#f3efe6;stroke-width:3"/><rect x="1428" y="509" width="13" height="13" style="fill:#3a3f48"/><rect x="1447" y="509" width="13" height="13" style="fill:#3a3f48"/>
+        <text x="1444" y="500" font-size="18" text-anchor="middle">10</text>
+        <rect x="1470" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/><rect x="1480" y="509" width="13" height="13" style="fill:#2f5496"/><rect x="1499" y="509" width="13" height="13" style="fill:#2f5496"/>
+        <text x="1496" y="500" font-size="18" text-anchor="middle">11</text>
+        <rect x="1522" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/><rect x="1532" y="509" width="13" height="13" style="fill:#2f5496"/><rect x="1551" y="509" width="13" height="13" style="fill:#2f5496"/>
+        <text x="1548" y="500" font-size="18" text-anchor="middle">12</text>
+        <rect x="1574" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/><rect x="1584" y="509" width="13" height="13" style="fill:#2f5496"/><rect x="1603" y="509" width="13" height="13" style="fill:#2f5496"/>
+        <text x="1600" y="500" font-size="18" text-anchor="middle">13</text>
+        <rect x="1626" y="520" width="52" height="70" style="fill:#3a3f48;stroke:#f3efe6;stroke-width:3"/><rect x="1636" y="509" width="13" height="13" style="fill:#3a3f48"/><rect x="1655" y="509" width="13" height="13" style="fill:#3a3f48"/>
+        <text x="1652" y="500" font-size="18" text-anchor="middle">14</text>
+        <rect x="1678" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/><rect x="1688" y="509" width="13" height="13" style="fill:#2f5496"/><rect x="1707" y="509" width="13" height="13" style="fill:#2f5496"/>
+        <text x="1704" y="500" font-size="18" text-anchor="middle">15</text>
+        <rect x="1730" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/><rect x="1740" y="509" width="13" height="13" style="fill:#2f5496"/><rect x="1759" y="509" width="13" height="13" style="fill:#2f5496"/>
+        <text x="1756" y="500" font-size="18" text-anchor="middle">16</text>
+        <path class="thin" d="M954 606 v12 H1206 v-12"/>
+        <text class="s" x="1080" y="646" font-size="20" text-anchor="middle">Etapa 1 · 3 de 5 sin IA</text>
+        <path class="thin" d="M1214 606 v12 H1518 v-12"/>
+        <text class="s" x="1366" y="646" font-size="20" text-anchor="middle">Etapa 2 · 2 de 6</text>
+        <path class="thin" d="M1526 606 v12 H1778 v-12"/>
+        <text class="s" x="1652" y="646" font-size="20" text-anchor="middle">Etapa 3 · 1 de 5</text>
+        </g>
+      </svg>
+      <div class="src" style="max-width:860px">Merchán-Cruz (2026): comprobación con la realidad, rendición de cuentas y ritmo alterno. Semestre de 16 semanas: 3 de 5, 2 de 6 y 1 de 5 semanas sin IA por etapa.</div>
+    </section>
+
+    <!-- 28 -->
+    <section class="slide" id="s-docente" data-scene="docente" data-part="Lo central" data-steps="4">
+      <div class="col-left" style="top:96px;width:1000px">
+        <div class="kicker">Lo central</div>
+        <div class="h2" style="margin-top:14px">La labor docente, hoy más relevante que nunca</div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:390px;width:820px" data-step="1"><div class="body">La experiencia que solo dan los años, con el conocimiento experto de su materia.</div></div>
+      <div class="card" style="position:absolute;left:96px;top:540px;width:820px" data-step="2"><div class="body">Solo el docente sabe qué competencias deben dominarse <b class="em-cempa">antes que cualquier otra cosa</b>.</div></div>
+      <div class="card" style="position:absolute;left:96px;top:690px;width:820px" data-step="3"><div class="body">Y solo él o ella puede encontrar cómo <b class="em-cempa">potenciar a sus estudiantes con la IA</b>.</div></div>
+      <div class="lead" style="position:absolute;left:96px;top:860px;width:820px" data-step="3">En su materia, nadie puede decidir eso por usted.</div>
+    </section>
+
+    <section class="slide" id="s-lunes" data-scene="papel" data-part="El lunes" data-steps="4">
+      <div class="col-left" style="top:96px;width:1700px">
+        <div class="kicker">Sin esperar a nadie</div>
+        <div class="h2" style="margin-top:14px">Lo que cada quien puede hacer el lunes</div>
+      </div>
+      <div class="cols3">
+        <div class="card" data-step="1"><div class="h3 em-jade" style="font-size:38px">Si da clase</div><ul class="list"><li>Haga usted la tarea con IA antes de dejarla</li><li>Agregue una defensa oral o una bitácora</li><li>Diga por escrito si se permite la IA y para qué</li><li>Lea con ellos: que marquen lo que no entienden o no pueden comprobar</li></ul></div>
+        <div class="card" data-step="2"><div class="h3 em-cempa" style="font-size:38px">Si forma docentes</div><ul class="list"><li>Una ruta de un semestre en tres etapas</li><li>El trabajo real como materia prima</li><li>Colegas por disciplina; la bitácora como evidencia</li></ul></div>
+        <div class="card" data-step="3"><div class="h3 em-rosa" style="font-size:38px">Si dirige</div><ul class="list"><li>Lineamientos con docentes y estudiantes, revisados cada año</li><li>Horas reconocidas para formarse, también por horas</li><li>Empezar por quienes forman</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 29 -->
+    <section class="slide shade-left" id="s-tejido" data-scene="torre" data-part="Cierre" data-steps="2">
+      <div class="close-block" data-step="1">
+        <div class="h2" style="font-size:76px">Todo empieza por una base puesta a mano,</div>
+        <div class="h2 em-cempa" style="font-size:76px;margin-top:6px">y con alguien que sabe qué va primero.</div>
+      </div>
+    </section>
+
+    <!-- 30 -->
+    <section class="slide shade-left" id="s-preguntas" data-scene="torre" data-part="Preguntas">
+      <div class="title-block" style="top:300px">
+        <div class="kicker">Gracias</div>
+        <div class="h1" style="font-size:132px">Preguntas</div>
+        <div class="speaker"><b>Prof. Emmanuel A. Merchán-Cruz</b><span>Transport and Telecommunication Institute · Riga, Letonia<br>Aprendizaje Progresivo Aumentado con IA (2026)</span></div>
+      </div>
+      <div class="qrs">
+        <div class="qr"><div class="qr-img"><svg viewBox="0 0 246 246" class="segno"><g transform="scale(6)"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#0b0920" d="M4 4.5h7m2 0h4m1 0h1m1 0h1m1 0h2m2 0h2m2 0h7m-33 1h1m5 0h1m2 0h3m3 0h2m1 0h1m2 0h1m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m3 0h1m2 0h1m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h4m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m2 0h2m3 0h1m1 0h1m1 0h1m4 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h2m4 0h1m1 0h4m1 0h2m-25 1h1m1 0h5m5 0h3m2 0h1m1 0h1m4 0h1m1 0h5m-31 1h1m2 0h3m1 0h1m1 0h5m2 0h5m2 0h1m2 0h2m1 0h2m1 0h1m-33 1h4m2 0h12m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m-32 1h1m1 0h1m1 0h1m3 0h1m2 0h3m2 0h3m1 0h7m1 0h5m-32 1h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m3 0h1m-23 1h1m1 0h1m1 0h1m3 0h1m1 0h2m3 0h2m1 0h2m4 0h2m-31 1h6m3 0h6m1 0h1m1 0h1m1 0h1m2 0h2m2 0h3m-25 1h2m1 0h1m1 0h1m1 0h2m5 0h1m1 0h8m-31 1h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h4m1 0h3m2 0h1m-33 1h1m3 0h1m2 0h2m1 0h4m2 0h1m1 0h4m1 0h1m2 0h2m1 0h4m-33 1h3m3 0h1m3 0h2m1 0h3m2 0h1m2 0h1m3 0h1m1 0h2m1 0h2m-31 1h1m2 0h2m3 0h1m1 0h1m1 0h2m6 0h1m3 0h8m-33 1h1m2 0h1m2 0h4m1 0h5m2 0h2m3 0h3m1 0h1m1 0h1m-30 1h2m1 0h3m1 0h2m1 0h2m3 0h3m2 0h2m1 0h1m2 0h1m2 0h2m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m5 0h1m-32 1h1m1 0h2m5 0h3m1 0h1m2 0h1m2 0h7m1 0h1m1 0h2m-31 1h1m1 0h5m3 0h1m1 0h1m1 0h1m1 0h4m2 0h1m1 0h5m-21 1h2m1 0h3m2 0h5m3 0h1m3 0h1m1 0h3m-33 1h7m2 0h1m1 0h1m1 0h3m1 0h1m4 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h5m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m3 0h4m4 0h1m2 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m1 0h2m4 0h3m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h5m3 0h1m2 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m4 0h2m1 0h2m5 0h3m1 0h2m1 0h3m-31 1h7m1 0h1m3 0h1m2 0h2m3 0h1m1 0h6m2 0h2"/></g></svg></div><div class="qr-t">El consultor PAAL</div><div class="qr-s">desde una computadora</div></div>
+        <div class="qr"><div class="qr-img"><svg viewBox="0 0 222 222" class="segno"><g transform="scale(6)"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0b0920" d="M4 4.5h7m1 0h1m4 0h1m2 0h3m1 0h1m1 0h7m-29 1h1m5 0h1m3 0h3m4 0h1m1 0h1m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m4 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m2 0h2m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m4 0h1m2 0h1m2 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h4m2 0h7m-21 1h1m3 0h1m1 0h3m1 0h1m3 0h4m2 0h6m2 0h1m-27 1h3m2 0h2m2 0h1m1 0h1m1 0h1m1 0h1m4 0h7m-28 1h1m4 0h6m1 0h1m1 0h1m1 0h1m2 0h5m3 0h1m-29 1h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m2 0h1m1 0h2m1 0h2m-28 1h2m2 0h3m1 0h1m3 0h2m1 0h6m5 0h1m-28 1h1m1 0h4m3 0h1m3 0h2m1 0h3m3 0h1m1 0h5m-28 1h1m1 0h1m1 0h2m2 0h2m1 0h1m2 0h1m2 0h1m5 0h3m1 0h1m-28 1h1m2 0h1m3 0h1m6 0h6m1 0h1m4 0h2m-29 1h2m2 0h3m3 0h1m2 0h2m1 0h2m2 0h2m1 0h1m3 0h1m-28 1h1m2 0h1m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m-25 1h3m3 0h1m1 0h4m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m-27 1h1m1 0h2m2 0h4m1 0h1m3 0h1m1 0h2m1 0h1m4 0h2m-29 1h2m1 0h2m1 0h2m2 0h1m2 0h1m3 0h1m2 0h6m2 0h1m-21 1h1m1 0h5m1 0h1m2 0h2m3 0h1m3 0h1m-29 1h7m1 0h2m2 0h1m2 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m3 0h4m1 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h5m1 0h10m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m4 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h5m1 0h3m4 0h4m-29 1h1m5 0h1m3 0h2m1 0h1m2 0h3m1 0h2m2 0h2m1 0h2m-29 1h7m1 0h2m1 0h1m2 0h1m5 0h1m1 0h3m2 0h1"/></g></svg></div><div class="qr-t">El libro en español</div><div class="qr-s">Amazon México</div></div>
+      </div>
+    </section>
+
+    <!-- 31 -->
+    <section class="slide" id="s-diseno" data-scene="diseno" data-part="Reserva" data-steps="3">
+      <div class="col-left" style="top:110px;width:1700px">
+        <div class="kicker">Desafío 3 · Aprender, no solo entregar</div>
+        <div class="h2" style="margin-top:16px">Cuando el diseño es docente, el resultado se invierte</div>
+      </div>
+      <div class="cap-abs" style="left:150px;top:880px" data-step="1">Harvard · física · experimento controlado</div>
+      <div class="cap-abs" style="left:1000px;top:880px;width:820px;white-space:normal" data-step="2">Nigeria · Banco Mundial · después de clases, con docentes · resultado preliminar</div>
+      <div class="src">Kestin, Miller et al., Scientific Reports 15:17458, 2025 · De Simone et al., Banco Mundial, 9 ene 2025.</div>
+    </section>
+
+    <!-- 32 -->
+    <section class="slide" id="s-bienestar" data-scene="bienestar" data-part="Reserva" data-steps="2">
+      <div class="col-left" style="top:110px;width:860px">
+        <div class="kicker">Desafío 5 · Reglas claras</div>
+        <div class="h2" style="margin-top:16px">El bienestar también pasa por la IA</div>
+        <div class="body" style="margin-top:30px" data-step="1">Para pedir consejos sobre ansiedad o tristeza, para desahogarse, o para saber si necesitan ayuda psicológica. <b class="em-cempa">El 88% dijo que le sirvió.</b></div>
+        <div class="small" style="margin-top:20px" data-step="1">Principio 9 de la SEP: atender el bienestar estudiantil en la era de la IA.</div>
+      </div>
+      <div class="src">SEP, ENIAG 2025, pp. 27-28; Principios de acción, principio 9.</div>
+    </section>
+
+  </main>
+  <div id="frame"><div id="rule"></div><div id="part"></div><div id="num"></div></div>
+</div>
+<div id="dip"></div>
+<div id="black"></div>
+<script src="assets/three.min.js"></script>
+<script src="js/corpus.js"></script>
+<script src="js/notes-data.js"></script>
+<script src="js/lm.js"></script>
+<script src="js/core.js"></script>
+<script src="js/weave.js"></script>
+<script src="js/scenes-a.js"></script>
+<script src="js/scenes-b.js"></script>
+<script src="js/scenes-c.js"></script>
+<script src="js/scenes-d.js"></script>
+<script src="js/scenes-e.js"></script>
+<script src="js/boceto.js"></script>
+<script src="js/bricks.js"></script>
+<script src="js/scenes-bloques.js"></script>
+<script>if (D.STATIC) document.body.classList.add('static'); D.start();</script>
+</body>
+</html>

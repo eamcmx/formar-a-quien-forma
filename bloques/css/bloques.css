@@ -1,0 +1,11 @@
+/* bloques.css: labels of the brick scenes (paper theme). */
+.bq-t { font: 400 24px/1.25 var(--sans); color: var(--cal); white-space: nowrap; }
+.bq-t.big { font-size: 30px; }
+.bq-t.sm { font-size: 20px; }
+.bq-t b { font-weight: 600; color: var(--blue); }
+.bq-t .bq-m { color: var(--mute); font-size: 24px; }
+.bq-n { font: 600 34px/1 var(--mono); color: #f3efe6; background: #2c3038; border-radius: 8px; padding: 7px 13px; }
+.bq-ai { font: 600 18px/1.2 var(--sans); color: #f3efe6; background: var(--blue); border-radius: 6px; padding: 6px 10px; }
+.bq-ok { font: 700 26px/1 var(--sans); color: var(--cal); }
+.bom.two td:last-child, .bom.two th:last-child { font-family: var(--sans); text-align: left; width: auto; }
+.bom.two th:last-child { font-family: var(--mono); }
