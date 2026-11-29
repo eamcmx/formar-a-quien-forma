@@ -4,31 +4,26 @@
 'use strict';
 var D = window.D, W = D.W, u = D.u, C = D.C;
 
-/* ===== the workshop: a one-minute clock woven row by row ===== */
-var WORK_SECONDS = 60;
+/* ===== the workshop: a one-minute clock drawn as a dial; the hand and the blue arc show the time gone ===== */
+var WORK_SECONDS = 60, DIAL = [1450, 600], ARC_R = 190;
 D.scene('taller', {
-  build: function (g) {
-    var cols = [C.jade, C.cempa, C.rosa, C.lila, C.barro, C.anil];
-    var L = this.L = W.loom({ K: 34, M: 24, W: 8.4, H: 6.0, A: 0.07, r: 0.04, rw: 0.12, warpGlow: 0.05, weftGlow: 0.7,
-      pattern: function (c, r) { return cols[Math.floor(r / 4) % cols.length]; }, warpCol: function () { return C.dim; } });
-    L.g.position.set(5.6, -1.2, 0); L.g.rotation.y = -0.22; g.add(L.g);
-    this.t1 = null;
-  },
+  build: function (g) { this.t1 = null; },
   enter: function () { this.t1 = null; },
   step: function (id, k, now, fresh) {
     this.k = k;
-    D.view({ pos: [0.8, 0.2, 17], tgt: [0.8, -0.3, 0], drift: 0.15 }, fresh ? 0 : 1.2);
+    D.view({ pos: [0, 0, 30], tgt: [0, 0, 0], drift: 0 }, 0);
     if (k === 1 && this.t1 == null) this.t1 = now;
     if (k === 0) this.t1 = null;
   },
   update: function (t) {
-    var M = this.L.M, k = this.k, left = WORK_SECONDS;
-    if (D.STATIC) { this.L.weave(k >= 1 ? M : 0); return; }
-    if (k >= 2) { this.L.weave(M); return; }
-    if (k === 1 && this.t1 != null) {
-      var e = Math.min(WORK_SECONDS, t - this.t1); left = WORK_SECONDS - e;
-      this.L.weave(M * e / WORK_SECONDS);
-    } else this.L.weave(0);
+    var k = this.k, e = 0;
+    if (D.STATIC) e = k >= 1 ? WORK_SECONDS : 0;
+    else if (k >= 2) e = WORK_SECONDS;
+    else if (k === 1 && this.t1 != null) e = Math.min(WORK_SECONDS, t - this.t1);
+    var left = WORK_SECONDS - e, deg = 360 * e / WORK_SECONDS;
+    var hand = document.getElementById('taller-hand'), arc = document.getElementById('taller-arc');
+    if (hand) { hand.setAttribute('transform', 'rotate(' + deg.toFixed(2) + ' ' + DIAL[0] + ' ' + DIAL[1] + ')'); hand.setAttribute('data-a', deg.toFixed(2)); }
+    if (arc) { var C0 = 2 * Math.PI * ARC_R; arc.style.strokeDasharray = C0.toFixed(1); arc.style.strokeDashoffset = (C0 * (1 - e / WORK_SECONDS)).toFixed(1); }
     var el = document.getElementById('taller-t');
     if (el) { var s = Math.ceil(left); el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); el.classList.toggle('done', left <= 0); }
   }
@@ -86,7 +81,7 @@ D.scene('tiempo', {
     }
     this.mx = [bar(C.rosa, 0.6, 'Docentes que produjeron textos con IA', '76%', 0.062), bar(C.lila, -0.7, 'Docentes que produjeron imágenes con IA', '52%', 0.062)];
     this.mx[0].v = 76; this.mx[1].v = 52;
-    this.ee = [bar(C.dim.clone().lerp(C.cal, 0.35), 0.6, 'Planeación semanal sin IA', '81.5 min', 0.062), bar(C.jade, -0.7, 'Planeación semanal con ChatGPT y una guía', '56.2 min · −31%', 0.062)];
+    this.ee = [bar(C.dim.clone().lerp(C.cal, 0.35), 0.6, 'Planeación semanal sin IA', '81.5 min', 0.062), bar(C.cempa, -0.7, 'Planeación semanal con ChatGPT y una guía', '56.2 min · −31%', 0.062)];
     this.ee[0].v = 81.5; this.ee[1].v = 56.2;
   },
   step: function (id, k, now, fresh) {

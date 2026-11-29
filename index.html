@@ -6,6 +6,7 @@
 <title>Formar a quien forma · Conferencia magistral</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/paper.css">
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -14,7 +15,8 @@
   <main id="deck">
 
     <!-- 01 -->
-    <section class="slide shade-left" id="s-titulo" data-scene="loom" data-part="Conferencia magistral" data-steps="2">
+    <section class="slide shade-left" id="s-titulo" data-scene="boceto" data-part="Conferencia magistral" data-steps="2">
+      <canvas id="sketch" width="1920" height="1080"></canvas>
       <div class="title-block">
         <div class="kicker">Conferencia magistral</div>
         <div class="h1">Formar a<br>quien forma</div>
@@ -51,12 +53,56 @@
     </section>
 
     <!-- 04 -->
-    <section class="slide" id="s-docentes" data-scene="teachers" data-part="México en datos" data-steps="2">
-      <div class="col-left" style="top:120px;width:1700px">
-        <div class="kicker">Ciclo escolar 2024-2025</div>
+    <section class="slide" id="s-docentes" data-scene="papel" data-part="México en datos" data-steps="2">
+      <div class="col-left" style="top:110px;width:1700px">
+        <div class="kicker">Ciclo escolar 2024-2025 · las medidas del problema</div>
         <div class="h2" style="margin-top:18px;font-size:66px"><span class="em-cempa">469,811</span> docentes de educación superior</div>
-        <div class="small" style="margin-top:14px" data-step="1">Cada punto: 100 personas. Docentes a la izquierda, estudiantes de posgrado a la derecha. Quien trabaja en dos escuelas puede contarse dos veces.</div>
+        <div class="small" style="margin-top:14px">Las dos piezas, a la misma escala. Quien trabaja en dos escuelas puede contarse dos veces.</div>
       </div>
+      <svg class="dwg" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0">
+        <defs>
+          <pattern id="hatch" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="11" stroke="#1f232b" stroke-width="1.4"/></pattern>
+          <pattern id="hatchb" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="11" stroke="#2f5496" stroke-width="1.6"/></pattern>
+        </defs>
+        <g data-step="0">
+        <path class="ctr" d="M170.0 470.0 H1703.1"/>
+        <path class="ink draw" d="M200.0 430 H1673.1 V510 H200.0 Z"/>
+        <path class="thin" d="M200.0 430.0 V384.0 M1673.1 430.0 V384.0"/>
+        <path class="thin" d="M200.0 392.0 H1673.1"/>
+        <path d="M200.0 392.0 l16.0 -6 v12 z" fill="#1f232b"/><path d="M1673.1 392.0 l-16.0 -6 v12 z" fill="#1f232b"/>
+        <text x="936.6" y="378.0" font-size="30" text-anchor="middle">469,811 docentes</text>
+        </g>
+        <g data-step="1">
+        <rect class="solidb" x="200.0" y="430" width="332.7" height="80"/>
+        <rect class="soft" x="532.7" y="430" width="98.5" height="80"/>
+        <rect class="hatch" x="631.2" y="430" width="1041.9" height="80"/>
+        <path class="thin" d="M200.0 510.0 V558.0 M532.7 510.0 V558.0"/>
+        <path class="thin" d="M200.0 550.0 H532.7"/>
+        <path d="M200.0 550.0 l16.0 -6 v12 z" fill="#1f232b"/><path d="M532.7 550.0 l-16.0 -6 v12 z" fill="#1f232b"/>
+        <text x="366.3" y="585.0" font-size="24" text-anchor="middle" class="b">22.6% tiempo completo</text>
+        <text x="581.9" y="612" font-size="20" text-anchor="middle">6.7% otras</text>
+        <path class="thin" d="M631.2 510.0 V558.0 M1673.1 510.0 V558.0"/>
+        <path class="thin" d="M631.2 550.0 H1673.1"/>
+        <path d="M631.2 550.0 l16.0 -6 v12 z" fill="#1f232b"/><path d="M1673.1 550.0 l-16.0 -6 v12 z" fill="#1f232b"/>
+        <text x="1152.2" y="585.0" font-size="24" text-anchor="middle">70.7% por asignatura · 84% en las particulares</text>
+        <path class="ctr" d="M170.0 730.0 H1730.0"/>
+        <path class="ink draw" d="M200.0 690 H1700.0 V770 H200.0 Z"/>
+        <rect class="solidb" x="200.0" y="690" width="510.3" height="80"/>
+        <rect class="hatch" x="710.3" y="690" width="989.7" height="80"/>
+        <path class="thin" d="M200.0 690.0 V644.0 M1700.0 690.0 V644.0"/>
+        <path class="thin" d="M200.0 652.0 H1700.0"/>
+        <path d="M200.0 652.0 l16.0 -6 v12 z" fill="#1f232b"/><path d="M1700.0 652.0 l-16.0 -6 v12 z" fill="#1f232b"/>
+        <text x="950.0" y="638.0" font-size="30" text-anchor="middle">478,382 estudiantes de posgrado</text>
+        <path class="thin" d="M200.0 770.0 V818.0 M710.3 770.0 V818.0"/>
+        <path class="thin" d="M200.0 810.0 H710.3"/>
+        <path d="M200.0 810.0 l16.0 -6 v12 z" fill="#1f232b"/><path d="M710.3 810.0 l-16.0 -6 v12 z" fill="#1f232b"/>
+        <text x="455.1" y="845.0" font-size="24" text-anchor="middle" class="b">34% públicas</text>
+        <path class="thin" d="M710.3 770.0 V818.0 M1700.0 770.0 V818.0"/>
+        <path class="thin" d="M710.3 810.0 H1700.0"/>
+        <path d="M710.3 810.0 l16.0 -6 v12 z" fill="#1f232b"/><path d="M1700.0 810.0 l-16.0 -6 v12 z" fill="#1f232b"/>
+        <text x="1205.1" y="845.0" font-size="24" text-anchor="middle">66% particulares · en maestría, 74%</text>
+        </g>
+      </svg>
       <div class="src">SEP, Programa de Ampliación de la Oferta de Educación Superior 2026-2030 (tablas 1, 2 y 13; Formato 911, 2024-2025). Doble conteo: SEP, SICE, según UnoTV.</div>
     </section>
 
@@ -75,7 +121,7 @@
         <div class="lead">«Es el uso que la educación haga de ella lo que puede empobrecer o limitar su potencial.»</div>
         <div class="small" style="margin-top:8px">SEP, ENIAG 2025. Conocen el término IA generativa: 95% de los docentes, 93% de los estudiantes.</div>
       </div>
-      <div class="src">SEP, ENIAG 2025, pp. 2-9. Encuesta censal, no probabilística; en las IES particulares respondió el 5% de la matrícula. Cada punto del malacate es una institución.</div>
+      <div class="src">SEP, ENIAG 2025, pp. 2-9. Encuesta censal, no probabilística; en las IES particulares respondió el 5% de la matrícula. Cada punto es una institución.</div>
     </section>
 
     <!-- 06 -->
@@ -88,11 +134,50 @@
     </section>
 
     <!-- 07 -->
-    <section class="slide" id="s-desafios" data-scene="desafios" data-part="Seis desafíos" data-steps="2">
+        <section class="slide" id="s-desafios" data-scene="papel" data-part="Seis desafíos" data-steps="2">
       <div class="col-left" style="top:110px;width:1700px">
-        <div class="kicker">Seis hilos de la misma trama</div>
+        <div class="kicker">Seis piezas de la misma máquina</div>
         <div class="h2" style="margin-top:16px">Seis desafíos para la formación docente</div>
       </div>
+      <div class="bomwrap" data-step="1">
+        <div class="small" style="margin-bottom:10px">Lista de piezas</div>
+        <table class="bom"><tr><th>Pos.</th><th>Pieza</th><th>Cant.</th></tr>
+          <tr><td>1</td><td>Entender la máquina</td><td>1</td></tr>
+          <tr><td>2</td><td>Evaluar de otra manera</td><td>1</td></tr>
+          <tr><td>3</td><td>Aprender, no solo entregar</td><td>1</td></tr>
+          <tr><td>4</td><td>Cerrar brechas</td><td>1</td></tr>
+          <tr><td>5</td><td>Reglas claras</td><td>1</td></tr>
+          <tr><td>6</td><td>Formar a los formadores</td><td>1</td></tr>
+        </table>
+      </div>
+      <svg class="dwg" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0">
+        <defs><pattern id="hatch" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="11" stroke="#1f232b" stroke-width="1.4"/></pattern><pattern id="hatchb" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="11" stroke="#2f5496" stroke-width="1.6"/></pattern></defs>
+        <g data-step="0">
+        <path class="ctr" d="M980.0 720.0 H1750.0 M980.0 504.0 H1750.0"/>
+        <rect class="thin" x="1010.0" y="328.0" width="710.0" height="550.0"/>
+        <rect class="ink" x="970.0" y="702.0" width="391.0" height="36.0"/>
+        <rect class="ink" x="1369.0" y="702.0" width="391.0" height="36.0"/>
+        <rect class="ink" x="1024.0" y="486.0" width="682.0" height="36.0"/>
+        <rect class="ink" x="1162.4" y="666.0" width="36.0" height="108.0"/>
+        <rect class="ink" x="1162.4" y="342.0" width="36.0" height="324.0"/>
+        <rect class="ink" x="1531.6" y="432.0" width="36.0" height="144.0"/>
+        <rect class="ink" x="1531.6" y="576.0" width="36.0" height="288.0"/>
+        <rect class="ink" x="994.2" y="680.4" width="47.5" height="79.2"/><path class="thin" d="M994.2 680.4 L1041.8 759.6 M1041.8 680.4 L994.2 759.6"/>
+        <rect class="ink" x="1315.2" y="680.4" width="47.5" height="79.2"/><path class="thin" d="M1315.2 680.4 L1362.8 759.6 M1362.8 680.4 L1315.2 759.6"/>
+        <rect class="ink" x="1367.2" y="680.4" width="47.5" height="79.2"/><path class="thin" d="M1367.2 680.4 L1414.8 759.6 M1414.8 680.4 L1367.2 759.6"/>
+        <rect class="ink" x="1688.2" y="680.4" width="47.5" height="79.2"/><path class="thin" d="M1688.2 680.4 L1735.8 759.6 M1735.8 680.4 L1688.2 759.6"/>
+        <rect class="ink" x="1016.2" y="464.4" width="47.5" height="79.2"/><path class="thin" d="M1016.2 464.4 L1063.8 543.6 M1063.8 464.4 L1016.2 543.6"/>
+        <rect class="ink" x="1666.2" y="464.4" width="47.5" height="79.2"/><path class="thin" d="M1666.2 464.4 L1713.8 543.6 M1713.8 464.4 L1666.2 543.6"/>
+        <text x="1222.4" y="792.0" font-size="19">z1 20</text>
+        <text x="1222.4" y="334.0" font-size="19">z2 60 · m 1.5</text>
+        <text x="1591.6" y="440.0" font-size="19">z3 20</text>
+        <text x="1591.6" y="882.0" font-size="19">z4 40 · m 2</text>
+        <path class="thin" d="M1780.0 504.0 V720.0"/><path d="M1780.0 504.0 l-5 14 h10 z" fill="#1f232b"/><path d="M1780.0 720.0 l-5 -14 h10 z" fill="#1f232b"/>
+        <text x="1790.0" y="618.0" font-size="20">a = 60</text>
+        <text x="1010.0" y="912.0" font-size="20">reductor compuesto revertido · i = 6</text>
+        </g>
+      </svg>
+      <div class="src">Reductor de dos etapas (relación 6), engranes dibujados como sus cilindros primitivos, a escala.</div>
     </section>
 
     <!-- 08 -->
@@ -169,12 +254,26 @@
         <div class="h3" style="font-size:32px;margin-bottom:8px">Una versión para comparar</div>
         <ul class="list"><li><b class="em-barro">La IA puede:</b> casi todo, e inventar referencias que no existen</li><li><b class="em-cempa">Evidencia:</b> fichas de cinco artículos leídos, uno que contradiga tu postura, y la bitácora</li><li><b class="em-jade">Defensa:</b> ¿qué artículo cambió tu manera de ver el problema, y por qué?</li></ul>
       </div>
+<svg class="dwg" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0">
+        <g data-step="0">
+        <circle class="ink" cx="1450" cy="600" r="250"/>
+        <path class="thin" d="M1450.0 378.0 L1450.0 350.0 M1474.7 365.3 L1476.1 351.4 M1499.1 369.2 L1502.0 355.5 M1522.9 375.6 L1527.3 362.2 M1546.0 384.4 L1551.7 371.6 M1561.0 407.7 L1575.0 383.5 M1588.7 409.1 L1596.9 397.7 M1607.9 424.6 L1617.3 414.2 M1625.4 442.1 L1635.8 432.7 M1640.9 461.3 L1652.3 453.1 M1642.3 489.0 L1666.5 475.0 M1665.6 504.0 L1678.4 498.3 M1674.4 527.1 L1687.8 522.7 M1680.8 550.9 L1694.5 548.0 M1684.7 575.3 L1698.6 573.9 M1672.0 600.0 L1700.0 600.0 M1684.7 624.7 L1698.6 626.1 M1680.8 649.1 L1694.5 652.0 M1674.4 672.9 L1687.8 677.3 M1665.6 696.0 L1678.4 701.7 M1642.3 711.0 L1666.5 725.0 M1640.9 738.7 L1652.3 746.9 M1625.4 757.9 L1635.8 767.3 M1607.9 775.4 L1617.3 785.8 M1588.7 790.9 L1596.9 802.3 M1561.0 792.3 L1575.0 816.5 M1546.0 815.6 L1551.7 828.4 M1522.9 824.4 L1527.3 837.8 M1499.1 830.8 L1502.0 844.5 M1474.7 834.7 L1476.1 848.6 M1450.0 822.0 L1450.0 850.0 M1425.3 834.7 L1423.9 848.6 M1400.9 830.8 L1398.0 844.5 M1377.1 824.4 L1372.7 837.8 M1354.0 815.6 L1348.3 828.4 M1339.0 792.3 L1325.0 816.5 M1311.3 790.9 L1303.1 802.3 M1292.1 775.4 L1282.7 785.8 M1274.6 757.9 L1264.2 767.3 M1259.1 738.7 L1247.7 746.9 M1257.7 711.0 L1233.5 725.0 M1234.4 696.0 L1221.6 701.7 M1225.6 672.9 L1212.2 677.3 M1219.2 649.1 L1205.5 652.0 M1215.3 624.7 L1201.4 626.1 M1228.0 600.0 L1200.0 600.0 M1215.3 575.3 L1201.4 573.9 M1219.2 550.9 L1205.5 548.0 M1225.6 527.1 L1212.2 522.7 M1234.4 504.0 L1221.6 498.3 M1257.7 489.0 L1233.5 475.0 M1259.1 461.3 L1247.7 453.1 M1274.6 442.1 L1264.2 432.7 M1292.1 424.6 L1282.7 414.2 M1311.3 409.1 L1303.1 397.7 M1339.0 407.7 L1325.0 383.5 M1354.0 384.4 L1348.3 371.6 M1377.1 375.6 L1372.7 362.2 M1400.9 369.2 L1398.0 355.5 M1425.3 365.3 L1423.9 351.4"/>
+        <text x="1450" y="456" font-size="24" text-anchor="middle">0</text>
+        <text x="1602" y="608" font-size="24" text-anchor="middle">15</text>
+        <text x="1450" y="760" font-size="24" text-anchor="middle">30</text>
+        <text x="1298" y="608" font-size="24" text-anchor="middle">45</text>
+        <circle id="taller-arc" cx="1450" cy="600" r="190" transform="rotate(-90 1450 600)" style="fill:none;stroke:#2f5496;stroke-width:10;stroke-dasharray:1194;stroke-dashoffset:1194"/>
+        <path id="taller-hand" class="ink" d="M1450 640 V385" style="stroke-width:4"/>
+        <circle cx="1450" cy="600" r="9" fill="#1f232b"/>
+        <text class="s" x="1450" y="890" font-size="24" text-anchor="middle">un minuto, en silencio</text>
+        </g>
+      </svg>
       <div class="timer" id="taller-t" data-step="1" data-until="1">1:00</div>
       <div class="src">Actividad y propuesta del ponente.</div>
     </section>
 
     <!-- 13 -->
-    <section class="slide" id="s-rubrica" data-scene="lunes" data-part="Desafío 2 · Evaluar de otra manera" data-steps="3">
+    <section class="slide" id="s-rubrica" data-scene="papel" data-part="Desafío 2 · Evaluar de otra manera" data-steps="3">
       <div class="col-left" style="top:96px;width:1700px">
         <div class="kicker">Desafío 2 · Evaluar de otra manera</div>
         <div class="h2" style="margin-top:14px">¿Cómo se califica una defensa de cinco minutos?</div>
@@ -202,7 +301,7 @@
         <div class="h2" style="margin-top:16px;max-width:1250px">Con el chat se practica mejor <span data-step="2" style="display:inline-block">y <span class="em-barro">se aprende peor</span></span></div>
       </div>
       <div class="card note-r" style="top:190px;width:430px;right:96px" data-step="3"><div class="body">El tutor que da pistas y no respuestas ayuda en la práctica <b>sin cobrar factura</b> en el examen.</div></div>
-      <div class="cap-abs" style="left:96px;top:410px"><span class="em-jade">■</span> práctica con IA &nbsp;&nbsp; <span class="em-cempa">■</span> examen sin IA</div>
+      <div class="cap-abs" style="left:96px;top:410px"><span class="em-cempa">■</span> práctica con IA &nbsp;&nbsp; <span class="em-jade">■</span> examen sin IA</div>
       <div class="src">Bastani et al., «Generative AI without guardrails can harm learning», PNAS 122(26), 2025. Cambios frente al grupo sin acceso a la IA.</div>
     </section>
 
@@ -213,7 +312,7 @@
         <div class="h2" style="margin-top:14px">¿Mejorar en qué?</div>
         <div class="small" style="margin-top:10px" data-step="1">«¿Cómo ha cambiado tu desempeño académico desde que usas herramientas de IA generativa?» La SEP misma pregunta: ¿qué significa mejorar con IA?</div>
       </div>
-      <div class="card" style="position:absolute;left:96px;top:836px;width:1728px" data-step="2"><div class="body" style="font-size:28px"><b>Turquía:</b> <span class="em-jade">+48%</span> en la práctica con IA, <span class="em-barro">−17%</span> en el examen sin ella. <b class="em-cempa">Desempeño sin aprendizaje.</b></div></div>
+      <div class="card" style="position:absolute;left:96px;top:836px;width:1728px" data-step="2"><div class="body" style="font-size:28px"><b>Turquía:</b> <span class="em-cempa">+48%</span> en la práctica con IA, <span class="em-barro">−17%</span> en el examen sin ella. <b class="em-cempa">Desempeño sin aprendizaje.</b></div></div>
       <div class="src">SEP, ENIAG 2025, dossier p. 14 · Bastani et al., PNAS 122(26), 2025.</div>
     </section>
 
@@ -349,21 +448,63 @@
     </section>
 
     <!-- 24 -->
-    <section class="slide" id="s-cursos" data-scene="cursos" data-part="Desafío 6 · Formar a los formadores" data-steps="3">
+    <section class="slide" id="s-cursos" data-scene="papel" data-part="Desafío 6 · Formar a los formadores" data-steps="3">
       <div class="col-left" style="top:110px;width:900px">
         <div class="kicker">Desafío 6 · Formar a los formadores</div>
         <div class="h2" style="margin-top:16px"><span data-step="0" data-until="1">Un curso suelto no cambia una práctica</span></div>
       </div>
       <div class="card" style="position:absolute;left:96px;top:330px;width:680px" data-step="2">
-        <div class="h3" style="font-size:40px">Formación tejida sobre el trabajo real</div>
+        <div class="h3" style="font-size:40px">Formación construida sobre el trabajo real</div>
         <ul class="list"><li>una evaluación propia que ya hay que aplicar</li><li>un colega que revisa</li><li>un semestre, no un fin de semana</li><li>evidencia de lo que cambió en el aula</li></ul>
       </div>
       <div class="card" style="position:absolute;left:96px;top:740px;width:680px" data-step="2"><div class="body"><b class="em-cempa">Posgrado:</b> la tesis. Un instructivo de la Universidad de Chile (junio de 2026) pide que toda tesis declare cómo se usó la IA.</div></div>
+      <svg class="dwg" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0">
+        <g data-step="0" data-until="0">
+        <path class="ink" d="M1200.8 465.5 L1200.9 467.2 L1212.0 468.1 L1212.0 471.9 L1200.9 472.8 L1200.8 474.5 L1200.4 479.6 L1200.2 481.3 L1210.9 484.1 L1210.2 487.9 L1199.2 486.8 L1198.8 488.5 L1197.5 493.4 L1197.0 495.0 L1207.1 499.6 L1205.8 503.3 L1195.1 500.3 L1194.4 501.9 L1192.3 506.5 L1191.5 508.0 L1200.6 514.3 L1198.7 517.7 L1188.7 512.9 L1187.7 514.3 L1184.8 518.5 L1183.8 519.8 L1191.7 527.6 L1189.2 530.6 L1180.2 524.2 L1179.0 525.4 L1175.4 529.0 L1174.2 530.2 L1180.6 539.2 L1177.6 541.7 L1169.8 533.8 L1168.5 534.8 L1164.3 537.7 L1162.9 538.7 L1167.7 548.7 L1164.3 550.6 L1158.0 541.5 L1156.5 542.3 L1151.9 544.4 L1150.3 545.1 L1153.3 555.8 L1149.6 557.1 L1145.0 547.0 L1143.4 547.5 L1138.5 548.8 L1136.8 549.2 L1137.9 560.2 L1134.1 560.9 L1131.3 550.2 L1129.6 550.4 L1124.5 550.8 L1122.8 550.9 L1121.9 562.0 L1118.1 562.0 L1117.2 550.9 L1115.5 550.8 L1110.4 550.4 L1108.7 550.2 L1105.9 560.9 L1102.1 560.2 L1103.2 549.2 L1101.5 548.8 L1096.6 547.5 L1095.0 547.0 L1090.4 557.1 L1086.7 555.8 L1089.7 545.1 L1088.1 544.4 L1083.5 542.3 L1082.0 541.5 L1075.7 550.6 L1072.3 548.7 L1077.1 538.7 L1075.7 537.7 L1071.5 534.8 L1070.2 533.8 L1062.4 541.7 L1059.4 539.2 L1065.8 530.2 L1064.6 529.0 L1061.0 525.4 L1059.8 524.2 L1050.8 530.6 L1048.3 527.6 L1056.2 519.8 L1055.2 518.5 L1052.3 514.3 L1051.3 512.9 L1041.3 517.7 L1039.4 514.3 L1048.5 508.0 L1047.7 506.5 L1045.6 501.9 L1044.9 500.3 L1034.2 503.3 L1032.9 499.6 L1043.0 495.0 L1042.5 493.4 L1041.2 488.5 L1040.8 486.8 L1029.8 487.9 L1029.1 484.1 L1039.8 481.3 L1039.6 479.6 L1039.2 474.5 L1039.1 472.8 L1028.0 471.9 L1028.0 468.1 L1039.1 467.2 L1039.2 465.5 L1039.6 460.4 L1039.8 458.7 L1029.1 455.9 L1029.8 452.1 L1040.8 453.2 L1041.2 451.5 L1042.5 446.6 L1043.0 445.0 L1032.9 440.4 L1034.2 436.7 L1044.9 439.7 L1045.6 438.1 L1047.7 433.5 L1048.5 432.0 L1039.4 425.7 L1041.3 422.3 L1051.3 427.1 L1052.3 425.7 L1055.2 421.5 L1056.2 420.2 L1048.3 412.4 L1050.8 409.4 L1059.8 415.8 L1061.0 414.6 L1064.6 411.0 L1065.8 409.8 L1059.4 400.8 L1062.4 398.3 L1070.2 406.2 L1071.5 405.2 L1075.7 402.3 L1077.1 401.3 L1072.3 391.3 L1075.7 389.4 L1082.0 398.5 L1083.5 397.7 L1088.1 395.6 L1089.7 394.9 L1086.7 384.2 L1090.4 382.9 L1095.0 393.0 L1096.6 392.5 L1101.5 391.2 L1103.2 390.8 L1102.1 379.8 L1105.9 379.1 L1108.7 389.8 L1110.4 389.6 L1115.5 389.2 L1117.2 389.1 L1118.1 378.0 L1121.9 378.0 L1122.8 389.1 L1124.5 389.2 L1129.6 389.6 L1131.3 389.8 L1134.1 379.1 L1137.9 379.8 L1136.8 390.8 L1138.5 391.2 L1143.4 392.5 L1145.0 393.0 L1149.6 382.9 L1153.3 384.2 L1150.3 394.9 L1151.9 395.6 L1156.5 397.7 L1158.0 398.5 L1164.3 389.4 L1167.7 391.3 L1162.9 401.3 L1164.3 402.3 L1168.5 405.2 L1169.8 406.2 L1177.6 398.3 L1180.6 400.8 L1174.2 409.8 L1175.4 411.0 L1179.0 414.6 L1180.2 415.8 L1189.2 409.4 L1191.7 412.4 L1183.8 420.2 L1184.8 421.5 L1187.7 425.7 L1188.7 427.1 L1198.7 422.3 L1200.6 425.7 L1191.5 432.0 L1192.3 433.5 L1194.4 438.1 L1195.1 439.7 L1205.8 436.7 L1207.1 440.4 L1197.0 445.0 L1197.5 446.6 L1198.8 451.5 L1199.2 453.2 L1210.2 452.1 L1210.9 455.9 L1200.2 458.7 L1200.4 460.4 Z"/>
+        <path class="ink" d="M1372.0 635.8 L1372.2 637.3 L1378.0 638.2 L1378.0 641.8 L1372.2 642.7 L1372.0 644.2 L1371.3 649.0 L1370.9 650.5 L1376.2 653.1 L1375.1 656.5 L1369.3 655.5 L1368.7 657.0 L1366.5 661.3 L1365.7 662.6 L1369.9 666.7 L1367.7 669.7 L1362.5 666.9 L1361.5 668.1 L1358.1 671.5 L1356.9 672.5 L1359.7 677.7 L1356.7 679.9 L1352.6 675.7 L1351.3 676.5 L1347.0 678.7 L1345.5 679.3 L1346.5 685.1 L1343.1 686.2 L1340.5 680.9 L1339.0 681.3 L1334.2 682.0 L1332.7 682.2 L1331.8 688.0 L1328.2 688.0 L1327.3 682.2 L1325.8 682.0 L1321.0 681.3 L1319.5 680.9 L1316.9 686.2 L1313.5 685.1 L1314.5 679.3 L1313.0 678.7 L1308.7 676.5 L1307.4 675.7 L1303.3 679.9 L1300.3 677.7 L1303.1 672.5 L1301.9 671.5 L1298.5 668.1 L1297.5 666.9 L1292.3 669.7 L1290.1 666.7 L1294.3 662.6 L1293.5 661.3 L1291.3 657.0 L1290.7 655.5 L1284.9 656.5 L1283.8 653.1 L1289.1 650.5 L1288.7 649.0 L1288.0 644.2 L1287.8 642.7 L1282.0 641.8 L1282.0 638.2 L1287.8 637.3 L1288.0 635.8 L1288.7 631.0 L1289.1 629.5 L1283.8 626.9 L1284.9 623.5 L1290.7 624.5 L1291.3 623.0 L1293.5 618.7 L1294.3 617.4 L1290.1 613.3 L1292.3 610.3 L1297.5 613.1 L1298.5 611.9 L1301.9 608.5 L1303.1 607.5 L1300.3 602.3 L1303.3 600.1 L1307.4 604.3 L1308.7 603.5 L1313.0 601.3 L1314.5 600.7 L1313.5 594.9 L1316.9 593.8 L1319.5 599.1 L1321.0 598.7 L1325.8 598.0 L1327.3 597.8 L1328.2 592.0 L1331.8 592.0 L1332.7 597.8 L1334.2 598.0 L1339.0 598.7 L1340.5 599.1 L1343.1 593.8 L1346.5 594.9 L1345.5 600.7 L1347.0 601.3 L1351.3 603.5 L1352.6 604.3 L1356.7 600.1 L1359.7 602.3 L1356.9 607.5 L1358.1 608.5 L1361.5 611.9 L1362.5 613.1 L1367.7 610.3 L1369.9 613.3 L1365.7 617.4 L1366.5 618.7 L1368.7 623.0 L1369.3 624.5 L1375.1 623.5 L1376.2 626.9 L1370.9 629.5 L1371.3 631.0 Z"/>
+        <path class="ink" d="M1621.4 445.6 L1621.5 447.2 L1630.0 448.1 L1630.0 451.9 L1621.5 452.8 L1621.4 454.4 L1620.9 459.4 L1620.6 461.0 L1628.6 463.7 L1627.8 467.4 L1619.4 466.4 L1618.9 468.0 L1617.3 472.7 L1616.6 474.2 L1623.9 478.7 L1622.2 482.1 L1614.2 479.2 L1613.4 480.6 L1610.8 484.9 L1609.8 486.2 L1615.9 492.2 L1613.5 495.1 L1606.4 490.5 L1605.3 491.8 L1601.8 495.3 L1600.5 496.4 L1605.1 503.5 L1602.2 505.9 L1596.2 499.8 L1594.9 500.8 L1590.6 503.4 L1589.2 504.2 L1592.1 512.2 L1588.7 513.9 L1584.2 506.6 L1582.7 507.3 L1578.0 508.9 L1576.4 509.4 L1577.4 517.8 L1573.7 518.6 L1571.0 510.6 L1569.4 510.9 L1564.4 511.4 L1562.8 511.5 L1561.9 520.0 L1558.1 520.0 L1557.2 511.5 L1555.6 511.4 L1550.6 510.9 L1549.0 510.6 L1546.3 518.6 L1542.6 517.8 L1543.6 509.4 L1542.0 508.9 L1537.3 507.3 L1535.8 506.6 L1531.3 513.9 L1527.9 512.2 L1530.8 504.2 L1529.4 503.4 L1525.1 500.8 L1523.8 499.8 L1517.8 505.9 L1514.9 503.5 L1519.5 496.4 L1518.2 495.3 L1514.7 491.8 L1513.6 490.5 L1506.5 495.1 L1504.1 492.2 L1510.2 486.2 L1509.2 484.9 L1506.6 480.6 L1505.8 479.2 L1497.8 482.1 L1496.1 478.7 L1503.4 474.2 L1502.7 472.7 L1501.1 468.0 L1500.6 466.4 L1492.2 467.4 L1491.4 463.7 L1499.4 461.0 L1499.1 459.4 L1498.6 454.4 L1498.5 452.8 L1490.0 451.9 L1490.0 448.1 L1498.5 447.2 L1498.6 445.6 L1499.1 440.6 L1499.4 439.0 L1491.4 436.3 L1492.2 432.6 L1500.6 433.6 L1501.1 432.0 L1502.7 427.3 L1503.4 425.8 L1496.1 421.3 L1497.8 417.9 L1505.8 420.8 L1506.6 419.4 L1509.2 415.1 L1510.2 413.8 L1504.1 407.8 L1506.5 404.9 L1513.6 409.5 L1514.7 408.2 L1518.2 404.7 L1519.5 403.6 L1514.9 396.5 L1517.8 394.1 L1523.8 400.2 L1525.1 399.2 L1529.4 396.6 L1530.8 395.8 L1527.9 387.8 L1531.3 386.1 L1535.8 393.4 L1537.3 392.7 L1542.0 391.1 L1543.6 390.6 L1542.6 382.2 L1546.3 381.4 L1549.0 389.4 L1550.6 389.1 L1555.6 388.6 L1557.2 388.5 L1558.1 380.0 L1561.9 380.0 L1562.8 388.5 L1564.4 388.6 L1569.4 389.1 L1571.0 389.4 L1573.7 381.4 L1577.4 382.2 L1576.4 390.6 L1578.0 391.1 L1582.7 392.7 L1584.2 393.4 L1588.7 386.1 L1592.1 387.8 L1589.2 395.8 L1590.6 396.6 L1594.9 399.2 L1596.2 400.2 L1602.2 394.1 L1605.1 396.5 L1600.5 403.6 L1601.8 404.7 L1605.3 408.2 L1606.4 409.5 L1613.5 404.9 L1615.9 407.8 L1609.8 413.8 L1610.8 415.1 L1613.4 419.4 L1614.2 420.8 L1622.2 417.9 L1623.9 421.3 L1616.6 425.8 L1617.3 427.3 L1618.9 432.0 L1619.4 433.6 L1627.8 432.6 L1628.6 436.3 L1620.6 439.0 L1620.9 440.6 Z"/>
+        <path class="ink" d="M1731.5 686.8 L1731.6 688.0 L1736.0 688.6 L1736.0 691.4 L1731.6 692.0 L1731.5 693.2 L1731.0 696.7 L1730.7 697.9 L1734.6 699.8 L1733.8 702.4 L1729.5 701.7 L1729.0 702.8 L1727.4 706.0 L1726.7 707.0 L1729.9 710.0 L1728.3 712.2 L1724.4 710.2 L1723.6 711.1 L1721.1 713.6 L1720.2 714.4 L1722.2 718.3 L1720.0 719.9 L1717.0 716.7 L1716.0 717.4 L1712.8 719.0 L1711.7 719.5 L1712.4 723.8 L1709.8 724.6 L1707.9 720.7 L1706.7 721.0 L1703.2 721.5 L1702.0 721.6 L1701.4 726.0 L1698.6 726.0 L1698.0 721.6 L1696.8 721.5 L1693.3 721.0 L1692.1 720.7 L1690.2 724.6 L1687.6 723.8 L1688.3 719.5 L1687.2 719.0 L1684.0 717.4 L1683.0 716.7 L1680.0 719.9 L1677.8 718.3 L1679.8 714.4 L1678.9 713.6 L1676.4 711.1 L1675.6 710.2 L1671.7 712.2 L1670.1 710.0 L1673.3 707.0 L1672.6 706.0 L1671.0 702.8 L1670.5 701.7 L1666.2 702.4 L1665.4 699.8 L1669.3 697.9 L1669.0 696.7 L1668.5 693.2 L1668.4 692.0 L1664.0 691.4 L1664.0 688.6 L1668.4 688.0 L1668.5 686.8 L1669.0 683.3 L1669.3 682.1 L1665.4 680.2 L1666.2 677.6 L1670.5 678.3 L1671.0 677.2 L1672.6 674.0 L1673.3 673.0 L1670.1 670.0 L1671.7 667.8 L1675.6 669.8 L1676.4 668.9 L1678.9 666.4 L1679.8 665.6 L1677.8 661.7 L1680.0 660.1 L1683.0 663.3 L1684.0 662.6 L1687.2 661.0 L1688.3 660.5 L1687.6 656.2 L1690.2 655.4 L1692.1 659.3 L1693.3 659.0 L1696.8 658.5 L1698.0 658.4 L1698.6 654.0 L1701.4 654.0 L1702.0 658.4 L1703.2 658.5 L1706.7 659.0 L1707.9 659.3 L1709.8 655.4 L1712.4 656.2 L1711.7 660.5 L1712.8 661.0 L1716.0 662.6 L1717.0 663.3 L1720.0 660.1 L1722.2 661.7 L1720.2 665.6 L1721.1 666.4 L1723.6 668.9 L1724.4 669.8 L1728.3 667.8 L1729.9 670.0 L1726.7 673.0 L1727.4 674.0 L1729.0 677.2 L1729.5 678.3 L1733.8 677.6 L1734.6 680.2 L1730.7 682.1 L1731.0 683.3 Z"/>
+        <rect class="ink" x="1060" y="760" width="260" height="22" transform="rotate(-8 1190 771)"/>
+        <rect class="ink" x="1430" y="800" width="300" height="22" transform="rotate(6 1580 811)"/>
+        <circle class="ink" cx="1520" cy="640" r="30"/><circle class="thin" cx="1520" cy="640" r="18"/>
+        <circle class="ink" cx="1250" cy="380" r="26"/><circle class="thin" cx="1250" cy="380" r="15"/>
+        <text class="s" x="1400" y="900" font-size="24" text-anchor="middle">un taller de un día, una plataforma, una constancia</text>
+        </g>
+        <g data-step="1" data-until="1"><g style="opacity:.55">
+        <path class="thin" d="M1200.8 465.5 L1200.9 467.2 L1212.0 468.1 L1212.0 471.9 L1200.9 472.8 L1200.8 474.5 L1200.4 479.6 L1200.2 481.3 L1210.9 484.1 L1210.2 487.9 L1199.2 486.8 L1198.8 488.5 L1197.5 493.4 L1197.0 495.0 L1207.1 499.6 L1205.8 503.3 L1195.1 500.3 L1194.4 501.9 L1192.3 506.5 L1191.5 508.0 L1200.6 514.3 L1198.7 517.7 L1188.7 512.9 L1187.7 514.3 L1184.8 518.5 L1183.8 519.8 L1191.7 527.6 L1189.2 530.6 L1180.2 524.2 L1179.0 525.4 L1175.4 529.0 L1174.2 530.2 L1180.6 539.2 L1177.6 541.7 L1169.8 533.8 L1168.5 534.8 L1164.3 537.7 L1162.9 538.7 L1167.7 548.7 L1164.3 550.6 L1158.0 541.5 L1156.5 542.3 L1151.9 544.4 L1150.3 545.1 L1153.3 555.8 L1149.6 557.1 L1145.0 547.0 L1143.4 547.5 L1138.5 548.8 L1136.8 549.2 L1137.9 560.2 L1134.1 560.9 L1131.3 550.2 L1129.6 550.4 L1124.5 550.8 L1122.8 550.9 L1121.9 562.0 L1118.1 562.0 L1117.2 550.9 L1115.5 550.8 L1110.4 550.4 L1108.7 550.2 L1105.9 560.9 L1102.1 560.2 L1103.2 549.2 L1101.5 548.8 L1096.6 547.5 L1095.0 547.0 L1090.4 557.1 L1086.7 555.8 L1089.7 545.1 L1088.1 544.4 L1083.5 542.3 L1082.0 541.5 L1075.7 550.6 L1072.3 548.7 L1077.1 538.7 L1075.7 537.7 L1071.5 534.8 L1070.2 533.8 L1062.4 541.7 L1059.4 539.2 L1065.8 530.2 L1064.6 529.0 L1061.0 525.4 L1059.8 524.2 L1050.8 530.6 L1048.3 527.6 L1056.2 519.8 L1055.2 518.5 L1052.3 514.3 L1051.3 512.9 L1041.3 517.7 L1039.4 514.3 L1048.5 508.0 L1047.7 506.5 L1045.6 501.9 L1044.9 500.3 L1034.2 503.3 L1032.9 499.6 L1043.0 495.0 L1042.5 493.4 L1041.2 488.5 L1040.8 486.8 L1029.8 487.9 L1029.1 484.1 L1039.8 481.3 L1039.6 479.6 L1039.2 474.5 L1039.1 472.8 L1028.0 471.9 L1028.0 468.1 L1039.1 467.2 L1039.2 465.5 L1039.6 460.4 L1039.8 458.7 L1029.1 455.9 L1029.8 452.1 L1040.8 453.2 L1041.2 451.5 L1042.5 446.6 L1043.0 445.0 L1032.9 440.4 L1034.2 436.7 L1044.9 439.7 L1045.6 438.1 L1047.7 433.5 L1048.5 432.0 L1039.4 425.7 L1041.3 422.3 L1051.3 427.1 L1052.3 425.7 L1055.2 421.5 L1056.2 420.2 L1048.3 412.4 L1050.8 409.4 L1059.8 415.8 L1061.0 414.6 L1064.6 411.0 L1065.8 409.8 L1059.4 400.8 L1062.4 398.3 L1070.2 406.2 L1071.5 405.2 L1075.7 402.3 L1077.1 401.3 L1072.3 391.3 L1075.7 389.4 L1082.0 398.5 L1083.5 397.7 L1088.1 395.6 L1089.7 394.9 L1086.7 384.2 L1090.4 382.9 L1095.0 393.0 L1096.6 392.5 L1101.5 391.2 L1103.2 390.8 L1102.1 379.8 L1105.9 379.1 L1108.7 389.8 L1110.4 389.6 L1115.5 389.2 L1117.2 389.1 L1118.1 378.0 L1121.9 378.0 L1122.8 389.1 L1124.5 389.2 L1129.6 389.6 L1131.3 389.8 L1134.1 379.1 L1137.9 379.8 L1136.8 390.8 L1138.5 391.2 L1143.4 392.5 L1145.0 393.0 L1149.6 382.9 L1153.3 384.2 L1150.3 394.9 L1151.9 395.6 L1156.5 397.7 L1158.0 398.5 L1164.3 389.4 L1167.7 391.3 L1162.9 401.3 L1164.3 402.3 L1168.5 405.2 L1169.8 406.2 L1177.6 398.3 L1180.6 400.8 L1174.2 409.8 L1175.4 411.0 L1179.0 414.6 L1180.2 415.8 L1189.2 409.4 L1191.7 412.4 L1183.8 420.2 L1184.8 421.5 L1187.7 425.7 L1188.7 427.1 L1198.7 422.3 L1200.6 425.7 L1191.5 432.0 L1192.3 433.5 L1194.4 438.1 L1195.1 439.7 L1205.8 436.7 L1207.1 440.4 L1197.0 445.0 L1197.5 446.6 L1198.8 451.5 L1199.2 453.2 L1210.2 452.1 L1210.9 455.9 L1200.2 458.7 L1200.4 460.4 Z"/>
+        <path class="thin" d="M1372.0 635.8 L1372.2 637.3 L1378.0 638.2 L1378.0 641.8 L1372.2 642.7 L1372.0 644.2 L1371.3 649.0 L1370.9 650.5 L1376.2 653.1 L1375.1 656.5 L1369.3 655.5 L1368.7 657.0 L1366.5 661.3 L1365.7 662.6 L1369.9 666.7 L1367.7 669.7 L1362.5 666.9 L1361.5 668.1 L1358.1 671.5 L1356.9 672.5 L1359.7 677.7 L1356.7 679.9 L1352.6 675.7 L1351.3 676.5 L1347.0 678.7 L1345.5 679.3 L1346.5 685.1 L1343.1 686.2 L1340.5 680.9 L1339.0 681.3 L1334.2 682.0 L1332.7 682.2 L1331.8 688.0 L1328.2 688.0 L1327.3 682.2 L1325.8 682.0 L1321.0 681.3 L1319.5 680.9 L1316.9 686.2 L1313.5 685.1 L1314.5 679.3 L1313.0 678.7 L1308.7 676.5 L1307.4 675.7 L1303.3 679.9 L1300.3 677.7 L1303.1 672.5 L1301.9 671.5 L1298.5 668.1 L1297.5 666.9 L1292.3 669.7 L1290.1 666.7 L1294.3 662.6 L1293.5 661.3 L1291.3 657.0 L1290.7 655.5 L1284.9 656.5 L1283.8 653.1 L1289.1 650.5 L1288.7 649.0 L1288.0 644.2 L1287.8 642.7 L1282.0 641.8 L1282.0 638.2 L1287.8 637.3 L1288.0 635.8 L1288.7 631.0 L1289.1 629.5 L1283.8 626.9 L1284.9 623.5 L1290.7 624.5 L1291.3 623.0 L1293.5 618.7 L1294.3 617.4 L1290.1 613.3 L1292.3 610.3 L1297.5 613.1 L1298.5 611.9 L1301.9 608.5 L1303.1 607.5 L1300.3 602.3 L1303.3 600.1 L1307.4 604.3 L1308.7 603.5 L1313.0 601.3 L1314.5 600.7 L1313.5 594.9 L1316.9 593.8 L1319.5 599.1 L1321.0 598.7 L1325.8 598.0 L1327.3 597.8 L1328.2 592.0 L1331.8 592.0 L1332.7 597.8 L1334.2 598.0 L1339.0 598.7 L1340.5 599.1 L1343.1 593.8 L1346.5 594.9 L1345.5 600.7 L1347.0 601.3 L1351.3 603.5 L1352.6 604.3 L1356.7 600.1 L1359.7 602.3 L1356.9 607.5 L1358.1 608.5 L1361.5 611.9 L1362.5 613.1 L1367.7 610.3 L1369.9 613.3 L1365.7 617.4 L1366.5 618.7 L1368.7 623.0 L1369.3 624.5 L1375.1 623.5 L1376.2 626.9 L1370.9 629.5 L1371.3 631.0 Z"/>
+        <path class="thin" d="M1621.4 445.6 L1621.5 447.2 L1630.0 448.1 L1630.0 451.9 L1621.5 452.8 L1621.4 454.4 L1620.9 459.4 L1620.6 461.0 L1628.6 463.7 L1627.8 467.4 L1619.4 466.4 L1618.9 468.0 L1617.3 472.7 L1616.6 474.2 L1623.9 478.7 L1622.2 482.1 L1614.2 479.2 L1613.4 480.6 L1610.8 484.9 L1609.8 486.2 L1615.9 492.2 L1613.5 495.1 L1606.4 490.5 L1605.3 491.8 L1601.8 495.3 L1600.5 496.4 L1605.1 503.5 L1602.2 505.9 L1596.2 499.8 L1594.9 500.8 L1590.6 503.4 L1589.2 504.2 L1592.1 512.2 L1588.7 513.9 L1584.2 506.6 L1582.7 507.3 L1578.0 508.9 L1576.4 509.4 L1577.4 517.8 L1573.7 518.6 L1571.0 510.6 L1569.4 510.9 L1564.4 511.4 L1562.8 511.5 L1561.9 520.0 L1558.1 520.0 L1557.2 511.5 L1555.6 511.4 L1550.6 510.9 L1549.0 510.6 L1546.3 518.6 L1542.6 517.8 L1543.6 509.4 L1542.0 508.9 L1537.3 507.3 L1535.8 506.6 L1531.3 513.9 L1527.9 512.2 L1530.8 504.2 L1529.4 503.4 L1525.1 500.8 L1523.8 499.8 L1517.8 505.9 L1514.9 503.5 L1519.5 496.4 L1518.2 495.3 L1514.7 491.8 L1513.6 490.5 L1506.5 495.1 L1504.1 492.2 L1510.2 486.2 L1509.2 484.9 L1506.6 480.6 L1505.8 479.2 L1497.8 482.1 L1496.1 478.7 L1503.4 474.2 L1502.7 472.7 L1501.1 468.0 L1500.6 466.4 L1492.2 467.4 L1491.4 463.7 L1499.4 461.0 L1499.1 459.4 L1498.6 454.4 L1498.5 452.8 L1490.0 451.9 L1490.0 448.1 L1498.5 447.2 L1498.6 445.6 L1499.1 440.6 L1499.4 439.0 L1491.4 436.3 L1492.2 432.6 L1500.6 433.6 L1501.1 432.0 L1502.7 427.3 L1503.4 425.8 L1496.1 421.3 L1497.8 417.9 L1505.8 420.8 L1506.6 419.4 L1509.2 415.1 L1510.2 413.8 L1504.1 407.8 L1506.5 404.9 L1513.6 409.5 L1514.7 408.2 L1518.2 404.7 L1519.5 403.6 L1514.9 396.5 L1517.8 394.1 L1523.8 400.2 L1525.1 399.2 L1529.4 396.6 L1530.8 395.8 L1527.9 387.8 L1531.3 386.1 L1535.8 393.4 L1537.3 392.7 L1542.0 391.1 L1543.6 390.6 L1542.6 382.2 L1546.3 381.4 L1549.0 389.4 L1550.6 389.1 L1555.6 388.6 L1557.2 388.5 L1558.1 380.0 L1561.9 380.0 L1562.8 388.5 L1564.4 388.6 L1569.4 389.1 L1571.0 389.4 L1573.7 381.4 L1577.4 382.2 L1576.4 390.6 L1578.0 391.1 L1582.7 392.7 L1584.2 393.4 L1588.7 386.1 L1592.1 387.8 L1589.2 395.8 L1590.6 396.6 L1594.9 399.2 L1596.2 400.2 L1602.2 394.1 L1605.1 396.5 L1600.5 403.6 L1601.8 404.7 L1605.3 408.2 L1606.4 409.5 L1613.5 404.9 L1615.9 407.8 L1609.8 413.8 L1610.8 415.1 L1613.4 419.4 L1614.2 420.8 L1622.2 417.9 L1623.9 421.3 L1616.6 425.8 L1617.3 427.3 L1618.9 432.0 L1619.4 433.6 L1627.8 432.6 L1628.6 436.3 L1620.6 439.0 L1620.9 440.6 Z"/>
+        <path class="thin" d="M1731.5 686.8 L1731.6 688.0 L1736.0 688.6 L1736.0 691.4 L1731.6 692.0 L1731.5 693.2 L1731.0 696.7 L1730.7 697.9 L1734.6 699.8 L1733.8 702.4 L1729.5 701.7 L1729.0 702.8 L1727.4 706.0 L1726.7 707.0 L1729.9 710.0 L1728.3 712.2 L1724.4 710.2 L1723.6 711.1 L1721.1 713.6 L1720.2 714.4 L1722.2 718.3 L1720.0 719.9 L1717.0 716.7 L1716.0 717.4 L1712.8 719.0 L1711.7 719.5 L1712.4 723.8 L1709.8 724.6 L1707.9 720.7 L1706.7 721.0 L1703.2 721.5 L1702.0 721.6 L1701.4 726.0 L1698.6 726.0 L1698.0 721.6 L1696.8 721.5 L1693.3 721.0 L1692.1 720.7 L1690.2 724.6 L1687.6 723.8 L1688.3 719.5 L1687.2 719.0 L1684.0 717.4 L1683.0 716.7 L1680.0 719.9 L1677.8 718.3 L1679.8 714.4 L1678.9 713.6 L1676.4 711.1 L1675.6 710.2 L1671.7 712.2 L1670.1 710.0 L1673.3 707.0 L1672.6 706.0 L1671.0 702.8 L1670.5 701.7 L1666.2 702.4 L1665.4 699.8 L1669.3 697.9 L1669.0 696.7 L1668.5 693.2 L1668.4 692.0 L1664.0 691.4 L1664.0 688.6 L1668.4 688.0 L1668.5 686.8 L1669.0 683.3 L1669.3 682.1 L1665.4 680.2 L1666.2 677.6 L1670.5 678.3 L1671.0 677.2 L1672.6 674.0 L1673.3 673.0 L1670.1 670.0 L1671.7 667.8 L1675.6 669.8 L1676.4 668.9 L1678.9 666.4 L1679.8 665.6 L1677.8 661.7 L1680.0 660.1 L1683.0 663.3 L1684.0 662.6 L1687.2 661.0 L1688.3 660.5 L1687.6 656.2 L1690.2 655.4 L1692.1 659.3 L1693.3 659.0 L1696.8 658.5 L1698.0 658.4 L1698.6 654.0 L1701.4 654.0 L1702.0 658.4 L1703.2 658.5 L1706.7 659.0 L1707.9 659.3 L1709.8 655.4 L1712.4 656.2 L1711.7 660.5 L1712.8 661.0 L1716.0 662.6 L1717.0 663.3 L1720.0 660.1 L1722.2 661.7 L1720.2 665.6 L1721.1 666.4 L1723.6 668.9 L1724.4 669.8 L1728.3 667.8 L1729.9 670.0 L1726.7 673.0 L1727.4 674.0 L1729.0 677.2 L1729.5 678.3 L1733.8 677.6 L1734.6 680.2 L1730.7 682.1 L1731.0 683.3 Z"/>
+        <rect class="thin" x="1060" y="760" width="260" height="22" transform="rotate(-8 1190 771)"/>
+        <rect class="thin" x="1430" y="800" width="300" height="22" transform="rotate(6 1580 811)"/>
+        <circle class="thin" cx="1520" cy="640" r="30"/><circle class="thin" cx="1520" cy="640" r="18"/>
+        <circle class="thin" cx="1250" cy="380" r="26"/><circle class="thin" cx="1250" cy="380" r="15"/>
+        <text class="s" x="1400" y="900" font-size="24" text-anchor="middle">piezas sueltas: se toman, se aprueban y se olvidan</text>
+        </g></g>
+        <g data-step="2">
+        <path class="ctr" d="M990.0 700.0 H1730.0 M990.0 502.0 H1730.0"/>
+        <rect class="thin" x="1020.0" y="339.5" width="680.0" height="506.5"/>
+        <rect class="ink" x="980.0" y="683.5" width="376.0" height="33.0"/>
+        <rect class="ink" x="1364.0" y="683.5" width="376.0" height="33.0"/>
+        <rect class="ink" x="1034.0" y="485.5" width="652.0" height="33.0"/>
+        <rect class="ink" x="1166.7" y="650.5" width="33.0" height="99.0"/>
+        <rect class="ink" x="1166.7" y="353.5" width="33.0" height="297.0"/>
+        <rect class="ink" x="1520.3" y="436.0" width="33.0" height="132.0"/>
+        <rect class="ink" x="1520.3" y="568.0" width="33.0" height="264.0"/>
+        <rect class="ink" x="1006.2" y="663.7" width="43.6" height="72.6"/><path class="thin" d="M1006.2 663.7 L1049.8 736.3 M1049.8 663.7 L1006.2 736.3"/>
+        <rect class="ink" x="1312.2" y="663.7" width="43.6" height="72.6"/><path class="thin" d="M1312.2 663.7 L1355.8 736.3 M1355.8 663.7 L1312.2 736.3"/>
+        <rect class="ink" x="1364.2" y="663.7" width="43.6" height="72.6"/><path class="thin" d="M1364.2 663.7 L1407.8 736.3 M1407.8 663.7 L1364.2 736.3"/>
+        <rect class="ink" x="1670.2" y="663.7" width="43.6" height="72.6"/><path class="thin" d="M1670.2 663.7 L1713.8 736.3 M1713.8 663.7 L1670.2 736.3"/>
+        <rect class="ink" x="1028.2" y="465.7" width="43.6" height="72.6"/><path class="thin" d="M1028.2 465.7 L1071.8 538.3 M1071.8 465.7 L1028.2 538.3"/>
+        <rect class="ink" x="1648.2" y="465.7" width="43.6" height="72.6"/><path class="thin" d="M1648.2 465.7 L1691.8 538.3 M1691.8 465.7 L1648.2 538.3"/>
+        <text class="s" x="1360" y="900" font-size="24" text-anchor="middle">ensambladas sobre el trabajo real, durante un semestre</text>
+        </g>
+      </svg>
       <div class="src" style="max-width:820px">Universidad de Chile, Instructivo 17-2026, lineamientos para el uso transparente de IA en las tesis (junio de 2026). SEP, ENIAG 2025, p. 18.</div>
     </section>
 
     <!-- 25 -->
-    <section class="slide" id="s-ruta" data-scene="ruta" data-part="Propuesta" data-steps="4">
+    <section class="slide" id="s-ruta" data-scene="papel" data-part="Propuesta" data-steps="4">
       <div class="col-left" style="top:110px;width:1000px">
         <div class="kicker">Propuesta</div>
         <div class="h2" style="margin-top:16px">Una ruta, no un curso</div>
@@ -371,6 +512,29 @@
       <div class="card stagecard" data-step="1" data-until="1"><div class="h3"><span class="em-rosa">1</span> · Consultora</div><div class="body">Explica, propone, pregunta. No entrega nada que se califique. El docente arma a mano su caso de prueba.</div></div>
       <div class="card stagecard" data-step="2" data-until="2"><div class="h3"><span class="em-rosa">2</span> · Asistente</div><div class="body">Rediseño de una evaluación. La IA redacta borradores con instrucciones precisas; el docente valida cada uno.</div></div>
       <div class="card stagecard" data-step="3"><div class="h3"><span class="em-rosa">3</span> · Co-desarrolladora</div><div class="body">Rediseño del curso completo, con registro de cada decisión, presentado ante colegas. Quien termina, forma a otros.</div></div>
+      <svg class="dwg" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0">
+        <g data-step="1"><rect class="thin" x="960" y="330" width="270" height="360"/><rect class="thin" x="1110" y="656" width="120" height="34"/><text x="1118" y="678" font-size="15">hoja 1</text><path class="ink" d="M1141.4 484.8 L1141.5 486.8 L1150.0 487.8 L1150.0 492.2 L1141.5 493.2 L1141.4 495.2 L1140.6 500.9 L1140.3 502.8 L1148.2 506.0 L1147.0 510.2 L1138.6 509.0 L1138.0 510.9 L1135.7 516.2 L1134.9 518.0 L1141.7 523.1 L1139.5 526.9 L1131.7 523.5 L1130.6 525.2 L1127.0 529.8 L1125.8 531.2 L1131.0 537.9 L1127.9 541.0 L1121.2 535.8 L1119.8 537.0 L1115.2 540.6 L1113.5 541.7 L1116.9 549.5 L1113.1 551.7 L1108.0 544.9 L1106.2 545.7 L1100.9 548.0 L1099.0 548.6 L1100.2 557.0 L1096.0 558.2 L1092.8 550.3 L1090.9 550.6 L1085.2 551.4 L1083.2 551.5 L1082.2 560.0 L1077.8 560.0 L1076.8 551.5 L1074.8 551.4 L1069.1 550.6 L1067.2 550.3 L1064.0 558.2 L1059.8 557.0 L1061.0 548.6 L1059.1 548.0 L1053.8 545.7 L1052.0 544.9 L1046.9 551.7 L1043.1 549.5 L1046.5 541.7 L1044.8 540.6 L1040.2 537.0 L1038.8 535.8 L1032.1 541.0 L1029.0 537.9 L1034.2 531.2 L1033.0 529.8 L1029.4 525.2 L1028.3 523.5 L1020.5 526.9 L1018.3 523.1 L1025.1 518.0 L1024.3 516.2 L1022.0 510.9 L1021.4 509.0 L1013.0 510.2 L1011.8 506.0 L1019.7 502.8 L1019.4 500.9 L1018.6 495.2 L1018.5 493.2 L1010.0 492.2 L1010.0 487.8 L1018.5 486.8 L1018.6 484.8 L1019.4 479.1 L1019.7 477.2 L1011.8 474.0 L1013.0 469.8 L1021.4 471.0 L1022.0 469.1 L1024.3 463.8 L1025.1 462.0 L1018.3 456.9 L1020.5 453.1 L1028.3 456.5 L1029.4 454.8 L1033.0 450.2 L1034.2 448.8 L1029.0 442.1 L1032.1 439.0 L1038.8 444.2 L1040.2 443.0 L1044.8 439.4 L1046.5 438.3 L1043.1 430.5 L1046.9 428.3 L1052.0 435.1 L1053.8 434.3 L1059.1 432.0 L1061.0 431.4 L1059.8 423.0 L1064.0 421.8 L1067.2 429.7 L1069.1 429.4 L1074.8 428.6 L1076.8 428.5 L1077.8 420.0 L1082.2 420.0 L1083.2 428.5 L1085.2 428.6 L1090.9 429.4 L1092.8 429.7 L1096.0 421.8 L1100.2 423.0 L1099.0 431.4 L1100.9 432.0 L1106.2 434.3 L1108.0 435.1 L1113.1 428.3 L1116.9 430.5 L1113.5 438.3 L1115.2 439.4 L1119.8 443.0 L1121.2 444.2 L1127.9 439.0 L1131.0 442.1 L1125.8 448.8 L1127.0 450.2 L1130.6 454.8 L1131.7 456.5 L1139.5 453.1 L1141.7 456.9 L1134.9 462.0 L1135.7 463.8 L1138.0 469.1 L1138.6 471.0 L1147.0 469.8 L1148.2 474.0 L1140.3 477.2 L1140.6 479.1 Z"/><circle class="ink" cx="1080" cy="490" r="16"/><rect class="blue" x="1150" y="370" width="70" height="40" rx="6"/><text class="b" x="1158" y="396" font-size="16">¿m 2?</text><rect class="blue" x="1128" y="580" width="100" height="40" rx="6"/><text class="b" x="1134" y="606" font-size="16">revisa z</text><text class="s" x="1095" y="728" font-size="23" text-anchor="middle">1 · Consultora</text></g>
+        <g data-step="2"><rect class="thin" x="1250" y="330" width="270" height="360"/><rect class="thin" x="1400" y="656" width="120" height="34"/><text x="1408" y="678" font-size="15">hoja 2</text><path class="blue" d="M1451.7 475.2 L1451.8 477.0 L1461.0 478.0 L1461.0 482.0 L1451.8 483.0 L1451.7 484.8 L1451.1 490.2 L1450.8 491.9 L1459.5 494.9 L1458.6 498.9 L1449.5 497.8 L1449.0 499.5 L1447.2 504.6 L1446.5 506.3 L1454.3 511.1 L1452.6 514.8 L1443.9 511.7 L1443.0 513.3 L1440.1 517.8 L1439.1 519.3 L1445.7 525.8 L1443.1 529.0 L1435.4 524.0 L1434.2 525.3 L1430.3 529.2 L1429.0 530.4 L1434.0 538.1 L1430.8 540.7 L1424.3 534.1 L1422.8 535.1 L1418.3 538.0 L1416.7 538.9 L1419.8 547.6 L1416.1 549.3 L1411.3 541.5 L1409.6 542.2 L1404.5 544.0 L1402.8 544.5 L1403.9 553.6 L1399.9 554.5 L1396.9 545.8 L1395.2 546.1 L1389.8 546.7 L1388.0 546.8 L1387.0 556.0 L1383.0 556.0 L1382.0 546.8 L1380.2 546.7 L1374.8 546.1 L1373.1 545.8 L1370.1 554.5 L1366.1 553.6 L1367.2 544.5 L1365.5 544.0 L1360.4 542.2 L1358.7 541.5 L1353.9 549.3 L1350.2 547.6 L1353.3 538.9 L1351.7 538.0 L1347.2 535.1 L1345.7 534.1 L1339.2 540.7 L1336.0 538.1 L1341.0 530.4 L1339.7 529.2 L1335.8 525.3 L1334.6 524.0 L1326.9 529.0 L1324.3 525.8 L1330.9 519.3 L1329.9 517.8 L1327.0 513.3 L1326.1 511.7 L1317.4 514.8 L1315.7 511.1 L1323.5 506.3 L1322.8 504.6 L1321.0 499.5 L1320.5 497.8 L1311.4 498.9 L1310.5 494.9 L1319.2 491.9 L1318.9 490.2 L1318.3 484.8 L1318.2 483.0 L1309.0 482.0 L1309.0 478.0 L1318.2 477.0 L1318.3 475.2 L1318.9 469.8 L1319.2 468.1 L1310.5 465.1 L1311.4 461.1 L1320.5 462.2 L1321.0 460.5 L1322.8 455.4 L1323.5 453.7 L1315.7 448.9 L1317.4 445.2 L1326.1 448.3 L1327.0 446.7 L1329.9 442.2 L1330.9 440.7 L1324.3 434.2 L1326.9 431.0 L1334.6 436.0 L1335.8 434.7 L1339.7 430.8 L1341.0 429.6 L1336.0 421.9 L1339.2 419.3 L1345.7 425.9 L1347.2 424.9 L1351.7 422.0 L1353.3 421.1 L1350.2 412.4 L1353.9 410.7 L1358.7 418.5 L1360.4 417.8 L1365.5 416.0 L1367.2 415.5 L1366.1 406.4 L1370.1 405.5 L1373.1 414.2 L1374.8 413.9 L1380.2 413.3 L1382.0 413.2 L1383.0 404.0 L1387.0 404.0 L1388.0 413.2 L1389.8 413.3 L1395.2 413.9 L1396.9 414.2 L1399.9 405.5 L1403.9 406.4 L1402.8 415.5 L1404.5 416.0 L1409.6 417.8 L1411.3 418.5 L1416.1 410.7 L1419.8 412.4 L1416.7 421.1 L1418.3 422.0 L1422.8 424.9 L1424.3 425.9 L1430.8 419.3 L1434.0 421.9 L1429.0 429.6 L1430.3 430.8 L1434.2 434.7 L1435.4 436.0 L1443.1 431.0 L1445.7 434.2 L1439.1 440.7 L1440.1 442.2 L1443.0 446.7 L1443.9 448.3 L1452.6 445.2 L1454.3 448.9 L1446.5 453.7 L1447.2 455.4 L1449.0 460.5 L1449.5 462.2 L1458.6 461.1 L1459.5 465.1 L1450.8 468.1 L1451.1 469.8 Z"/><circle class="blue" cx="1385" cy="480" r="16"/><path class="blue" d="M1309 382 H1461"/><text class="b" x="1385" y="374" font-size="16" text-anchor="middle">Ø 84</text><path class="ink" d="M1472 370 l10 10 l18 -22" style="stroke-width:3"/><circle class="ink" cx="1385" cy="480" r="22" style="stroke-dasharray:5 4"/><path class="ink" d="M1280 600 l10 10 l18 -22" style="stroke-width:3"/><text class="s" x="1385" y="728" font-size="23" text-anchor="middle">2 · Asistente</text></g>
+        <g data-step="3"><rect class="thin" x="1540" y="330" width="270" height="360"/><rect class="thin" x="1690" y="656" width="120" height="34"/><text x="1698" y="678" font-size="15">hoja 3</text><path class="ctr" d="M1550.0 530.0 H1800.0 M1550.0 461.0 H1800.0"/>
+        <rect class="thin" x="1580.0" y="395.2" width="190.0" height="194.8"/>
+        <rect class="ink" x="1540.0" y="524.2" width="131.0" height="11.5"/>
+        <rect class="ink" x="1679.0" y="524.2" width="131.0" height="11.5"/>
+        <rect class="ink" x="1594.0" y="455.2" width="162.0" height="11.5"/>
+        <rect class="blue" x="1619.8" y="512.8" width="11.5" height="34.5"/>
+        <rect class="blue" x="1619.8" y="409.2" width="11.5" height="103.5"/>
+        <rect class="blue" x="1718.7" y="438.0" width="11.5" height="46.0"/>
+        <rect class="blue" x="1718.7" y="484.0" width="11.5" height="92.0"/>
+        <rect class="ink" x="1580.4" y="517.4" width="15.2" height="25.3"/><path class="thin" d="M1580.4 517.4 L1595.6 542.6 M1595.6 517.4 L1580.4 542.6"/>
+        <rect class="ink" x="1641.4" y="517.4" width="15.2" height="25.3"/><path class="thin" d="M1641.4 517.4 L1656.6 542.6 M1656.6 517.4 L1641.4 542.6"/>
+        <rect class="ink" x="1693.4" y="517.4" width="15.2" height="25.3"/><path class="thin" d="M1693.4 517.4 L1708.6 542.6 M1708.6 517.4 L1693.4 542.6"/>
+        <rect class="ink" x="1754.4" y="517.4" width="15.2" height="25.3"/><path class="thin" d="M1754.4 517.4 L1769.6 542.6 M1769.6 517.4 L1754.4 542.6"/>
+        <rect class="ink" x="1602.4" y="448.4" width="15.2" height="25.3"/><path class="thin" d="M1602.4 448.4 L1617.6 473.6 M1617.6 448.4 L1602.4 473.6"/>
+        <rect class="ink" x="1732.4" y="448.4" width="15.2" height="25.3"/><path class="thin" d="M1732.4 448.4 L1747.6 473.6 M1747.6 448.4 L1732.4 473.6"/><text x="1558" y="656" font-size="15">revisó: docente</text><text class="s" x="1675" y="728" font-size="23" text-anchor="middle">3 · Co-desarrolladora</text></g>
+        <rect data-step="1" data-until="1" x="952" y="322" width="286" height="376" rx="8" style="fill:none;stroke:#2f5496;stroke-width:3"/>
+        <rect data-step="2" data-until="2" x="1242" y="322" width="286" height="376" rx="8" style="fill:none;stroke:#2f5496;stroke-width:3"/>
+        <rect data-step="3" data-until="3" x="1532" y="322" width="286" height="376" rx="8" style="fill:none;stroke:#2f5496;stroke-width:3"/>
+        <text class="s" x="960" y="830" font-size="22" data-step="1"><tspan fill="#1f232b">gris: lo hace el docente</tspan><tspan dx="30" fill="#2f5496">azul: lo hace la IA</tspan></text>
+      </svg>
       <div class="src">Merchán-Cruz, «Aprendizaje Progresivo Aumentado con IA» (2026): etapas Fundamentos, Aplicación e Integración, adaptadas a la formación docente.</div>
     </section>
 
@@ -402,7 +566,7 @@
     </section>
 
     <!-- 27 -->
-    <section class="slide" id="s-oficio" data-scene="oficio" data-part="Propuesta" data-steps="4">
+    <section class="slide" id="s-oficio" data-scene="papel" data-part="Propuesta" data-steps="4">
       <div class="col-left" style="top:96px;width:900px">
         <div class="kicker">Propuesta</div>
         <div class="h2" style="margin-top:14px">Tres reglas del oficio</div>
@@ -413,11 +577,97 @@
           <div class="logrows"><span>Nuestro diálogo</span><span>Mis decisiones</span><span>Cómo lo comprobé</span><span>Qué haría mejor</span></div></div>
         <div class="card" data-step="3"><div class="h3" style="font-size:34px"><span class="em-rosa">3</span> · El ritmo</div><div class="body" style="font-size:25px"><span class="sw anil"></span> sin IA &nbsp; <span class="sw rosa"></span> con IA. Después de cada par: ¿qué fue más difícil sin la IA?</div></div>
       </div>
+      <svg class="dwg" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0">
+        <g data-step="3">
+        <text class="s" x="950" y="460" font-size="24">Un semestre de 16 semanas, semana por semana</text>
+        <rect x="950" y="520" width="52" height="70" style="fill:#3a3f48;stroke:#f3efe6;stroke-width:3"/>
+        <text x="976" y="508" font-size="18" text-anchor="middle">1</text>
+        <rect x="1002" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1028" y="508" font-size="18" text-anchor="middle">2</text>
+        <rect x="1054" y="520" width="52" height="70" style="fill:#3a3f48;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1080" y="508" font-size="18" text-anchor="middle">3</text>
+        <rect x="1106" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1132" y="508" font-size="18" text-anchor="middle">4</text>
+        <rect x="1158" y="520" width="52" height="70" style="fill:#3a3f48;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1184" y="508" font-size="18" text-anchor="middle">5</text>
+        <rect x="1210" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1236" y="508" font-size="18" text-anchor="middle">6</text>
+        <rect x="1262" y="520" width="52" height="70" style="fill:#3a3f48;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1288" y="508" font-size="18" text-anchor="middle">7</text>
+        <rect x="1314" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1340" y="508" font-size="18" text-anchor="middle">8</text>
+        <rect x="1366" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1392" y="508" font-size="18" text-anchor="middle">9</text>
+        <rect x="1418" y="520" width="52" height="70" style="fill:#3a3f48;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1444" y="508" font-size="18" text-anchor="middle">10</text>
+        <rect x="1470" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1496" y="508" font-size="18" text-anchor="middle">11</text>
+        <rect x="1522" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1548" y="508" font-size="18" text-anchor="middle">12</text>
+        <rect x="1574" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1600" y="508" font-size="18" text-anchor="middle">13</text>
+        <rect x="1626" y="520" width="52" height="70" style="fill:#3a3f48;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1652" y="508" font-size="18" text-anchor="middle">14</text>
+        <rect x="1678" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1704" y="508" font-size="18" text-anchor="middle">15</text>
+        <rect x="1730" y="520" width="52" height="70" style="fill:#2f5496;stroke:#f3efe6;stroke-width:3"/>
+        <text x="1756" y="508" font-size="18" text-anchor="middle">16</text>
+        <path class="thin" d="M954 606 v12 H1206 v-12"/>
+        <text class="s" x="1080" y="646" font-size="20" text-anchor="middle">Etapa 1 · 3 de 5 sin IA</text>
+        <path class="thin" d="M1214 606 v12 H1518 v-12"/>
+        <text class="s" x="1366" y="646" font-size="20" text-anchor="middle">Etapa 2 · 2 de 6</text>
+        <path class="thin" d="M1526 606 v12 H1778 v-12"/>
+        <text class="s" x="1652" y="646" font-size="20" text-anchor="middle">Etapa 3 · 1 de 5</text>
+        </g>
+      </svg>
       <div class="src" style="max-width:860px">Merchán-Cruz (2026): comprobación con la realidad, rendición de cuentas y ritmo alterno. Semestre de 16 semanas: 3 de 5, 2 de 6 y 1 de 5 semanas sin IA por etapa.</div>
     </section>
 
     <!-- 28 -->
-    <section class="slide" id="s-lunes" data-scene="lunes" data-part="El lunes" data-steps="4">
+    <section class="slide" id="s-docente" data-scene="papel" data-part="Lo central" data-steps="4">
+      <div class="col-left" style="top:96px;width:1000px">
+        <div class="kicker">Lo central</div>
+        <div class="h2" style="margin-top:14px">La labor docente, hoy más relevante que nunca</div>
+      </div>
+      <div class="card" style="position:absolute;left:96px;top:390px;width:820px" data-step="1"><div class="body">La experiencia que solo dan los años, con el conocimiento experto de su materia.</div></div>
+      <div class="card" style="position:absolute;left:96px;top:540px;width:820px" data-step="2"><div class="body">Solo el docente sabe qué competencias deben dominarse <b class="em-cempa">antes que cualquier otra cosa</b>.</div></div>
+      <div class="card" style="position:absolute;left:96px;top:690px;width:820px" data-step="3"><div class="body">Y solo él o ella puede encontrar cómo <b class="em-cempa">potenciar a sus estudiantes con la IA</b>.</div></div>
+      <div class="lead" style="position:absolute;left:96px;top:860px;width:820px" data-step="3">En su materia, nadie puede decidir eso por usted.</div>
+      <svg class="dwg" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0">
+        <g data-step="1">
+        <path class="ink draw" d="M1098.2 560.0 L1097.5 565.0 L1097.6 570.1 L1090.8 573.3 L1088.9 577.3 L1092.2 584.3 L1090.7 589.6 L1087.1 593.4 L1080.0 593.3 L1075.3 594.9 L1074.6 602.5 L1069.6 604.1 L1064.8 605.6 L1058.9 601.8 L1054.5 602.9 L1050.0 610.4 L1044.8 609.8 L1039.6 608.9 L1036.1 602.8 L1032.5 599.3 L1025.8 601.9 L1021.0 600.0 L1016.7 597.0 L1016.5 590.2 L1013.4 586.6 L1008.7 583.8 L1004.9 580.1 L1002.9 575.3 L1006.9 569.2 L1007.3 564.5 L1001.1 560.0 L1002.6 555.0 L1000.7 549.5 L1007.0 546.0 L1009.7 542.0 L1008.1 535.8 L1009.3 530.4 L1013.4 527.1 L1019.7 526.4 L1023.5 523.5 L1025.5 517.5 L1030.2 515.5 L1034.8 513.1 L1040.9 517.2 L1045.5 517.3 L1050.0 511.6 L1055.2 510.3 L1059.9 513.5 L1063.1 519.5 L1068.1 519.4 L1074.1 518.2 L1078.9 520.3 L1082.7 523.7 L1082.3 530.9 L1086.9 533.2 L1091.6 536.0 L1094.5 540.2 L1095.7 545.2 L1093.5 550.8 L1093.0 555.5 L1098.5 560.0"/><circle class="ink draw" cx="1050" cy="560" r="11"/>
+        <text class="s" x="1050" y="660" font-size="24" text-anchor="middle">boceto</text>
+        <path class="thin" d="M1112 560 H1160"/><path d="M1160.0 560.0 l-16.0 -6 v12 z" fill="#1f232b"/>
+        <path class="ink draw" d="M1261.4 556.0 L1261.5 557.3 L1268.0 558.3 L1268.0 561.7 L1261.5 562.7 L1261.4 564.0 L1260.7 568.4 L1260.4 569.6 L1266.3 572.6 L1265.2 575.9 L1258.7 574.8 L1258.2 575.9 L1256.2 579.9 L1255.5 581.0 L1260.2 585.6 L1258.2 588.4 L1252.3 585.4 L1251.5 586.3 L1248.3 589.5 L1247.4 590.3 L1250.4 596.2 L1247.6 598.2 L1243.0 593.5 L1241.9 594.2 L1237.9 596.2 L1236.8 596.7 L1237.9 603.2 L1234.6 604.3 L1231.6 598.4 L1230.4 598.7 L1226.0 599.4 L1224.7 599.5 L1223.7 606.0 L1220.3 606.0 L1219.3 599.5 L1218.0 599.4 L1213.6 598.7 L1212.4 598.4 L1209.4 604.3 L1206.1 603.2 L1207.2 596.7 L1206.1 596.2 L1202.1 594.2 L1201.0 593.5 L1196.4 598.2 L1193.6 596.2 L1196.6 590.3 L1195.7 589.5 L1192.5 586.3 L1191.7 585.4 L1185.8 588.4 L1183.8 585.6 L1188.5 581.0 L1187.8 579.9 L1185.8 575.9 L1185.3 574.8 L1178.8 575.9 L1177.7 572.6 L1183.6 569.6 L1183.3 568.4 L1182.6 564.0 L1182.5 562.7 L1176.0 561.7 L1176.0 558.3 L1182.5 557.3 L1182.6 556.0 L1183.3 551.6 L1183.6 550.4 L1177.7 547.4 L1178.8 544.1 L1185.3 545.2 L1185.8 544.1 L1187.8 540.1 L1188.5 539.0 L1183.8 534.4 L1185.8 531.6 L1191.7 534.6 L1192.5 533.7 L1195.7 530.5 L1196.6 529.7 L1193.6 523.8 L1196.4 521.8 L1201.0 526.5 L1202.1 525.8 L1206.1 523.8 L1207.2 523.3 L1206.1 516.8 L1209.4 515.7 L1212.4 521.6 L1213.6 521.3 L1218.0 520.6 L1219.3 520.5 L1220.3 514.0 L1223.7 514.0 L1224.7 520.5 L1226.0 520.6 L1230.4 521.3 L1231.6 521.6 L1234.6 515.7 L1237.9 516.8 L1236.8 523.3 L1237.9 523.8 L1241.9 525.8 L1243.0 526.5 L1247.6 521.8 L1250.4 523.8 L1247.4 529.7 L1248.3 530.5 L1251.5 533.7 L1252.3 534.6 L1258.2 531.6 L1260.2 534.4 L1255.5 539.0 L1256.2 540.1 L1258.2 544.1 L1258.7 545.2 L1265.2 544.1 L1266.3 547.4 L1260.4 550.4 L1260.7 551.6 Z"/><circle class="thin" cx="1222" cy="560" r="10"/><path class="ctr" d="M1162 560 H1282 M1222 500 V620"/><path class="thin" d="M1176 494 H1268"/><path d="M1176.0 494.0 l16.0 -6 v12 z" fill="#1f232b"/><path d="M1268.0 494.0 l-16.0 -6 v12 z" fill="#1f232b"/>
+        <text class="s" x="1222" y="660" font-size="24" text-anchor="middle">plano</text>
+        <path class="thin" d="M1284 560 H1332"/><path d="M1332.0 560.0 l-16.0 -6 v12 z" fill="#1f232b"/>
+        <ellipse class="soft draw" cx="1394" cy="546" rx="48" ry="18"/><path class="ink draw" d="M1346 546 V576 A48 18 0 0 0 1442 576 V546"/><ellipse class="thin draw" cx="1394" cy="546" rx="12" ry="5"/>
+        <text class="s" x="1394" y="660" font-size="24" text-anchor="middle">pieza</text>
+        <path class="thin" d="M1456 560 H1504"/><path d="M1504.0 560.0 l-16.0 -6 v12 z" fill="#1f232b"/>
+        <path class="ink draw" d="M1580.8 564.5 L1580.9 565.6 L1586.0 566.5 L1586.0 569.5 L1580.9 570.4 L1580.8 571.5 L1580.1 575.3 L1579.8 576.3 L1584.3 578.9 L1583.3 581.7 L1578.2 580.8 L1577.7 581.8 L1575.8 585.1 L1575.2 586.0 L1578.5 590.0 L1576.6 592.3 L1572.1 589.7 L1571.4 590.4 L1568.4 592.9 L1567.5 593.5 L1569.3 598.4 L1566.7 599.9 L1563.4 595.9 L1562.4 596.4 L1558.7 597.7 L1557.7 598.0 L1557.7 603.2 L1554.8 603.7 L1553.0 598.8 L1551.9 598.9 L1548.1 598.9 L1547.0 598.8 L1545.2 603.7 L1542.3 603.2 L1542.3 598.0 L1541.3 597.7 L1537.6 596.4 L1536.6 595.9 L1533.3 599.9 L1530.7 598.4 L1532.5 593.5 L1531.6 592.9 L1528.6 590.4 L1527.9 589.7 L1523.4 592.3 L1521.5 590.0 L1524.8 586.0 L1524.2 585.1 L1522.3 581.8 L1521.8 580.8 L1516.7 581.7 L1515.7 578.9 L1520.2 576.3 L1519.9 575.3 L1519.2 571.5 L1519.1 570.4 L1514.0 569.5 L1514.0 566.5 L1519.1 565.6 L1519.2 564.5 L1519.9 560.7 L1520.2 559.7 L1515.7 557.1 L1516.7 554.3 L1521.8 555.2 L1522.3 554.2 L1524.2 550.9 L1524.8 550.0 L1521.5 546.0 L1523.4 543.7 L1527.9 546.3 L1528.6 545.6 L1531.6 543.1 L1532.5 542.5 L1530.7 537.6 L1533.3 536.1 L1536.6 540.1 L1537.6 539.6 L1541.3 538.3 L1542.3 538.0 L1542.3 532.8 L1545.2 532.3 L1547.0 537.2 L1548.1 537.1 L1551.9 537.1 L1553.0 537.2 L1554.8 532.3 L1557.7 532.8 L1557.7 538.0 L1558.7 538.3 L1562.4 539.6 L1563.4 540.1 L1566.7 536.1 L1569.3 537.6 L1567.5 542.5 L1568.4 543.1 L1571.4 545.6 L1572.1 546.3 L1576.6 543.7 L1578.5 546.0 L1575.2 550.0 L1575.8 550.9 L1577.7 554.2 L1578.2 555.2 L1583.3 554.3 L1584.3 557.1 L1579.8 559.7 L1580.1 560.7 Z"/><path class="ink draw" d="M1621.6 532.6 L1621.8 533.6 L1624.9 534.5 L1624.9 537.5 L1621.8 538.4 L1621.6 539.4 L1620.5 543.2 L1620.1 544.2 L1622.3 546.6 L1620.6 549.1 L1617.5 548.1 L1616.8 549.0 L1613.9 551.5 L1613.0 552.1 L1613.5 555.3 L1610.7 556.6 L1608.6 554.1 L1607.6 554.4 L1603.8 554.9 L1602.7 554.9 L1601.4 557.9 L1598.4 557.5 L1598.0 554.2 L1596.9 553.9 L1593.4 552.3 L1592.5 551.7 L1589.8 553.6 L1587.5 551.6 L1588.9 548.6 L1588.2 547.8 L1586.1 544.5 L1585.7 543.6 L1582.4 543.6 L1581.5 540.7 L1584.3 539.0 L1584.2 537.9 L1584.2 534.1 L1584.3 533.0 L1581.5 531.3 L1582.4 528.4 L1585.7 528.4 L1586.1 527.5 L1588.2 524.2 L1588.9 523.4 L1587.5 520.4 L1589.8 518.4 L1592.5 520.3 L1593.4 519.7 L1596.9 518.1 L1598.0 517.8 L1598.4 514.5 L1601.4 514.1 L1602.7 517.1 L1603.8 517.1 L1607.6 517.6 L1608.6 517.9 L1610.7 515.4 L1613.5 516.7 L1613.0 519.9 L1613.9 520.5 L1616.8 523.0 L1617.5 523.9 L1620.6 522.9 L1622.3 525.4 L1620.1 527.8 L1620.5 528.8 Z"/><circle class="thin" cx="1548" cy="566" r="6"/><circle class="thin" cx="1602" cy="538" r="5"/>
+        <text class="s" x="1566" y="660" font-size="24" text-anchor="middle">ensamble</text>
+        <path class="thin" d="M1628 560 H1676"/><path d="M1676.0 560.0 l-16.0 -6 v12 z" fill="#1f232b"/>
+        <rect class="soft draw" x="1678" y="540" width="40" height="58"/><path class="ink draw" d="M1740 600 h28 M1754 600 V568 L1740 530 L1780 516 V538"/><path class="ink" d="M1780 538 h-8 v10 M1780 538 h8 v10"/><path class="thin" d="M1668 600 H1808"/>
+        <text class="s" x="1738" y="660" font-size="24" text-anchor="middle">celda</text>
+        </g>
+        <g data-step="2">
+        <rect class="ink" x="988" y="488" width="124" height="206" rx="6"/>
+        <text class="s" x="1050" y="474" font-size="24" text-anchor="middle">a mano, primero</text>
+        </g>
+        <g data-step="3">
+        <path class="blue" d="M1284 560 H1332"/><path d="M1332 560 l-16 -6 v12 z" fill="#2f5496"/>
+        <text class="b" x="1308" y="546" font-size="22" text-anchor="middle">IA</text>
+        <path class="blue" d="M1456 560 H1504"/><path d="M1504 560 l-16 -6 v12 z" fill="#2f5496"/>
+        <text class="b" x="1480" y="546" font-size="22" text-anchor="middle">IA</text>
+        <path class="blue" d="M1628 560 H1676"/><path d="M1676 560 l-16 -6 v12 z" fill="#2f5496"/>
+        <text class="b" x="1652" y="546" font-size="22" text-anchor="middle">IA</text>
+        <path class="blue" d="M1172 682 v14 H1808 v-14"/>
+        <text class="b s" x="1490" y="728" font-size="24" text-anchor="middle">con la IA: más lejos y más rápido, sobre su boceto</text>
+        </g>
+      </svg>
+    </section>
+
+    <section class="slide" id="s-lunes" data-scene="papel" data-part="El lunes" data-steps="4">
       <div class="col-left" style="top:96px;width:1700px">
         <div class="kicker">Sin esperar a nadie</div>
         <div class="h2" style="margin-top:14px">Lo que cada quien puede hacer el lunes</div>
@@ -430,15 +680,15 @@
     </section>
 
     <!-- 29 -->
-    <section class="slide shade-left" id="s-tejido" data-scene="loom" data-part="Cierre" data-steps="2">
+    <section class="slide shade-left" id="s-tejido" data-scene="fabrica" data-part="Cierre" data-steps="2">
       <div class="close-block" data-step="1">
-        <div class="h2" style="font-size:84px">Un hilo no hace una tela.</div>
-        <div class="h2 em-cempa" style="font-size:84px;margin-top:6px">La hace quien sabe tejer.</div>
+        <div class="h2" style="font-size:76px">Todo empieza con un boceto a mano,</div>
+        <div class="h2 em-cempa" style="font-size:76px;margin-top:6px">y con alguien que sabe qué va primero.</div>
       </div>
     </section>
 
     <!-- 30 -->
-    <section class="slide shade-left" id="s-preguntas" data-scene="loom" data-part="Preguntas">
+    <section class="slide shade-left" id="s-preguntas" data-scene="fabrica" data-part="Preguntas">
       <div class="title-block" style="top:300px">
         <div class="kicker">Gracias</div>
         <div class="h1" style="font-size:132px">Preguntas</div>
@@ -457,7 +707,7 @@
         <div class="h2" style="margin-top:16px">Cuando el diseño es docente, el resultado se invierte</div>
       </div>
       <div class="cap-abs" style="left:150px;top:880px" data-step="1">Harvard · física · experimento controlado</div>
-      <div class="cap-abs" style="left:1000px;top:880px" data-step="2">Nigeria · Banco Mundial · después de clases, con docentes · resultado preliminar</div>
+      <div class="cap-abs" style="left:1000px;top:880px;width:820px;white-space:normal" data-step="2">Nigeria · Banco Mundial · después de clases, con docentes · resultado preliminar</div>
       <div class="src">Kestin, Miller et al., Scientific Reports 15:17458, 2025 · De Simone et al., Banco Mundial, 9 ene 2025.</div>
     </section>
 
@@ -488,6 +738,7 @@
 <script src="js/scenes-c.js"></script>
 <script src="js/scenes-d.js"></script>
 <script src="js/scenes-e.js"></script>
+<script src="js/boceto.js"></script>
 <script>if (D.STATIC) document.body.classList.add('static'); D.start();</script>
 </body>
 </html>

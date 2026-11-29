@@ -8,7 +8,7 @@ var D = window.D, W = D.W, u = D.u, C = D.C;
 D.scene('diseno', {
   build: function (g) {
     this.a1 = W.skein(C.dim, { n: 9, R: 0.42, glow: 0.35 }); this.a1.g.position.set(-6.2, -2.6, 0); g.add(this.a1.g);
-    this.a2 = W.skein(C.jade, { n: 11, R: 0.5, glow: 0.95 }); this.a2.g.position.set(-3.6, -2.6, 0); g.add(this.a2.g);
+    this.a2 = W.skein(C.cempa, { n: 11, R: 0.5, glow: 0.95 });   /* the AI tutor: blue */ this.a2.g.position.set(-3.6, -2.6, 0); g.add(this.a2.g);
     g.add(W.rod([-7.6, -2.6, 0], [-2.2, -2.6, 0], C.cal, 0.025, 0.3));
     this.b1 = W.hbar(C.cempa, { n: 6, R: 0.2, glow: 0.5 }); this.b1.g.position.set(1.4, 0.4, 0); g.add(this.b1.g);
     this.b2 = W.hbar(C.jade, { n: 7, R: 0.26, glow: 0.95 }); this.b2.g.position.set(1.4, -1.2, 0); g.add(this.b2.g);
@@ -111,13 +111,13 @@ D.scene('bienestar', {
     for (var i = 0; i < n; i++) {
       var a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1), r = 2.6 * Math.cbrt(Math.random());
       to[i * 3] = Math.cos(a) * Math.sin(b) * r; to[i * 3 + 1] = Math.cos(b) * r * 0.9; to[i * 3 + 2] = Math.sin(a) * Math.sin(b) * r;
-      fr[i * 3] = (Math.random() - 0.5) * 26; fr[i * 3 + 1] = (Math.random() - 0.5) * 15; fr[i * 3 + 2] = -8 + Math.random() * 8;
+      fr[i * 3] = -2 + Math.random() * 7; fr[i * 3 + 1] = -3.2 + Math.random() * 5.2; fr[i * 3 + 2] = -3 + Math.random() * 3;   /* paper: clear of the title */
       var c = Math.random() < 0.7 ? C.rosa : C.cempa; col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; sz[i] = 9;
     }
     ['aFrom', 'aTo', 'aCol', 'aSize'].forEach(function (nm) { P.geo.attributes[nm].needsUpdate = true; });
     this.grp = new THREE.Group(); this.grp.add(P.pts); this.grp.position.set(4.8, -0.4, 0); g.add(this.grp);
     this.mix = new u.Tween(0);
-    this.l = D.label('<div class="tag"><span class="val em-rosa">91,935</span><small>estudiantes · la SEP lo reporta como el 9% · cada luz son 100</small></div>', 'b', u.V3(4.8, -3.6, 0), 'bienestar');
+    this.l = D.label('<div class="tag"><span class="val em-rosa">91,935</span><small>estudiantes · la SEP lo reporta como el 9% · cada punto son 100</small></div>', 'b', u.V3(4.8, -3.6, 0), 'bienestar');
   },
   enter: function () { this.mix.set(0); },
   step: function (id, k, now, fresh) {
@@ -169,115 +169,15 @@ D.scene('unesco', {
   }
 });
 
-/* ===== loose courses that never cross, then a route woven on real work ===== */
-D.scene('cursos', {
-  build: function (g) {
-    var L = this.L = W.loom({ K: 26, M: 12, W: 8.6, H: 4.8, A: 0.07, r: 0.04, rw: 0.12, warpGlow: 0.05, weftGlow: 0.7,
-      pattern: function (c, r) { return [C.rosa, C.cempa, C.jade][r % 3]; }, warpCol: function () { return C.dim; } });
-    L.g.position.set(5.0, -0.9, 0); g.add(L.g);
-    var rnd = LM.rng(19);
-    L.wefts.forEach(function (m) {
-      m.userData.lo = { p: u.V3((rnd() - 0.5) * 6, (rnd() - 0.5) * 4.5, (rnd() - 0.5) * 4), r: u.V3((rnd() - 0.5) * 1.4, (rnd() - 0.5) * 1.2, (rnd() - 0.5) * 1.6), s: 0.4 + rnd() * 0.3 };
-    });
-    this.wv = new u.Tween(0);
-  },
-  enter: function () { this.wv.set(0); },
-  step: function (id, k, now, fresh) {
-    this.k = k;
-    D.view({ pos: [0.8, 0.4, 17], tgt: [0.8, -0.2, 0], drift: 0.2 }, fresh ? 0 : 1.2);
-    this.wv.to(k >= 2 ? 1 : 0, 3.2, now);
-  },
-  update: function (t) {
-    var w = this.wv.tick(t), k = this.k, L = this.L;
-    L.wefts.forEach(function (m, j) {
-      var lo = m.userData.lo, f = 1 - w;
-      m.visible = true; m.geometry.setDrawRange(0, Infinity);
-      m.position.set(lo.p.x * f + Math.sin(t * 0.4 + j) * 0.2 * f, lo.p.y * f + Math.cos(t * 0.3 + j) * 0.2 * f, lo.p.z * f);
-      m.rotation.set(lo.r.x * f, lo.r.y * f + Math.sin(t * 0.2 + j) * 0.1 * f, lo.r.z * f);
-      var sc = lo.s + (1 - lo.s) * w; m.scale.set(sc, 1, 1);
-      m.material.uniforms.uDim.value = k === 0 ? 0.45 : 1;
-    });
-    L.warps.forEach(function (m) { m.visible = w > 0.05; m.material.uniforms.uDim.value = w; });
-    L.bead.visible = false;
-  }
-});
+/* (scene «cursos» removed: the paper version draws this slide in SVG) */
 
-/* ===== the route: a woven road in three stages, the AI thread thickening ===== */
-D.scene('ruta', {
-  build: function (g) {
-    var stageOf = function (r) { return r < 20 ? 0 : r < 40 ? 1 : 2; };
-    var L = this.L = W.loom({ K: 12, M: 60, W: 4.2, H: 42, A: 0.06, r: 0.04, rw: 0.1, warpGlow: 0.05, weftGlow: 0.55,
-      pattern: function (c, r) { var s = stageOf(r), m = r % 5; return (s === 0 ? m === 0 : s === 1 ? m <= 1 : m <= 2) ? C.rosa : C.anil; },
-      warpCol: function () { return C.dim; } });
-    L.g.rotation.x = -Math.PI / 2; L.g.position.set(5.4, -1.6, -19); g.add(L.g);
-    /* the AI thread running down the middle, thicker in each stage */
-    var self = this; this.ai = [];
-    [0.04, 0.075, 0.12].forEach(function (r, s) {
-      var z0 = 2 - s * 14, z1 = z0 - 14, pts = [];
-      for (var q = 0; q <= 40; q++) { var z = z0 + (z1 - z0) * q / 40; pts.push(u.V3(5.4 + Math.sin(z * 0.7) * 0.25, -1.35 + r, z)); }
-      var geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, r, 8, false); W.colourTube(geo, function () { return C.rosa; });
-      var m = new THREE.Mesh(geo, W.threadMat(0.7)); g.add(m); self.ai.push(m);
-    });
-    var names = ['1 · La IA como consultora', '2 · La IA como asistente', '3 · La IA como co-desarrolladora'];
-    this.labs = names.map(function (n, s) { return D.label('<div class="stage">' + n + '</div>', 'r', u.V3(3.0, -1.3, -3 - s * 14), 'ruta'); });
-  },
-  step: function (id, k, now, fresh) {
-    this.k = k;
-    var V = [
-      { pos: [2.0, 8.0, 11], tgt: [3.6, -1.6, -16] },
-      { pos: [1.0, 3.4, 5.5], tgt: [3.4, -1.6, -8] },
-      { pos: [1.0, 3.4, -8.5], tgt: [3.4, -1.6, -22] },
-      { pos: [1.0, 3.4, -22.5], tgt: [3.4, -1.6, -36] }
-    ][k];
-    D.view({ pos: V.pos, tgt: V.tgt, drift: 0.12 }, fresh ? 0 : 2.0);
-    this.labs.forEach(function (L, s) { L.show = k === s + 1; });
-    this.ai.forEach(function (m, s) { m.visible = k === 0 || k >= s + 1; });
-  },
-  update: function (t) { this.ai.forEach(function (m, s) { m.material.uniforms.uGlow.value = 0.6 + 0.2 * Math.sin(t * 2 + s); }); }
-});
+/* (scene «ruta» removed: the paper version draws this slide in SVG) */
 
 /* ===== the rules of the craft: a semester woven week by week, without AI (añil) and with AI (rosa) ===== */
 /* sixteen weeks; stage 1 (weeks 1-5) 3 of 5 weeks without AI, stage 2 (6-11) 2 of 6, stage 3 (12-16) 1 of 5 */
 var SEM = [0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1];
 D.SEM = SEM;
-D.scene('oficio', {
-  build: function (g) {
-    var L = this.L = W.loom({ K: 28, M: 16, W: 6.8, H: 6.6, A: 0.07, r: 0.04, rw: 0.15, warpGlow: 0.06, weftGlow: 0.75,
-      pattern: function (c, r) { return SEM[r] ? C.rosa : C.anil; }, warpCol: function () { return C.dim; } });
-    L.g.position.set(5.6, -0.9, 0); L.g.rotation.y = -0.26; g.add(L.g);
-    var anilBright = new THREE.Color(0x5b74ff);
-    L.wefts.forEach(function (m, j) { if (!SEM[j]) m.material.uniforms.uTint.value.set(anilBright.r, anilBright.g, anilBright.b); });
-    var self = this;
-    this.labs = [['Etapa 1', 2], ['Etapa 2', 7.5], ['Etapa 3', 13]].map(function (s) {
-      var row = s[1], y = -3.3 + (row + 0.5) * (6.6 / 16);
-      var v = u.V3(-3.6, y, 0); return D.label('<div class="cap">' + s[0] + '</div>', 'r', function () { var p = v.clone(); L.g.localToWorld(p); return p.add(u.V3(-0.2, 0, 0)); }, 'oficio');
-    });
-    this.p = 0;
-  },
-  enter: function () { this.p = 0; },
-  step: function (id, k, now, fresh) {
-    this.k = k; this.t3 = now;
-    D.view({ pos: [0.6, 0.2, 17], tgt: [0.6, -0.3, 0], drift: 0.15 }, fresh ? 0 : 1.2);
-    this.labs.forEach(function (L) { L.show = k >= 3; });
-  },
-  update: function (t) {
-    var k = this.k;
-    this.p = k >= 3 ? (D.STATIC ? 16 : Math.min(16, (t - this.t3) * 2.4)) : 0;
-    this.L.weave(this.p);
-    this.L.warps.forEach(function (m) { m.material.uniforms.uDim.value = k >= 3 ? 1 : 0.55; });
-  }
-});
+/* (scene «oficio» removed: the paper version draws this slide in SVG) */
 
-/* ===== Monday: a quiet cloth behind three columns ===== */
-D.scene('lunes', {
-  build: function (g) {
-    var L = this.L = W.loom({ K: 40, M: 20, W: 26, H: 13, A: 0.07, r: 0.04, rw: 0.11, warpGlow: 0.04, weftGlow: 0.35,
-      pattern: function (c, r) { return [C.rosa, C.cempa, C.jade][Math.floor(c / 14) % 3]; }, warpCol: function () { return C.dim; } });
-    L.g.position.set(0, 0, -7); g.add(L.g);
-    L.wefts.forEach(function (m) { m.material.uniforms.uDim.value = 0.13; });
-    L.warps.forEach(function (m) { m.material.uniforms.uDim.value = 0.22; });
-  },
-  step: function (id, k, now, fresh) { D.view({ pos: [0, 0, 16], tgt: [0, 0, 0], drift: 0.3 }, fresh ? 0 : 1.2); },
-  update: function (t) { this.L.g.rotation.y = Math.sin(t * 0.1) * 0.05; }
-});
+/* (scene «lunes» removed: the paper version draws this slide in SVG) */
 })();

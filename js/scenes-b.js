@@ -16,7 +16,7 @@ D.scene('sala', {
       for (var i = 0; i < n; i++) {
         var th = (-0.95 + 1.9 * (i + 0.5) / n);
         var p = S0.clone().add(u.V3(R * Math.sin(th), r * 0.46, -R * Math.cos(th)));
-        var seat = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.09, 0.26), new THREE.MeshStandardMaterial({ color: 0x2b2660, roughness: 0.7 }));
+        var seat = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.09, 0.26), new THREE.MeshStandardMaterial({ color: 0xd3cec3, roughness: 0.8 }));
         seat.position.copy(p); seat.rotation.y = -th; g.add(seat);
         var back = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.24, 0.05), seat.material);
         back.position.copy(p).add(u.V3(-Math.sin(th) * 0.14, 0.14, Math.cos(th) * -0.14)); back.rotation.y = -th; g.add(back);
@@ -63,7 +63,7 @@ D.scene('sala', {
       var s = this.seats[this.order[i]], on = i < n;
       s.lit = D.STATIC ? (on ? 1 : 0) : u.lerp(s.lit, on ? 1 : 0, 0.15);
       var m = s.b.material.uniforms; m.uGlow.value = 0.15 + s.lit * 1.1;
-      m.uTint.value.set(u.lerp(0.55, C.cempa.r, s.lit), u.lerp(0.52, C.cempa.g, s.lit), u.lerp(0.62, C.cempa.b, s.lit));
+      m.uTint.value.set(u.lerp(0.74, C.cempa.r, s.lit), u.lerp(0.72, C.cempa.g, s.lit), u.lerp(0.68, C.cempa.b, s.lit));
       s.b.scale.setScalar(1 + s.lit * 0.35);
     }
     this.bars.forEach(function (B) { B.h.set(B.tw.tick(t) * 4.2); });
@@ -79,7 +79,7 @@ D.scene('loro', {
     for (var i = 0; i < 900; i++) {
       var x = (Math.random() - 0.5) * 30, y = (Math.random() - 0.5) * 16, z = -4 - Math.random() * 10;
       fr[i * 3] = to[i * 3] = x; fr[i * 3 + 1] = to[i * 3 + 1] = y; fr[i * 3 + 2] = to[i * 3 + 2] = z;
-      var c = [C.rosa, C.cempa, C.jade, C.lila][i % 4]; col[i * 3] = c.r * 0.5; col[i * 3 + 1] = c.g * 0.5; col[i * 3 + 2] = c.b * 0.5; sz[i] = 4;
+      var c = C.dim; col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; sz[i] = 2.6;   /* paper: a faint texture of read words */
     }
     ['aFrom', 'aTo', 'aCol', 'aSize'].forEach(function (nm) { P.geo.attributes[nm].needsUpdate = true; });
     P.u.uMix.value = 1; g.add(P.pts);
@@ -201,7 +201,8 @@ D.scene('eniag', {
     for (var i = 0; i < n; i++) {
       var r = 3.9 * Math.sqrt((i + 0.5) / n), a = i * ga;
       to[i * 3] = Math.cos(a) * r; to[i * 3 + 1] = Math.sin(a) * r; to[i * 3 + 2] = 0;
-      fr[i * 3] = (Math.random() - 0.5) * 24; fr[i * 3 + 1] = (Math.random() - 0.5) * 14; fr[i * 3 + 2] = -6 + Math.random() * 8;
+      /* paper: the scattered start stays to the right of and below the title */
+      fr[i * 3] = -2.5 + Math.random() * 7; fr[i * 3 + 1] = -3 + Math.random() * 5.4; fr[i * 3 + 2] = -3 + Math.random() * 3;
       var c = r < 1.3 ? C.rosa : r < 2.6 ? C.cempa : C.jade; col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; sz[i] = 6.5;
     }
     ['aFrom', 'aTo', 'aCol', 'aSize'].forEach(function (nm) { P.geo.attributes[nm].needsUpdate = true; });
@@ -220,7 +221,7 @@ D.scene('eniag', {
   update: function (t) {
     this.P.u.uMix.value = this.mix.tick(t);
     this.P.pts.rotation.z = -t * 0.12;
-    this.thread.visible = this.mix.v > 0.9;
+    this.thread.visible = false;   /* paper version: the institutions as points only */
   }
 });
 
@@ -266,29 +267,7 @@ D.scene('espejo', {
   }
 });
 
-/* ===== six threads, six challenges ===== */
-D.scene('desafios', {
-  build: function (g) {
-    var cols = [C.jade, C.cempa, C.rosa, C.lila, C.barro, C.anil], self = this; this.th = [];
-    var names = ['Entender la máquina', 'Evaluar de otra manera', 'Aprender, no solo entregar', 'Cerrar brechas', 'Reglas claras', 'Formar a los formadores'];
-    cols.forEach(function (c, i) {
-      var y = 1.6 - i * 1.0, pts = [];
-      for (var s = 0; s <= 80; s++) { var x = -13 + s * 0.33; pts.push(u.V3(x, y + Math.sin(x * 0.5 + i) * 0.18, Math.cos(x * 0.4 + i * 2) * 0.6)); }
-      var geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 240, 0.09, 8, false); W.colourTube(geo, function () { return c; });
-      var m = new THREE.Mesh(geo, W.threadMat(0.85)); g.add(m);
-      self.th.push({ m: m, n: geo.index.count, tw: new u.Tween(0) });
-      self.th[i].lab = D.label('<div class="chal"><b>' + (i + 1) + '</b> ' + names[i] + '</div>', 'l', u.V3(-7.6, y + 0.02, 0.4), 'desafios');
-    });
-  },
-  step: function (id, k, now, fresh) {
-    D.view({ pos: [0.5, 0, 17], tgt: [0.5, 0, 0], drift: 0.2 }, fresh ? 0 : 1.2);
-    this.th.forEach(function (T, i) { T.tw.to(1, 1.2 + i * 0.25, now - (fresh ? 0 : 0)); T.lab.show = k >= 1; });
-  },
-  enter: function () { this.th.forEach(function (T) { T.tw.set(0); }); },
-  update: function (t) {
-    this.th.forEach(function (T, i) { var v = T.tw.tick(t); T.m.geometry.setDrawRange(0, Math.floor(T.n * v / 6) * 6); T.m.position.y = Math.sin(t * 0.6 + i) * 0.05; });
-  }
-});
+/* (scene «desafios» removed: the paper version draws this slide in SVG) */
 
 /* ===== the audit: 21 first drafts, and the tick that is always printed ===== */
 var DRAFTS = [
@@ -362,9 +341,9 @@ D.scene('evaluacion', {
     var plane = new THREE.Mesh(new THREE.PlaneGeometry(Wd, Hd, 1, 1), new THREE.ShaderMaterial({
       uniforms: { uOp: { value: 1 } },
       vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-      fragmentShader: 'varying vec2 vUv;uniform float uOp;void main(){vec3 red=vec3(1.0,.30,.18),grn=vec3(.05,.85,.55),bg=vec3(.07,.06,.17);' +
+      fragmentShader: 'varying vec2 vUv;uniform float uOp;void main(){vec3 red=vec3(.66,.26,.18),ink=vec3(.12,.14,.17),bg=vec3(.975,.965,.94);' +
         'float r=smoothstep(.35,1.0,vUv.x)*smoothstep(.65,0.0,vUv.y);float g=smoothstep(.65,0.0,vUv.x)*smoothstep(.35,1.0,vUv.y);' +
-        'vec3 c=bg+red*r*.42+grn*g*.36;vec2 q=fract(vUv*vec2(13.0,5.6));float l=step(.97,q.x)+step(.965,q.y);c+=vec3(.25,.22,.5)*min(l,1.0)*.35;' +
+        'vec3 c=mix(bg,red,r*.30);c=mix(c,vec3(.86,.85,.82),g*.45);vec2 q=fract(vUv*vec2(13.0,5.6));float l=step(.97,q.x)+step(.965,q.y);c=mix(c,ink,min(l,1.0)*.18);' +
         'gl_FragColor=vec4(c,uOp);}'
     }));
     this.map = new THREE.Group(); this.map.add(plane); this.map.rotation.x = -0.36; this.map.position.set(1.8, -1.5, 0); g.add(this.map);
@@ -415,7 +394,7 @@ D.scene('detectores', {
       m.position.set(-3.0 + c * 0.52, 2.0 - r * 0.7, 0); g.add(m);
       /* rank in the shuffled order: the first 56 are flagged on average (61 %), up to 89 by at least one detector (97 %) */
       var rank = ord.indexOf(i);
-      self.cards.push({ m: m, rank: rank, col: C.cal.clone() });
+      self.cards.push({ m: m, rank: rank, col: C.dim.clone() });
     }
     this.grp = g; g.position.set(5.0, -0.9, 0); g.rotation.y = -0.3;
   },
@@ -426,7 +405,7 @@ D.scene('detectores', {
   update: function (t) {
     var k = this.k, dt = D.STATIC ? 99 : t - this.t1;
     this.cards.forEach(function (C_, i) {
-      var target = C.cal;
+      var target = C.dim;
       if (k >= 1 && C_.rank < 56 && dt > C_.rank * 0.035) target = C.barro;
       else if (k >= 1 && C_.rank < 89 && dt > 2.2 + (C_.rank - 56) * 0.03) target = C.cempa;
       C_.col.lerp(target, D.STATIC ? 1 : 0.1);

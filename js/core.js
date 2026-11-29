@@ -5,9 +5,9 @@
 'use strict';
 var Q = new URLSearchParams(location.search);
 var D = window.D = { scenes: {}, u: {} };
-D.FX = !Q.has('lite');
+D.FX = Q.has('fx');                  // paper theme: no glow pass unless asked for with ?fx
 D.STATIC = Q.has('static');          // final states, no motion: for checks and screenshots
-var BG = new THREE.Color(0x0b0920);
+var BG = new THREE.Color(0xf3efe6);   // paper
 D.BG = BG;
 
 /* ---------- small helpers ---------- */
@@ -25,22 +25,24 @@ D.u = { clamp: clamp, lerp: lerp, ease: ease, easeOut: easeOut, V3: V3, Tween: T
 
 /* ---------- palette: añil night, rosa mexicano, cempasúchil, jade, cal, barro ---------- */
 D.C = {
-  anil: new THREE.Color(0x2a3a8f), anilDeep: new THREE.Color(0x141a4a),
-  rosa: new THREE.Color(0xff1f8e), cempa: new THREE.Color(0xff8c0a), jade: new THREE.Color(0x0fcf8f),
-  cal: new THREE.Color(0xfff3dc), barro: new THREE.Color(0xff5a36), lila: new THREE.Color(0x9b7bff),
-  dim: new THREE.Color(0x3b3770)
+  /* paper theme: graphite = by hand / without AI, the one blue = with AI or the highlighted figure,
+     greys for the rest, a muted red only for errors. The old names stay so the scenes keep working. */
+  anil: new THREE.Color(0x9aa3b5), anilDeep: new THREE.Color(0xd4cfc4),
+  rosa: new THREE.Color(0x2f5496), cempa: new THREE.Color(0x2f5496), jade: new THREE.Color(0x5d626b),
+  cal: new THREE.Color(0x1f232b), barro: new THREE.Color(0xa8432f), lila: new THREE.Color(0x7a8fb8),
+  dim: new THREE.Color(0xbdb8ac), paper: new THREE.Color(0xf3efe6)
 };
 
 /* ---------- renderer, camera, lights ---------- */
 var canvas = document.getElementById('gl');
 var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !D.FX, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, D.FX ? 1.5 : 1));
+renderer.setPixelRatio(Q.has('lite') ? 0.75 : Math.min(window.devicePixelRatio || 1, 1.5));   /* L: lighter mode for a slow computer */
 var scene = new THREE.Scene(); scene.background = BG.clone();
 var camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 500);
 camera.position.set(0, 0, 30);
-scene.add(new THREE.HemisphereLight(0xb8c4ff, 0x1a0f2a, 0.55));
-var key = new THREE.DirectionalLight(0xfff1dd, 1.1); key.position.set(-6, 9, 12); scene.add(key);
-var rim = new THREE.DirectionalLight(0xff4fa8, 0.6); rim.position.set(8, -4, -10); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc8ba, 0.85));
+var key = new THREE.DirectionalLight(0xffffff, 0.85); key.position.set(-6, 12, 9); scene.add(key);
+var rim = new THREE.DirectionalLight(0xe4eaf4, 0.35); rim.position.set(8, 4, -10); scene.add(rim);
 D.renderer = renderer; D.root = scene; D.camera = camera;
 var uT = { value: 0 };
 D.uT = uT;
@@ -231,7 +233,7 @@ window.addEventListener('keydown', function (e) {
   else if (k === 'f' || k === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
   else if (k === 'n' || k === 'N') D.openNotes();
   else if (k === 'g' || k === 'G') { goBuf = ''; }
-  else if (k === 'l' || k === 'L') { location.search = D.FX ? '?lite' : ''; }
+  else if (k === 'l' || k === 'L') { location.search = Q.has('lite') ? '' : '?lite'; }
 });
 
 /* ---------- touch (phones, tablets): tap the right two thirds to advance, the left third to go back, or swipe.

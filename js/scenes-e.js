@@ -55,9 +55,9 @@ D.scene('umbral', {
   build: function (g) {
     var cx = 7.4, self = this;
     this.door = new THREE.Group(); g.add(this.door);
-    var j1 = W.skein(C.cempa, { n: 9, R: 0.28, glow: 0.8 }); j1.g.position.set(cx - 1.9, -2.4, 0); j1.set(3.7); this.door.add(j1.g);
-    var j2 = W.skein(C.cempa, { n: 9, R: 0.28, glow: 0.8 }); j2.g.position.set(cx + 1.9, -2.4, 0); j2.set(3.7); this.door.add(j2.g);
-    var lin = W.hbar(C.cempa, { n: 8, R: 0.26, glow: 0.8 }); lin.g.position.set(cx - 2.2, 1.35, 0); lin.set(4.4); this.door.add(lin.g);
+    var j1 = W.skein(C.jade, { n: 9, R: 0.28, glow: 0.8 });   /* the threshold is built by hand: graphite */ j1.g.position.set(cx - 1.9, -2.4, 0); j1.set(3.7); this.door.add(j1.g);
+    var j2 = W.skein(C.jade, { n: 9, R: 0.28, glow: 0.8 }); j2.g.position.set(cx + 1.9, -2.4, 0); j2.set(3.7); this.door.add(j2.g);
+    var lin = W.hbar(C.jade, { n: 8, R: 0.26, glow: 0.8 }); lin.g.position.set(cx - 2.2, 1.35, 0); lin.set(4.4); this.door.add(lin.g);
     this.jambs = [j1, j2]; this.lin = lin;
     this.near = floor(C.anil, 9, 5); this.near.position.set(cx, -2.4, 2.5); g.add(this.near);
     this.far = floor(C.rosa, 9, 5); this.far.position.set(cx, -2.4, -2.5); g.add(this.far);

@@ -15,8 +15,9 @@ var FS = [
   'void main(){vec3 n=normalize(vN);vec3 L=normalize(vec3(-.35,.55,.75));float d=max(dot(n,L),0.0);',
   'float f=clamp(1.0-abs(dot(n,normalize(vV))),0.0,1.0);f=f*f*f;',
   'vec3 base=mix(vC,uTint,step(0.001,length(uTint)));',
-  'vec3 c=base*(0.22+0.75*d)+base*uGlow+vec3(1.0,.95,.9)*f*0.18;',
-  'c*=uDim;gl_FragColor=vec4(c,uOp);}'
+  /* paper: matte, no glow; a darker contour where the surface turns away (a drawn edge) */
+  'vec3 c=base*(0.62+0.38*d)*(1.0-0.45*f)+base*uGlow*0.0;',
+  'c=mix(vec3(0.953,0.937,0.902),c,uDim);gl_FragColor=vec4(c,uOp);}'
 ].join('\n');
 W.threadMat = function (glow, op) {
   return new THREE.ShaderMaterial({
@@ -119,10 +120,10 @@ var PVS = [
   'vec3 p=mix(aFrom,aTo,k);p.y+=sin(uT*0.7+aSeed*40.0)*0.03*(1.0-k*0.7);',
   'vec4 mv=modelViewMatrix*vec4(p,1.0);gl_Position=projectionMatrix*mv;',
   'float lit=step(aSeed,uLit);',
-  'float sh=0.7+0.9*pow(0.5+0.5*sin(aTo.x*0.55+aTo.y*0.35-uT*1.3),4.0);vC=mix(aCol*0.28,aCol*1.15*sh,max(lit,uLitN));vA=1.0;',
+  'vC=mix(mix(aCol,vec3(0.953,0.937,0.902),0.78),aCol,max(lit,uLitN));vA=1.0;',
   'gl_PointSize=aSize*uPx/(-mv.z)*(0.85+0.4*max(lit,uLitN));}'
 ].join('\n');
-var PFS = 'varying vec3 vC;varying float vA;uniform float uOp;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.12,d);if(a<.02)discard;gl_FragColor=vec4(vC*a,a*uOp);}';
+var PFS = 'varying vec3 vC;varying float vA;uniform float uOp;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.38,d);if(a<.02)discard;gl_FragColor=vec4(vC,a*uOp);}';
 W.points = function (n) {
   var geo = new THREE.BufferGeometry();
   var A = function (k) { return new THREE.BufferAttribute(new Float32Array(n * k), k); };
@@ -130,49 +131,41 @@ W.points = function (n) {
   geo.setAttribute('aCol', A(3)); geo.setAttribute('aSize', A(1)); geo.setAttribute('aSeed', A(1));
   var mat = new THREE.ShaderMaterial({
     uniforms: { uMix: { value: 0 }, uT: D.uT, uPx: D.uPx, uOp: { value: 1 }, uLit: { value: 1.01 }, uLitN: { value: 1 } },
-    vertexShader: PVS, fragmentShader: PFS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+    vertexShader: PVS, fragmentShader: PFS, transparent: true, depthWrite: false, blending: THREE.NormalBlending
   });
   var pts = new THREE.Points(geo, mat); pts.frustumCulled = false;
   var seeds = geo.attributes.aSeed.array; for (var i = 0; i < n; i++) seeds[i] = Math.random();
   return { pts: pts, geo: geo, mat: mat, n: n, u: mat.uniforms };
 };
 
-/* ---------- a skein: a bar made of twisted threads, height h (negative goes down) ---------- */
+/* ---------- bars: solid columns drawn with their edges (the paper look). The names skein and hbar stay so the
+   scenes keep working; each group holds one mesh, and the mesh carries its edge lines as a child. ---------- */
+var EDGEM = new THREE.LineBasicMaterial({ color: 0x1f232b, transparent: true, opacity: 0.55 });
+function barMesh(col, alongX) {
+  var geo = new THREE.BoxGeometry(1, 1, 1); geo.translate(alongX ? 0.5 : 0, alongX ? 0 : 0.5, 0);
+  var n = geo.attributes.position.count, cols = new Float32Array(n * 3);
+  for (var i = 0; i < n; i++) { cols[i * 3] = col.r; cols[i * 3 + 1] = col.g; cols[i * 3 + 2] = col.b; }
+  geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+  var m = new THREE.Mesh(geo, W.threadMat(0));
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), EDGEM));
+  return m;
+}
 W.skein = function (col, opts) {
   opts = opts || {};
-  var n = opts.n || 9, R = opts.R || 0.32, r = opts.r || 0.05, g = new THREE.Group(), list = [];
-  for (var i = 0; i < n; i++) {
-    var a0 = (i / n) * Math.PI * 2, pts = [];
-    for (var s = 0; s <= 24; s++) {
-      var t = s / 24, a = a0 + t * Math.PI * 1.2;
-      var rr = R * (i % 3 === 0 ? 0.35 : 1.0);
-      pts.push(new THREE.Vector3(Math.cos(a) * rr, t, Math.sin(a) * rr));
-    }
-    var geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, r, 6, false);
-    W.colourTube(geo, function () { return col; });
-    var m = new THREE.Mesh(geo, W.threadMat(opts.glow == null ? 0.7 : opts.glow));
-    g.add(m); list.push(m);
-  }
-  var S = { g: g, list: list, h: 0 };
+  var R = opts.R || 0.32, g = new THREE.Group(), m = barMesh(col, false);
+  m.scale.set(2 * R * 0.9, 1, 2 * R * 0.9); g.add(m);
+  var S = { g: g, list: [m], h: 0 };
   S.set = function (h) { S.h = h; g.scale.set(1, Math.max(Math.abs(h), 1e-4), 1); g.rotation.x = h < 0 ? Math.PI : 0; g.visible = Math.abs(h) > 1e-3; };
   S.set(0);
   return S;
 };
-
-/* ---------- a lying skein: horizontal bar of twisted threads, length set by S.set(len) ---------- */
 W.hbar = function (col, opts) {
   opts = opts || {};
-  var n = opts.n || 6, R = opts.R || 0.17, r = opts.r || 0.04, g = new THREE.Group();
-  for (var i = 0; i < n; i++) {
-    var a0 = (i / n) * Math.PI * 2, pts = [];
-    for (var s = 0; s <= 40; s++) { var t = s / 40, a = a0 + t * Math.PI * 3; pts.push(new THREE.Vector3(t, Math.cos(a) * R, Math.sin(a) * R)); }
-    var geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, r, 6, false);
-    W.colourTube(geo, function () { return col; });
-    g.add(new THREE.Mesh(geo, W.threadMat(opts.glow == null ? 0.6 : opts.glow)));
-  }
+  var R = opts.R || 0.17, g = new THREE.Group(), m = barMesh(col, true);
+  m.scale.set(1, 2 * R * 0.9, 2 * R * 0.9); g.add(m);
   var S = { g: g, len: 0 };
   S.set = function (len) { S.len = len; g.scale.set(Math.max(len, 1e-4), 1, 1); g.visible = len > 1e-3; };
-  S.dim = function (k) { g.children.forEach(function (m) { m.material.uniforms.uDim.value = k; }); };
+  S.dim = function (k) { m.material.uniforms.uDim.value = k; };
   S.set(0);
   return S;
 };
