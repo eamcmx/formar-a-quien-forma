@@ -129,7 +129,7 @@ W.points = function (n) {
   geo.setAttribute('position', A(3)); geo.setAttribute('aFrom', A(3)); geo.setAttribute('aTo', A(3));
   geo.setAttribute('aCol', A(3)); geo.setAttribute('aSize', A(1)); geo.setAttribute('aSeed', A(1));
   var mat = new THREE.ShaderMaterial({
-    uniforms: { uMix: { value: 0 }, uT: D.uT, uPx: { value: 30 * Math.min(window.devicePixelRatio || 1, 1.5) }, uOp: { value: 1 }, uLit: { value: 1.01 }, uLitN: { value: 1 } },
+    uniforms: { uMix: { value: 0 }, uT: D.uT, uPx: D.uPx, uOp: { value: 1 }, uLit: { value: 1.01 }, uLitN: { value: 1 } },
     vertexShader: PVS, fragmentShader: PFS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
   });
   var pts = new THREE.Points(geo, mat); pts.frustumCulled = false;

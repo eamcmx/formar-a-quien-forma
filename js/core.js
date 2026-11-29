@@ -44,6 +44,10 @@ var rim = new THREE.DirectionalLight(0xff4fa8, 0.6); rim.position.set(8, -4, -10
 D.renderer = renderer; D.root = scene; D.camera = camera;
 var uT = { value: 0 };
 D.uT = uT;
+/* point size in pixels, shared by every point cloud; resize() shrinks it when the stage is under 900 px tall
+   (phones, small windows), so points keep their size relative to the slide instead of turning into blobs */
+var PX0 = 30 * Math.min(window.devicePixelRatio || 1, 1.5);
+D.uPx = { value: PX0 };
 
 /* ---------- glow pass: bright parts bleed light, then a vignette and a little grain ---------- */
 var post = null;
@@ -96,6 +100,7 @@ function resize() {
   scale = Math.min(W / SW, H / SH);
   var w = Math.round(SW * scale), h = Math.round(SH * scale);
   box = { x: Math.round((W - w) / 2), y: Math.round((H - h) / 2), w: w, h: h };
+  D.uPx.value = PX0 * Math.min(1, h / 900);
   stage.style.transform = 'translate(' + box.x + 'px,' + box.y + 'px) scale(' + scale + ')';
   canvas.style.left = box.x + 'px'; canvas.style.top = box.y + 'px';
   renderer.setSize(w, h);
@@ -227,6 +232,34 @@ window.addEventListener('keydown', function (e) {
   else if (k === 'n' || k === 'N') D.openNotes();
   else if (k === 'g' || k === 'G') { goBuf = ''; }
   else if (k === 'l' || k === 'L') { location.search = D.FX ? '?lite' : ''; }
+});
+
+/* ---------- touch (phones, tablets): tap the right two thirds to advance, the left third to go back, or swipe.
+   Two buttons appear only on touch screens. A mouse click still does nothing, so clicking the window to focus it
+   (for example before sharing it in Zoom) never moves a slide. ---------- */
+var touch0 = null;
+function onNav(el) { return el && el.closest && el.closest('.tnav'); }
+window.addEventListener('touchstart', function (e) {
+  if (e.touches.length !== 1 || onNav(e.target)) { touch0 = null; return; }
+  var t = e.touches[0]; touch0 = { x: t.clientX, y: t.clientY, ms: performance.now() };
+}, { passive: true });
+window.addEventListener('touchend', function (e) {
+  if (!touch0 || !e.changedTouches.length) return;
+  var t = e.changedTouches[0], dx = t.clientX - touch0.x, dy = t.clientY - touch0.y, ms = performance.now() - touch0.ms;
+  touch0 = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) { if (dx < 0) D.next(); else D.prev(); return; }
+  if (Math.abs(dx) < 15 && Math.abs(dy) < 15 && ms < 600) { if (t.clientX < window.innerWidth / 3) D.prev(); else D.next(); }
+}, { passive: true });
+window.addEventListener('touchcancel', function () { touch0 = null; }, { passive: true });
+var tnav = document.createElement('div');
+tnav.className = 'tnav';
+tnav.innerHTML = '<button type="button" data-d="-1" aria-label="Diapositiva anterior">&#8249;</button>' +
+  '<span class="rot">Gire el teléfono para verla más grande</span>' +
+  '<button type="button" data-d="1" aria-label="Diapositiva siguiente">&#8250;</button>';
+document.body.appendChild(tnav);
+tnav.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (+b.getAttribute('data-d') > 0) D.next(); else D.prev();
 });
 
 /* ---------- scenes: D.scene(name, {build(g), enter(id,k), step(id,k,now,newSlide), update(t,dt,id,k), onKey(key,id)}) ---------- */
