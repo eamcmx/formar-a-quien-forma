@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Notas del presentador · Formar a quien forma</title>
+<style>
+@font-face { font-family: 'Noto Sans'; src: url('assets/fonts/NotoSans-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Noto Sans'; src: url('assets/fonts/NotoSans-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Spectral'; src: url('assets/fonts/Spectral-SemiBold.ttf'); font-weight: 600; }
+:root { --fs: 27px; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #120f26; color: #f3eedf; font-family: 'Noto Sans', Arial, sans-serif; height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+header { display: flex; align-items: center; gap: 22px; padding: 14px 24px; background: #1c1838; border-bottom: 1px solid #2f2a55; }
+#num { font: 600 22px/1 'Noto Sans'; color: #ffa51f; letter-spacing: .08em; }
+#title { font: 600 28px/1.15 'Spectral', Georgia, serif; flex: 1; }
+.clock { text-align: right; font-variant-numeric: tabular-nums; }
+#elapsed { font: 600 40px/1 'Noto Sans'; }
+#plan { font-size: 16px; color: #a9a6cf; margin-top: 4px; }
+#delta.late { color: #ff6a45; } #delta.early { color: #19d6ab; }
+main { display: grid; grid-template-columns: 1fr 360px; min-height: 0; }
+#say { overflow-y: auto; padding: 18px 28px 40vh; scroll-behavior: smooth; }
+.clic { border-left: 6px solid #3b3770; padding: 10px 18px 10px 18px; margin: 0 0 14px; border-radius: 6px; opacity: .45; transition: opacity .3s, background .3s; }
+.clic .k { font: 600 15px/1 'Noto Sans'; color: #a9a6cf; letter-spacing: .12em; }
+.clic p { font-size: var(--fs); line-height: 1.45; margin: 8px 0 0; }
+.clic .cue { color: #19d6ab; font-style: italic; }
+.clic.cur { opacity: 1; border-left-color: #ff2a92; background: #221d45; }
+.clic.done { opacity: .3; }
+aside { border-left: 1px solid #2f2a55; padding: 16px 20px; overflow-y: auto; font-size: 17px; line-height: 1.45; }
+aside h3 { font: 600 14px/1 'Noto Sans'; letter-spacing: .14em; color: #ffa51f; margin: 16px 0 6px; text-transform: uppercase; }
+#hacer { background: #2a2214; border-left: 4px solid #ffa51f; padding: 10px 12px; border-radius: 6px; }
+#fuente { color: #b9b4d8; font-size: 15px; }
+#next { font: 600 19px/1.3 'Spectral', Georgia, serif; }
+.keys { color: #8e8ab8; font-size: 14px; }
+#wait { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; background: #120f26; font-size: 24px; padding: 40px; }
+</style>
+</head>
+<body>
+<header>
+  <div id="num">--</div><div id="title">Notas del presentador</div>
+  <div class="clock"><div id="elapsed">0:00</div><div id="plan">pulsa T para iniciar el reloj · <span id="delta"></span></div></div>
+</header>
+<main>
+  <section id="say"></section>
+  <aside>
+    <h3>Hacer</h3><div id="hacer"></div>
+    <h3>Fuente</h3><div id="fuente"></div>
+    <h3>Siguiente</h3><div id="next"></div>
+    <h3>Teclas en esta ventana</h3>
+    <div class="keys">→ / AvPág avanzar · ← / RePág retroceder · R y 1 / 2 en la demostración · T reloj · A / Z tamaño de letra</div>
+  </aside>
+</main>
+<div id="wait">Abre la presentación (index.html) y pulsa <b>&nbsp;N&nbsp;</b> en ella para conectar esta ventana.</div>
+<script src="js/notes-data.js"></script>
+<script>
+(function () {
+  var S = NOTES.slides, cur = { slide: 0, step: 0 }, t0 = null, fs = 27;
+  var $ = function (id) { return document.getElementById(id); };
+  function fmt(m) { var s = Math.round(m * 60), neg = s < 0; s = Math.abs(s); return (neg ? '-' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function render() {
+    var s = S[cur.slide]; if (!s) return;
+    $('num').textContent = String(cur.slide + 1).padStart(2, '0') + ' / ' + S.length + ' · clic ' + cur.step + ' de ' + (s.clicks.length - 1);
+    $('title').textContent = s.title;
+    $('hacer').textContent = s.hacer; $('fuente').textContent = s.fuente;
+    var nx = S[cur.slide + 1]; $('next').textContent = nx ? nx.title : 'Fin';
+    $('say').innerHTML = s.clicks.map(function (c, i) {
+      return '<div class="clic ' + (i === cur.step ? 'cur' : i < cur.step ? 'done' : '') + '" id="c' + i + '"><div class="k">CLIC ' + i + '</div>' +
+        c.map(function (p) { return '<p>' + esc(p).replace(/\[([^\]]*)\]/g, '<span class="cue">[$1]</span>') + '</p>'; }).join('') + '</div>';
+    }).join('');
+    var el = $('c' + cur.step); if (el) el.scrollIntoView({ block: 'start' });
+    tick();
+  }
+  function tick() {
+    var s = S[cur.slide]; if (!s) return;
+    var el = t0 ? (Date.now() - t0) / 60000 : 0;
+    $('elapsed').textContent = fmt(el);
+    var plan = s.start, d = el - plan;
+    $('plan').firstChild.textContent = 'plan para esta diapositiva: ' + fmt(plan) + ' · exposición hasta ' + fmt(NOTES.talkEnd) + ' · ';
+    var D = $('delta');
+    if (!t0) { D.textContent = 'pulsa T para iniciar el reloj'; D.className = ''; }
+    else if (Math.abs(d) < 0.5) { D.textContent = 'a tiempo'; D.className = 'early'; }
+    else { D.textContent = (d > 0 ? 'retraso ' : 'adelanto ') + fmt(Math.abs(d)); D.className = d > 0 ? 'late' : 'early'; }
+  }
+  setInterval(tick, 1000);
+  window.addEventListener('message', function (ev) {
+    var m = ev.data || {};
+    if (m.type === 'state') {
+      var changed = m.s.slide !== cur.slide || m.s.step !== cur.step || $('wait').style.display !== 'none';
+      cur = { slide: m.s.slide, step: m.s.step }; $('wait').style.display = 'none';
+      if (!t0 && (cur.slide > 0 || cur.step > 0)) t0 = Date.now();
+      if (changed) render();
+    }
+  });
+  function send(msg) { if (window.opener) { try { window.opener.postMessage(msg, '*'); } catch (e) {} } }
+  window.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'ArrowDown') { send({ type: 'nav', dir: 1 }); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || k === 'Backspace') { send({ type: 'nav', dir: -1 }); e.preventDefault(); }
+    else if (k === 't' || k === 'T') { t0 = Date.now(); tick(); }
+    else if (k === 'a' || k === 'A') { fs = Math.min(44, fs + 2); document.documentElement.style.setProperty('--fs', fs + 'px'); }
+    else if (k === 'z' || k === 'Z') { fs = Math.max(18, fs - 2); document.documentElement.style.setProperty('--fs', fs + 'px'); }
+    else if (/^[0-9+rR]$/.test(k)) { send({ type: 'key', key: k }); }
+  });
+  if (!window.opener) $('wait').style.display = 'flex';
+  send({ type: 'hello' });
+  setInterval(function () { send({ type: 'hello' }); }, 3000);
+  render();
+})();
+</script>
+</body>
+</html>
