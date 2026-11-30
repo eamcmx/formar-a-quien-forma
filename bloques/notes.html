@@ -10,7 +10,7 @@
 @font-face { font-family: 'Spectral'; src: url('assets/fonts/Spectral-SemiBold.ttf'); font-weight: 600; }
 :root { --fs: 27px; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #120f26; color: #f3eedf; font-family: 'Noto Sans', Arial, sans-serif; height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+body { margin: 0; background: #120f26; color: #f3eedf; font-family: 'Noto Sans', Arial, sans-serif; height: 100vh; display: grid; grid-template-rows: auto auto 1fr; }
 header { display: flex; align-items: center; gap: 22px; padding: 14px 24px; background: #1c1838; border-bottom: 1px solid #2f2a55; }
 #num { font: 600 22px/1 'Noto Sans'; color: #ffa51f; letter-spacing: .08em; }
 #title { font: 600 28px/1.15 'Spectral', Georgia, serif; flex: 1; }
@@ -32,14 +32,46 @@ aside h3 { font: 600 14px/1 'Noto Sans'; letter-spacing: .14em; color: #ffa51f; 
 #fuente { color: #b9b4d8; font-size: 15px; }
 #next { font: 600 19px/1.3 'Spectral', Georgia, serif; }
 .keys { color: #8e8ab8; font-size: 14px; }
-#wait { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; background: #120f26; font-size: 24px; padding: 40px; }
+#wait { position: fixed; inset: 0; display: none; flex-direction: column; gap: 22px; align-items: center; justify-content: center; text-align: center; background: #120f26; font-size: 24px; padding: 40px; }
+/* ---------- the editor ---------- */
+button, .btn { font: 600 15px/1 'Noto Sans', Arial, sans-serif; color: #f3eedf; background: #2f2a55; border: 1px solid #4a4580; border-radius: 6px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+button:hover, .btn:hover { background: #3b3570; }
+#edtag { font-size: 14px; color: #19d6ab; max-width: 260px; text-align: right; }
+#edbar { display: none; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 24px; background: #2a2214; border-bottom: 2px solid #ffa51f; font-size: 15px; }
+body.editing #edbar { display: flex; }
+#edbar .what { font: 600 15px/1 'Noto Sans'; color: #ffa51f; letter-spacing: .1em; }
+#edbar .hint { color: #e9dcc0; flex: 1 1 380px; }
+#edstats { color: #f3eedf; font-variant-numeric: tabular-nums; }
+#edmsg { color: #19d6ab; }
+#edmsg.warn { color: #ff9a7a; }
+#stale { display: none; margin: 0 0 14px; padding: 10px 14px; border-radius: 6px; background: #3a1f1a; border-left: 6px solid #ff6a45; font-size: 17px; }
+body.editing .clic { opacity: 1; background: #1a1636; }
+body.editing .clic.changed { border-left-color: #ffa51f; }
+textarea { display: block; width: 100%; margin-top: 8px; font: 400 var(--fs)/1.45 'Noto Sans', Arial, sans-serif; color: #f3eedf; background: #120f26; border: 1px solid #4a4580; border-radius: 6px; padding: 10px 12px; resize: vertical; overflow: hidden; }
+textarea:focus { outline: 2px solid #ffa51f; border-color: transparent; }
+aside textarea { font-size: 16px; }
+.clic .empty { font-size: 14px; color: #8e8ab8; margin-top: 6px; }
 </style>
 </head>
 <body>
 <header>
   <div id="num">--</div><div id="title">Notas del presentador</div>
+  <div id="edtag"></div>
+  <button id="edbtn" type="button" title="Editar el texto del guion en esta ventana">Editar guion</button>
   <div class="clock"><div id="elapsed">0:00</div><div id="plan">pulsa T para iniciar el reloj · <span id="delta"></span></div></div>
 </header>
+<div id="edbar">
+  <span class="what">EDITANDO</span>
+  <button id="edprev" type="button" title="Diapositiva anterior">‹</button><button id="ednext" type="button" title="Diapositiva siguiente">›</button>
+  <button id="edhere" type="button" title="Ir a la diapositiva que está en pantalla">Ir a la actual</button>
+  <span class="hint">Cada renglón es un párrafo; Enter empieza uno nuevo. Los clics no se agregan ni se quitan: un clic puede quedar vacío. Se guarda solo, en este navegador.</span>
+  <span id="edstats"></span>
+  <button id="edrestore" type="button">Volver al original</button>
+  <button id="edexport" type="button" title="Descargar un archivo con los cambios, para pasarlos al guion">Descargar cambios</button>
+  <label class="btn" title="Cargar un archivo de cambios descargado antes">Cargar cambios<input id="edimport" type="file" accept=".json,application/json" hidden></label>
+  <button id="eddone" type="button">Listo</button>
+  <span id="edmsg"></span>
+</div>
 <main>
   <section id="say"></section>
   <aside>
@@ -47,29 +79,67 @@ aside h3 { font: 600 14px/1 'Noto Sans'; letter-spacing: .14em; color: #ffa51f; 
     <h3>Fuente</h3><div id="fuente"></div>
     <h3>Siguiente</h3><div id="next"></div>
     <h3>Teclas en esta ventana</h3>
-    <div class="keys">→ / AvPág avanzar · ← / RePág retroceder · R y 1 / 2 en la demostración · T reloj · A / Z tamaño de letra</div>
+    <div class="keys">→ / AvPág avanzar · ← / RePág retroceder · R y 1 / 2 en la demostración · T reloj · A / Z tamaño de letra. Al editar, solo AvPág y RePág (el control remoto) mueven la presentación; Esc deja de escribir.</div>
   </aside>
 </main>
-<div id="wait">Abre la presentación (index.html) y pulsa <b>&nbsp;N&nbsp;</b> en ella para conectar esta ventana.</div>
+<div id="wait"><div>Abre la presentación (index.html) y pulsa <b>&nbsp;N&nbsp;</b> en ella para conectar esta ventana.</div><button id="waitedit" type="button">O editar el guion sin la presentación</button></div>
 <script src="js/notes-data.js"></script>
 <script>
 (function () {
-  var S = NOTES.slides, cur = { slide: 0, step: 0 }, t0 = null, fs = 27;
+  var S = NOTES.slides, WPM = NOTES.wpm || 110, cur = { slide: 0, step: 0 }, t0 = null, fs = 27;
+  var editing = false, view = 0;
   var $ = function (id) { return document.getElementById(id); };
   function fmt(m) { var s = Math.round(m * 60), neg = s < 0; s = Math.abs(s); return (neg ? '-' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  var NUM = {}; S.forEach(function (s, i) { NUM[s.id] = i + 1; });
+  /* [[s-id]] in the script is a reference to another slide: shown as its number */
+  function refs(t) { return t.replace(/\[\[(s-[a-z]+)\]\]/g, function (m, id) { return NUM[id] ? String(NUM[id]) : m; }); }
+  function para(p) { return esc(refs(p)).replace(/\[([^\]]*)\]/g, '<span class="cue">[$1]</span>'); }
+
+  /* ---------- edits, kept in this browser; one store per version (folder), since the three versions share an origin online ---------- */
+  var KEY = 'guion-editado:' + location.pathname.replace(/[^\/]*$/, '');
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify(store)); return true; }
+    catch (e) { msg('No se pudo guardar en este navegador: descargue los cambios para no perderlos.', true); return false; }
+  }
+  function orig(s) { return { clicks: s.clicks, hacer: s.hacer, fuente: s.fuente }; }
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function copy(o) { return JSON.parse(JSON.stringify(o)); }
+  function get(i) {
+    var s = S[i], e = store[s.id];
+    if (!e) return { s: s, clicks: s.clicks, hacer: s.hacer, fuente: s.fuente, edited: false, stale: false };
+    return { s: s, clicks: e.clicks, hacer: e.hacer, fuente: e.fuente, edited: true, stale: !same(e.orig, orig(s)) };
+  }
+  function spokenWords(clicks) {
+    return clicks.reduce(function (n, c) { return n + c.reduce(function (m, p) { var t = p.replace(/\[[^\]]*\]/g, ' ').trim(); return m + (t ? t.split(/\s+/).length : 0); }, 0); }, 0);
+  }
+  function minsOf(i) { var s = S[i], g = get(i); return s.mins + (spokenWords(g.clicks) - s.words) / WPM; }
+  function talkEnd() { var t = NOTES.talkEnd; S.forEach(function (s, i) { if (store[s.id] && !s.reserve && s.id !== 's-preguntas') t += minsOf(i) - s.mins; }); return t; }
+  function editedCount() { return S.filter(function (s) { return store[s.id]; }).length; }
+  function msg(t, warn) { var m = $('edmsg'); m.textContent = t || ''; m.className = warn ? 'warn' : ''; }
+
+  function tag() {
+    var n = editedCount(), g = get(editing ? view : cur.slide);
+    $('edtag').textContent = n ? '✎ ' + n + (n === 1 ? ' diapositiva editada' : ' diapositivas editadas') + ' en este navegador' + (g.edited && !editing ? ' (esta también)' : '') : '';
+  }
+
+  /* ---------- reading view ---------- */
   function render() {
+    if (editing) return;          /* never rebuild the boxes under the caret */
     var s = S[cur.slide]; if (!s) return;
+    var g = get(cur.slide);
     $('num').textContent = String(cur.slide + 1).padStart(2, '0') + ' / ' + S.length + ' · clic ' + cur.step + ' de ' + (s.clicks.length - 1);
     $('title').textContent = s.title;
-    $('hacer').textContent = s.hacer; $('fuente').textContent = s.fuente;
+    $('hacer').innerHTML = esc(refs(g.hacer)); $('fuente').innerHTML = esc(refs(g.fuente));
     var nx = S[cur.slide + 1]; $('next').textContent = nx ? nx.title : 'Fin';
-    $('say').innerHTML = s.clicks.map(function (c, i) {
+    $('say').innerHTML = g.clicks.map(function (c, i) {
       return '<div class="clic ' + (i === cur.step ? 'cur' : i < cur.step ? 'done' : '') + '" id="c' + i + '"><div class="k">CLIC ' + i + '</div>' +
-        c.map(function (p) { return '<p>' + esc(p).replace(/\[([^\]]*)\]/g, '<span class="cue">[$1]</span>') + '</p>'; }).join('') + '</div>';
+        c.map(function (p) { return '<p>' + para(p) + '</p>'; }).join('') + '</div>';
     }).join('');
     var el = $('c' + cur.step); if (el) el.scrollIntoView({ block: 'start' });
-    tick();
+    tag(); tick();
   }
   function tick() {
     var s = S[cur.slide]; if (!s) return;
@@ -83,20 +153,146 @@ aside h3 { font: 600 14px/1 'Noto Sans'; letter-spacing: .14em; color: #ffa51f; 
     else { D.textContent = (d > 0 ? 'retraso ' : 'adelanto ') + fmt(Math.abs(d)); D.className = d > 0 ? 'late' : 'early'; }
   }
   setInterval(tick, 1000);
+
+  /* ---------- editing view: one plain-text box per click, one line per paragraph ---------- */
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; }
+  function box(f, i, text, ph) {
+    return '<textarea data-f="' + f + '"' + (i != null ? ' data-i="' + i + '"' : '') + ' spellcheck="true" lang="es" placeholder="' + (ph || '') + '">' + esc(text) + '</textarea>';
+  }
+  function renderEdit() {
+    var s = S[view], g = get(view);
+    $('num').textContent = String(view + 1).padStart(2, '0') + ' / ' + S.length + ' · editando';
+    $('title').textContent = s.title;
+    $('say').innerHTML = '<div id="stale">El texto original de esta diapositiva cambió desde que usted la editó (se volvió a publicar el guion). ' +
+      'Revise su versión, o use «Volver al original».</div>' + g.clicks.map(function (c, i) {
+        var o = s.clicks[i] || [];
+        return '<div class="clic' + (same(c, o) ? '' : ' changed') + '"><div class="k">CLIC ' + i + '</div>' + box('c', i, c.join('\n\n'), 'Este clic queda sin texto.') + '</div>';
+      }).join('');
+    $('stale').style.display = g.stale ? 'block' : 'none';
+    $('hacer').innerHTML = box('hacer', null, g.hacer); $('fuente').innerHTML = box('fuente', null, g.fuente);
+    var nx = S[view + 1]; $('next').textContent = nx ? nx.title : 'Fin';
+    document.querySelectorAll('textarea').forEach(grow);
+    $('say').scrollTop = 0;
+    stats(); tag();
+  }
+  function lines(v) { return v.split('\n').map(function (l) { return l.trim(); }).filter(Boolean); }
+  function readEdit() {
+    var s = S[view], clicks = s.clicks.map(function () { return []; });
+    document.querySelectorAll('#say textarea[data-f="c"]').forEach(function (t) { clicks[+t.dataset.i] = lines(t.value); });
+    var h = $('hacer').querySelector('textarea'), f = $('fuente').querySelector('textarea');
+    return { clicks: clicks, hacer: lines(h.value).join(' '), fuente: lines(f.value).join(' ') };
+  }
+  function onInput(ev) {
+    if (ev && ev.target && ev.target.tagName === 'TEXTAREA') grow(ev.target);
+    var s = S[view], v = readEdit(), e = store[s.id];
+    if (same(v, orig(s)) && (!e || same(e.orig, orig(s)))) delete store[s.id];
+    else store[s.id] = { orig: e ? e.orig : copy(orig(s)), clicks: v.clicks, hacer: v.hacer, fuente: v.fuente, t: new Date().toISOString() };
+    persist();
+    document.querySelectorAll('#say .clic').forEach(function (d, i) { d.classList.toggle('changed', !same(v.clicks[i], s.clicks[i] || [])); });
+    stats(); tag(); msg('');
+  }
+  function stats() {
+    var s = S[view], m = minsOf(view);
+    $('edstats').textContent = 'esta diapositiva: ' + spokenWords(get(view).clicks) + ' palabras · ' + fmt(m) +
+      (Math.abs(m - s.mins) > 1 / 120 ? ' (antes ' + fmt(s.mins) + ')' : '') + ' · exposición ' + fmt(NOTES.talkEnd) +
+      (Math.abs(talkEnd() - NOTES.talkEnd) > 1 / 120 ? ' → ' + fmt(talkEnd()) : '');
+  }
+  function startEdit(at) {
+    editing = true; view = at == null ? cur.slide : at; document.body.classList.add('editing'); $('wait').style.display = 'none';
+    $('edbtn').style.display = 'none'; msg(''); renderEdit();
+  }
+  function stopEdit() {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    editing = false; document.body.classList.remove('editing'); $('edbtn').style.display = '';
+    if (!window.opener && !connected) $('wait').style.display = 'flex';
+    render();
+  }
+  function go(i) { if (i < 0 || i >= S.length) return; view = i; renderEdit(); }
+  $('say').addEventListener('input', onInput);
+  document.querySelector('aside').addEventListener('input', onInput);
+  /* paste as plain text only */
+  document.addEventListener('paste', function (e) {
+    if (!editing || e.target.tagName !== 'TEXTAREA') return;
+    var t = (e.clipboardData || window.clipboardData).getData('text/plain');
+    e.preventDefault(); document.execCommand('insertText', false, t);
+  });
+  $('edbtn').addEventListener('click', function () { startEdit(); });
+  $('waitedit').addEventListener('click', function () { startEdit(0); });
+  $('eddone').addEventListener('click', stopEdit);
+  $('edprev').addEventListener('click', function () { go(view - 1); });
+  $('ednext').addEventListener('click', function () { go(view + 1); });
+  $('edhere').addEventListener('click', function () { go(cur.slide); });
+  $('edrestore').addEventListener('click', function () {
+    var s = S[view]; if (!store[s.id]) { msg('Esta diapositiva no tiene cambios.'); return; }
+    delete store[s.id]; persist(); renderEdit(); msg('Diapositiva ' + (view + 1) + ': se volvió al texto original.');
+  });
+
+  /* ---------- export and import: the changes, as original and new text per field, to be applied to script/guion.txt ---------- */
+  function changes() {
+    var out = [];
+    S.forEach(function (s) {
+      var e = store[s.id]; if (!e) return;
+      e.clicks.forEach(function (c, i) { if (!same(c, e.orig.clicks[i] || [])) out.push({ id: s.id, n: s.n, titulo: s.title, campo: 'CLIC ' + i, original: e.orig.clicks[i] || [], nuevo: c }); });
+      if (e.hacer !== e.orig.hacer) out.push({ id: s.id, n: s.n, titulo: s.title, campo: 'HACER', original: [e.orig.hacer], nuevo: [e.hacer] });
+      if (e.fuente !== e.orig.fuente) out.push({ id: s.id, n: s.n, titulo: s.title, campo: 'FUENTE', original: [e.orig.fuente], nuevo: [e.fuente] });
+    });
+    return out;
+  }
+  function variant() { var p = location.pathname.split('/').filter(Boolean); p.pop(); var last = p.pop() || ''; return /bloques|plano/.test(last) ? last.replace(/^.*-(bloques|plano)$/, '$1') : 'boceto'; }
+  $('edexport').addEventListener('click', function () {
+    var ch = changes();
+    if (!ch.length) { msg('No hay cambios que descargar.'); return; }
+    var d = new Date(), stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    var doc = { tipo: 'cambios-guion', version: 1, presentacion: variant(), carpeta: location.pathname.replace(/[^\/]*$/, ''), fecha: d.toISOString(), cambios: ch };
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(doc, null, 1)], { type: 'application/json' }));
+    a.download = 'cambios-guion-' + variant() + '-' + stamp + '.json';
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    msg(ch.length + (ch.length === 1 ? ' cambio descargado' : ' cambios descargados') + ' en ' + a.download + '.');
+  });
+  $('edimport').addEventListener('change', function () {
+    var file = this.files && this.files[0]; if (!file) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var doc; try { doc = JSON.parse(rd.result); } catch (e) { msg('Ese archivo no es un archivo de cambios del guion.', true); return; }
+      if (!doc || doc.tipo !== 'cambios-guion' || !Array.isArray(doc.cambios)) { msg('Ese archivo no es un archivo de cambios del guion.', true); return; }
+      var ok = 0, skip = [];
+      doc.cambios.forEach(function (c) {
+        var i = S.findIndex(function (s) { return s.id === c.id; }); if (i < 0) { skip.push(c.n + ' ' + c.campo); return; }
+        var s = S[i], g = get(i), m = /^CLIC (\d+)$/.exec(c.campo), now;
+        now = m ? s.clicks[+m[1]] : c.campo === 'HACER' ? [s.hacer] : c.campo === 'FUENTE' ? [s.fuente] : null;
+        if (!now || !same(now, c.original)) { skip.push(c.n + ' ' + c.campo); return; }   /* only where this version's text is the one that was edited */
+        var e = store[s.id] || { orig: copy(orig(s)), clicks: copy(g.clicks), hacer: g.hacer, fuente: g.fuente };
+        if (m) e.clicks[+m[1]] = c.nuevo; else if (c.campo === 'HACER') e.hacer = c.nuevo.join(' '); else e.fuente = c.nuevo.join(' ');
+        e.t = new Date().toISOString(); store[s.id] = e; ok++;
+      });
+      persist(); renderEdit();
+      msg(ok + (ok === 1 ? ' cambio cargado' : ' cambios cargados') + (skip.length ? '; no coinciden con el texto de esta versión: ' + skip.join(', ') : '') + '.', skip.length > 0);
+    };
+    rd.readAsText(file, 'utf-8'); this.value = '';
+  });
+
+  /* ---------- the link to the deck ---------- */
+  var connected = false;
   window.addEventListener('message', function (ev) {
     var m = ev.data || {};
     if (m.type === 'state') {
-      var changed = m.s.slide !== cur.slide || m.s.step !== cur.step || $('wait').style.display !== 'none';
-      cur = { slide: m.s.slide, step: m.s.step }; $('wait').style.display = 'none';
+      var changed = m.s.slide !== cur.slide || m.s.step !== cur.step || !connected;
+      cur = { slide: m.s.slide, step: m.s.step }; connected = true; $('wait').style.display = 'none';
       if (!t0 && (cur.slide > 0 || cur.step > 0)) t0 = Date.now();
-      if (changed) render();
+      if (changed && !editing) render();
     }
   });
   function send(msg) { if (window.opener) { try { window.opener.postMessage(msg, '*'); } catch (e) {} } }
   window.addEventListener('keydown', function (e) {
     var k = e.key;
-    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'ArrowDown') { send({ type: 'nav', dir: 1 }); e.preventDefault(); }
-    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || k === 'Backspace') { send({ type: 'nav', dir: -1 }); e.preventDefault(); }
+    /* the clicker (PageDown / PageUp) always drives the deck, even while editing */
+    if (k === 'PageDown') { send({ type: 'nav', dir: 1 }); e.preventDefault(); return; }
+    if (k === 'PageUp') { send({ type: 'nav', dir: -1 }); e.preventDefault(); return; }
+    if (editing) { if (k === 'Escape' && e.target.tagName === 'TEXTAREA') e.target.blur(); return; }   /* every other key is for the text */
+    if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') && (k === ' ' || k === 'Enter')) return;
+    if (k === 'ArrowRight' || k === ' ' || k === 'ArrowDown') { send({ type: 'nav', dir: 1 }); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'Backspace') { send({ type: 'nav', dir: -1 }); e.preventDefault(); }
     else if (k === 't' || k === 'T') { t0 = Date.now(); tick(); }
     else if (k === 'a' || k === 'A') { fs = Math.min(44, fs + 2); document.documentElement.style.setProperty('--fs', fs + 'px'); }
     else if (k === 'z' || k === 'Z') { fs = Math.max(18, fs - 2); document.documentElement.style.setProperty('--fs', fs + 'px'); }
@@ -105,6 +301,7 @@ aside h3 { font: 600 14px/1 'Noto Sans'; letter-spacing: .14em; color: #ffa51f; 
   if (!window.opener) $('wait').style.display = 'flex';
   send({ type: 'hello' });
   setInterval(function () { send({ type: 'hello' }); }, 3000);
+  window.GUION = { key: KEY, store: function () { return store; }, changes: changes, talkEnd: talkEnd, editing: function () { return editing; } };
   render();
 })();
 </script>

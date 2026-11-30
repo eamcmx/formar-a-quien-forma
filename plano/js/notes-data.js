@@ -21,7 +21,8 @@ window.NOTES = {
    ],
    "hacer": "Antes de empezar solo se ve el plano en blanco. Primer clic al empezar a hablar: el boceto se dibuja solo durante un minuto y medio, mientras saludas.",
    "fuente": "ChatGPT se abrió al público el 30 de noviembre de 2022.",
-   "words": 134
+   "words": 134,
+   "reserve": false
   },
   {
    "n": 2,
@@ -42,7 +43,8 @@ window.NOTES = {
    ],
    "hacer": "La pregunta se responde en silencio: nadie tiene que contestar. Haz una pausa breve y da el clic: se marcan 60 de las 100 butacas de la sala en planta, la cifra nacional de docentes, junto a las escalas de docentes y estudiantes.",
    "fuente": "SEP, ENIAG 2025, dossier de resultados, p. 10 (uso cotidiano = al menos una vez a la semana).",
-   "words": 143
+   "words": 143,
+   "reserve": false
   },
   {
    "n": 3,
@@ -70,7 +72,8 @@ window.NOTES = {
    ],
    "hacer": "La demostración corre en la computadora, sin internet. Con R generas otra frase. Con 1 o 2 cambias cuántas palabras de contexto mira el modelo. Los clics avanzan la explicación. En el clic 1 lee en voz alta las cifras que muestra la pantalla para la palabra «la».",
    "fuente": "Modelo de bigramas y trigramas entrenado en vivo con el texto que se dice en este guion (js/lm.js). Las cifras de «la» se calculan en la pantalla.",
-   "words": 293
+   "words": 293,
+   "reserve": false
   },
   {
    "n": 4,
@@ -90,7 +93,8 @@ window.NOTES = {
    ],
    "hacer": "Al entrar, la primera barra (docentes) con su cota. Un clic: los cortes por contrato, la segunda barra (posgrado) y la lista de piezas.",
    "fuente": "SEP, Programa de Ampliación de la Oferta de Educación Superior 2026-2030 (agosto de 2026), tablas 1, 2 y 13, con datos del Formato 911 del ciclo 2024-2025 (leído en el original). Advertencia sobre el doble conteo: SEP, Sistema Interactivo de Consulta Educativa, según UnoTV (12 may 2026). ENIAG 2025: el dossier no separa licenciatura y posgrado (revisado el 29 nov 2026).",
-   "words": 228
+   "words": 228,
+   "reserve": false
   },
   {
    "n": 5,
@@ -109,9 +113,10 @@ window.NOTES = {
      "El 95 por ciento de los docentes y el 93 por ciento de los estudiantes conocen el término inteligencia artificial generativa. Y la frase que la propia SEP puso al inicio del informe resume la tesis de esta conferencia: es el uso que la educación haga de ella lo que puede empobrecer o limitar su potencial. Lo que decide es el uso."
     ]
    ],
-   "hacer": "Clic a clic aparecen las cifras de participación, con la placa de 2,900 barrenos (uno por institución), y la frase de la SEP.",
+   "hacer": "Clic a clic aparecen las cifras de participación, con la placa de 2,900 perforaciones, una por institución, y la frase de la SEP.",
    "fuente": "SEP, ENIAG 2025, dossier, pp. 2, 3, 4, 6, 9 y 11 (nota sobre particulares).",
-   "words": 165
+   "words": 165,
+   "reserve": false
   },
   {
    "n": 6,
@@ -136,7 +141,8 @@ window.NOTES = {
    ],
    "hacer": "Tres clics, uno por cifra (una regla, una escala y un círculo en cuartos). Deja medio segundo de silencio después de cada una.",
    "fuente": "SEP, ENIAG 2025, dossier, pp. 17, 22, 23 y 24.",
-   "words": 210
+   "words": 210,
+   "reserve": false
   },
   {
    "n": 7,
@@ -154,7 +160,8 @@ window.NOTES = {
    ],
    "hacer": "Al entrar se dibuja el plano de un reductor. Un clic: la lista de piezas, con los seis desafíos, y los globos que señalan cada pieza.",
    "fuente": "Estructura del ponente.",
-   "words": 46
+   "words": 46,
+   "reserve": false
   },
   {
    "n": 8,
@@ -182,7 +189,8 @@ window.NOTES = {
    ],
    "hacer": "Cuatro clics; los borradores se ven como una hoja de inspección. El tercero muestra la línea con la palomita; espera unos segundos a que la lean antes de decir el resultado correcto.",
    "fuente": "Auditoría propia de 21 borradores, 13 oct 2026 (LiveAIClassroom/csa-audit-2026-10-13: README y AUDIT_RESULTS.txt). Modelos Claude como sustitutos de los que usan los estudiantes; un borrador por combinación.",
-   "words": 350
+   "words": 350,
+   "reserve": false
   },
   {
    "n": 9,
@@ -206,9 +214,10 @@ window.NOTES = {
      "¿Recuerdan las cifras? Las vimos hace unos minutos. La primera es verdad: es la cifra del principio de la conferencia. La segunda es falsa: el 91 por ciento pide cursos. Las dos salieron del mismo conteo de palabras, con la misma seguridad. Y la primera acertó por casualidad: copió una frase de mi guion que venía justo con la cifra que yo le di. Por eso la comprobación no se le puede encargar a la herramienta. Es trabajo nuestro, y es lo primero que hay que enseñar."
     ]
    ],
-   "hacer": "La máquina del guion vuelve. Tú le das el principio «El 60 por ciento de los docentes» y ella escribe dos finales, uno por clic (tarda unos 15 segundos cada uno). Lee cada frase en voz alta cuando termine de aparecer y deja tres segundos para que cada quien decida, en silencio, si es verdad. El último clic revela: la primera es verdad (es la cifra de la diapositiva 2) y la segunda es falsa (la cifra real, 91 por ciento, salió en la diapositiva 6).",
+   "hacer": "La máquina del guion vuelve. Tú le das el principio «El 60 por ciento de los docentes» y ella escribe dos finales, uno por clic (tarda unos 15 segundos cada uno). Lee cada frase en voz alta cuando termine de aparecer y deja tres segundos para que cada quien decida, en silencio, si es verdad. El último clic revela: la primera es verdad (es la cifra de la diapositiva [[s-sala]]) y la segunda es falsa (la cifra real, 91 por ciento, salió en la diapositiva [[s-espejo]]).",
    "fuente": "Modelo en vivo (js/lm.js), principio «el 60 por ciento de los docentes»; al cargar, la presentación busca las semillas que dan los dos finales. Verdadera: SEP, ENIAG 2025, p. 10 (60% de los docentes, al menos una vez a la semana). Falsa: ENIAG 2025, p. 17 (91% pide cursos).",
-   "words": 139
+   "words": 139,
+   "reserve": false
   },
   {
    "n": 10,
@@ -231,7 +240,8 @@ window.NOTES = {
    ],
    "hacer": "El clic 1 coloca las tareas en el mapa. El clic 2 mueve el ensayo cuando se rediseña. La posición de cada tarea es tu valoración, y lo dices.",
    "fuente": "SEP, ENIAG 2025, dossier p. 12; Principios de acción, principio 5. Mapa y ejemplo: valoración del ponente.",
-   "words": 265
+   "words": 265,
+   "reserve": false
   },
   {
    "n": 11,
@@ -250,7 +260,8 @@ window.NOTES = {
    ],
    "hacer": "Un clic: 56 de los 91 ensayos (el 61%) se tachan en rojo, y luego hasta 89 (el 97%) en amarillo.",
    "fuente": "Liang, Yuksekgonul, Mao, Wu y Zou, \"GPT detectors are biased against non-native English writers\", Patterns 4(7), 2023.",
-   "words": 154
+   "words": 154,
+   "reserve": false
   },
   {
    "n": 12,
@@ -272,7 +283,8 @@ window.NOTES = {
    ],
    "hacer": "Actividad individual y en silencio: nadie tiene que contestar. El clic 1 arranca un reloj de un minuto en pantalla: la aguja da la vuelta mientras corre. No hables mientras corre; al terminar, el clic 2 muestra tu versión.",
    "fuente": "Actividad y propuesta del ponente. Referencias inventadas: Walters y Wilder, «Fabrication and errors in the bibliographic citations generated by ChatGPT», Scientific Reports 13:14045, 2023 (según un resumen; no leído en el original).",
-   "words": 208
+   "words": 208,
+   "reserve": false
   },
   {
    "n": 13,
@@ -293,7 +305,8 @@ window.NOTES = {
    ],
    "hacer": "Dos clics: aparecen los tres criterios con sus niveles; luego la cuenta del tiempo.",
    "fuente": "Propuesta del ponente.",
-   "words": 149
+   "words": 149,
+   "reserve": false
   },
   {
    "n": 14,
@@ -318,7 +331,8 @@ window.NOTES = {
    ],
    "hacer": "Tres clics: crece la práctica, cae el examen, aparece la conclusión.",
    "fuente": "Bastani, Bastani, Sungu, Ge, Kabakcı y Mariman, \"Generative AI without guardrails can harm learning: Evidence from high school mathematics\", PNAS 122(26), 2025. \"Dificultades deseables\": término de Robert y Elizabeth Bjork.",
-   "words": 260
+   "words": 260,
+   "reserve": false
   },
   {
    "n": 15,
@@ -339,7 +353,8 @@ window.NOTES = {
    ],
    "hacer": "Dos clics: se marcan las dos carátulas de la encuesta; luego aparece el recuerdo del estudio de Turquía.",
    "fuente": "SEP, ENIAG 2025, dossier p. 14; Bastani et al., PNAS 2025; Merchán-Cruz (2026), «desempeño sin aprendizaje»; OCDE, Digital Education Outlook 2026 (enero de 2026), según los resúmenes de la OCDE.",
-   "words": 187
+   "words": 187,
+   "reserve": false
   },
   {
    "n": 16,
@@ -360,7 +375,8 @@ window.NOTES = {
    ],
    "hacer": "Tres clics: la definición de atrofia, la escalera de cinco peldaños, y dónde estaba cada tutor de los estudios.",
    "fuente": "Merchán-Cruz (2026), niveles de apoyo de la IA y principio de retiro gradual; Bastani et al., PNAS 2025; Kestin, Miller et al., Scientific Reports 15:17458, 2025.",
-   "words": 225
+   "words": 225,
+   "reserve": false
   },
   {
    "n": 17,
@@ -384,7 +400,8 @@ window.NOTES = {
    ],
    "hacer": "Tres clics: la primera pregunta, la segunda y la tercera juntas, y el paso a la lectura (la cimentación bajo los dos lados del umbral).",
    "fuente": "Merchán-Cruz (2026), capítulo 1: las tres preguntas del marco.",
-   "words": 116
+   "words": 116,
+   "reserve": false
   },
   {
    "n": 18,
@@ -411,7 +428,8 @@ window.NOTES = {
    ],
    "hacer": "Cinco clics. La frase de la pantalla es tuya: dila despacio. Luego PISA, el nivel 5, el aviso y las prácticas.",
    "fuente": "OCDE, PISA 2022, nota de país de México (5 dic 2023), leída en el original; INEGI, MOLEC 2026, según N+ (18 nov 2026); Kosmyna et al., «Your Brain on ChatGPT», preprint arXiv:2506.08872 (2025), resumen.",
-   "words": 356
+   "words": 356,
+   "reserve": false
   },
   {
    "n": 19,
@@ -438,7 +456,8 @@ window.NOTES = {
    ],
    "hacer": "Cuatro clics: conectividad, computadora en casa, uso por tipo de institución, brecha de género.",
    "fuente": "INEGI, ENDUTIH 2025 (boletín del 16 jun 2026, según Diario de Yucatán y La Crónica); SEP, ENIAG 2025, dossier pp. 10, 11 y 22; Principios, principio 8.",
-   "words": 267
+   "words": 267,
+   "reserve": false
   },
   {
    "n": 20,
@@ -456,7 +475,8 @@ window.NOTES = {
    ],
    "hacer": "Un clic: se destaca la columna de las Normales.",
    "fuente": "SEP, ENIAG 2025, dossier p. 18.",
-   "words": 146
+   "words": 146,
+   "reserve": false
   },
   {
    "n": 21,
@@ -481,7 +501,8 @@ window.NOTES = {
    ],
    "hacer": "Segunda pregunta, también para responder en silencio. Al entrar se marcan 77 de las 100 butacas y la escala nacional: docentes de instituciones públicas que no conocen ninguna norma. Clic 1: el dato mundial de la UNESCO. Clic 2: los diez principios.",
    "fuente": "SEP, ENIAG 2025, dossier p. 24; UNESCO, encuesta a más de 450 escuelas y universidades (UN News, 26 may 2023); Principios de acción para un uso ético y crítico de la IAG en la educación superior mexicana, 15 abr 2026, pp. 3 a 7.",
-   "words": 245
+   "words": 245,
+   "reserve": false
   },
   {
    "n": 22,
@@ -506,7 +527,8 @@ window.NOTES = {
    ],
    "hacer": "Tres clics: aparecen las cinco dimensiones, los tres niveles, y el lugar donde hoy estamos.",
    "fuente": "UNESCO, AI competency framework for teachers, 2024 (dimensiones y niveles); SEP, ENIAG 2025, dossier p. 22.",
-   "words": 189
+   "words": 189,
+   "reserve": false
   },
   {
    "n": 23,
@@ -530,7 +552,8 @@ window.NOTES = {
    ],
    "hacer": "Tres clics: lo que producen hoy los docentes mexicanos; el diagrama de tiempos del estudio inglés; para qué la usaron.",
    "fuente": "SEP, ENIAG 2025, dossier p. 12; Education Endowment Foundation, «Teachers using ChatGPT, alongside a guide... can reduce their lesson planning time by 31 per cent», diciembre de 2024 (evaluación de NFER, 259 docentes en 68 escuelas).",
-   "words": 184
+   "words": 184,
+   "reserve": false
   },
   {
    "n": 24,
@@ -552,7 +575,8 @@ window.NOTES = {
    ],
    "hacer": "Al entrar, piezas sueltas. Clic 1: se desvanecen. Clic 2: las mismas piezas, ensambladas.",
    "fuente": "Universidad de Chile, Instructivo 17-2026, «Lineamientos para el uso transparente de inteligencia artificial en las tesis», junio de 2026 (página oficial, leída el 29 nov 2026 con el lector web; no el PDF firmado); SEP, ENIAG 2025, dossier p. 18.",
-   "words": 209
+   "words": 209,
+   "reserve": false
   },
   {
    "n": 25,
@@ -576,7 +600,8 @@ window.NOTES = {
    ],
    "hacer": "Tres clics, una hoja por etapa: en blanco lo que hace el docente, en amarillo lo que hace la IA.",
    "fuente": "Merchán-Cruz, Aprendizaje Progresivo Aumentado con IA (2026), etapas Fundamentos, Aplicación e Integración. El ejemplo del seminario de tesis es ilustrativo.",
-   "words": 248
+   "words": 248,
+   "reserve": false
   },
   {
    "n": 26,
@@ -600,7 +625,8 @@ window.NOTES = {
    ],
    "hacer": "Tres clics: la consulta de la docente, la respuesta del consultor (se despliega sola en unos cinco segundos) y lo que hace falta para usarlo. La tecla C, pulsada en la ventana de la presentación, abre el consultor en vivo si hay internet; la diapositiva funciona sin conexión.",
    "fuente": "Consulta real en la edición de taller (https://eamcmx.github.io/ProgressiveAI_workshop/), 29 nov 2026, con OpenRouter (OVHcloud sin clave respondió 429 ese día; desde el 29 nov la diapositiva recomienda solo OpenRouter); «una consulta completa al día»: texto del propio consultor para OpenRouter; transcripción completa en demo/consulta-paal-2026-11-29.md. Libro: Amazon México, ASIN B0GQQ9TVM2, ISBN 979-8250267106.",
-   "words": 215
+   "words": 215,
+   "reserve": false
   },
   {
    "n": 27,
@@ -625,7 +651,8 @@ window.NOTES = {
    ],
    "hacer": "Tres clics. El último dibuja el semestre: semanas sin IA rayadas en blanco, con IA en amarillo.",
    "fuente": "Merchán-Cruz (2026), principios de comprobación con la realidad y rendición de cuentas; ritmo alterno con y sin IA.",
-   "words": 266
+   "words": 266,
+   "reserve": false
   },
   {
    "n": 28,
@@ -649,7 +676,8 @@ window.NOTES = {
    ],
    "hacer": "Tres clics: experiencia y materia; el boceto, primero (se marca); lo que la IA ayuda a recorrer. Las frases son tuyas: dilas despacio.",
    "fuente": "Mensaje del ponente en su taller «Bringing AI into your Classroom», Riga, junio de 2026 («Nobody can answer that for your subject except you»).",
-   "words": 136
+   "words": 136,
+   "reserve": false
   },
   {
    "n": 29,
@@ -673,7 +701,8 @@ window.NOTES = {
    ],
    "hacer": "Tres clics, uno por columna.",
    "fuente": "Síntesis del ponente; Principios de acción 2, 3 y 7.",
-   "words": 174
+   "words": 174,
+   "reserve": false
   },
   {
    "n": 30,
@@ -691,7 +720,8 @@ window.NOTES = {
    ],
    "hacer": "Al entrar, el engrane terminado y la celda que lo hace. Un clic: la fábrica.",
    "fuente": "Ninguna.",
-   "words": 104
+   "words": 104,
+   "reserve": false
   },
   {
    "n": 31,
@@ -704,9 +734,10 @@ window.NOTES = {
      "Con mucho gusto respondo sus preguntas."
     ]
    ],
-   "hacer": "Abre las preguntas. Pega en el chat de Zoom los dos enlaces de enlaces-para-el-chat.txt. En pantalla quedan dos códigos QR: el consultor PAAL y el libro en español en Amazon México. La tecla G, el número y Enter llevan a cualquier diapositiva. Tres preguntas probables, con una respuesta corta: (1) \"¿Hay que prohibir la IA en los exámenes?\" Los exámenes sin IA siguen siendo necesarios como línea base de lo que el estudiante sabe solo; lo que cambia es lo demás (diapositiva 27). (2) \"¿Qué herramienta recomienda?\" Ninguna en particular: la que la institución pueda dar a todos por igual, y siempre con un caso de prueba propio (diapositivas 8 y 19). (3) \"¿Cómo convenzo a mis directivos?\" Con sus propios datos: 91 por ciento de los docentes pide formación y tres de cada cuatro no conocen las reglas (diapositiva 6).",
+   "hacer": "Abre las preguntas. Pega en el chat de Zoom los dos enlaces de enlaces-para-el-chat.txt. En pantalla quedan dos códigos QR: el consultor PAAL y el libro en español en Amazon México. La tecla G, el número y Enter llevan a cualquier diapositiva. Tres preguntas probables, con una respuesta corta: (1) \"¿Hay que prohibir la IA en los exámenes?\" Los exámenes sin IA siguen siendo necesarios como línea base de lo que el estudiante sabe solo; lo que cambia es lo demás (diapositiva [[s-oficio]]). (2) \"¿Qué herramienta recomienda?\" Ninguna en particular: la que la institución pueda dar a todos por igual, y siempre con un caso de prueba propio (diapositivas [[s-palomita]] y [[s-brecha]]). (3) \"¿Cómo convenzo a mis directivos?\" Con sus propios datos: 91 por ciento de los docentes pide formación y tres de cada cuatro no conocen las reglas (diapositiva [[s-espejo]]).",
    "fuente": "Ninguna.",
-   "words": 6
+   "words": 6,
+   "reserve": false
   },
   {
    "n": 32,
@@ -728,7 +759,8 @@ window.NOTES = {
    ],
    "hacer": "[Reserva: después de las preguntas, o con G si hay tiempo.] Dos clics, uno por estudio.",
    "fuente": "Kestin, Miller et al., Scientific Reports 15:17458, 2025; De Simone et al., Banco Mundial, blog del 9 ene 2025.",
-   "words": 152
+   "words": 152,
+   "reserve": true
   },
   {
    "n": 33,
@@ -747,7 +779,8 @@ window.NOTES = {
    ],
    "hacer": "[Reserva: después de las preguntas, o con G si hay tiempo.] Un clic: aparecen 919 puntos, uno por cada 100 estudiantes.",
    "fuente": "SEP, ENIAG 2025, dossier pp. 27 y 28; Principios, principio 9. La SEP no dice sobre qué base calcula el 9%: 91,935 es el 8.0% de los estudiantes analizados y el 6.0% de los participantes.",
-   "words": 123
+   "words": 123,
+   "reserve": true
   }
  ]
 };

@@ -224,8 +224,9 @@ var LINE = shader(LINE_VS, 0xf1f4f8, 0.92, THREE.DoubleSide), LINEAI = shader(LI
 var HULL = shader(HULL_VS, 0xf1f4f8, 0.92, THREE.BackSide);
 function hash(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 /* each edge becomes a quad: two vertices at each end, pushed sideways in the vertex shader */
-function fat(geo, thr) {
-  var p = new THREE.EdgesGeometry(geo, thr || 25).attributes.position.array, n = p.length / 6;
+function fat(geo, thr, raw) {
+  /* raw: geo already holds line segments (pairs of points), as for dimension lines; otherwise its edges are drawn */
+  var p = (raw ? geo : new THREE.EdgesGeometry(geo, thr || 25)).attributes.position.array, n = p.length / 6;
   var pos = new Float32Array(n * 12), oth = new Float32Array(n * 12), side = new Float32Array(n * 4), rnd = new Float32Array(n * 4), idx = [];
   for (var i = 0; i < n; i++) {
     var ra = hash(i * 2 + 1), rb = hash(i * 2 + 2);
@@ -364,6 +365,11 @@ function pose(t) {
 var FOCUS = [0, 1 * CELLZ];
 var HERO = { pos: [FOCUS[0] + 2.5, 1.0, FOCUS[1] + 0.74], tgt: [FOCUS[0] + 2.19, 0.8, FOCUS[1] + 0.34] };
 var CELLV = { pos: [FOCUS[0] + 3.9, 2.9, FOCUS[1] + 5.4], tgt: [FOCUS[0] - 0.9, 0.9, FOCUS[1] + 0.2] };
+
+/* the line renderer, for other blueprint scenes (js/plano.js); frame() keeps the line width in pixels */
+D.BP = { mat: mat, part: part, box: box, cyl: cyl, fat: fat, shader: shader, LINE: LINE, LINEAI: LINEAI, HULL: HULL, BPBG: BPBG,
+  lineMat: function (col, op) { return shader(LINE_VS, col, op, THREE.DoubleSide); },
+  frame: function () { D.renderer.getDrawingBufferSize(RES.value); LW.value = 2.4 * RES.value.y / 1080; } };
 
 D.scene('fabrica', {
   build: function (g) {

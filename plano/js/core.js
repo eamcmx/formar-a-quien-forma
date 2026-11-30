@@ -159,25 +159,30 @@ slides.forEach(function (s, i) {
   var declared = s.dataset.steps ? +s.dataset.steps : 0;
   s.nSteps = Math.max(mx + 1, declared || 1);
 });
-function applySteps(s, k) {
+function applySteps(s, k, how) {
+  var pk = s.dataset.k != null && s.classList.contains('cur') ? +s.dataset.k : -1;
   s.querySelectorAll('[data-step]').forEach(function (e) {
     var on = k >= +e.dataset.step && (e.dataset.until == null || k <= +e.dataset.until);
     e.classList.toggle('on', on);
   });
   s.dataset.k = k;
+  /* blueprint version: js/trazo.js draws what just appeared, stroke by stroke; it needs to know whether to animate */
+  document.dispatchEvent(new CustomEvent('deck:steps', { detail: { s: s, k: k, prev: pk, instant: !!(how && how.instant) } }));
 }
 var dip = document.getElementById('dip');
 function sceneOf(i) { return slides[i] ? slides[i].dataset.scene || null : null; }
 D.go = function (i, k, instant) {
   i = clamp(i, 0, slides.length - 1); k = clamp(k || 0, 0, slides[i].nSteps - 1);
   var prev = cur, prevScene = curScene, nextScene = sceneOf(i);
+  var backward = prev > i || (prev === i && k < step);   /* going back lands on the finished state */
   var changeScene = nextScene !== prevScene;
   var doIt = function () {
     if (prev !== i) {
       if (prev >= 0) slides[prev].classList.remove('cur');
       slides[i].classList.add('cur');
     }
-    cur = i; step = k; applySteps(slides[i], k);
+    if (prev !== i) delete slides[i].dataset.k;
+    cur = i; step = k; applySteps(slides[i], k, { instant: !!instant || D.STATIC || backward });
     if (changeScene) {
       if (prevScene && D.scenes[prevScene]) { D.scenes[prevScene].g.visible = false; if (D.scenes[prevScene].exit) D.scenes[prevScene].exit(); }
       curScene = nextScene;

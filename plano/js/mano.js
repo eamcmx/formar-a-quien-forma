@@ -107,10 +107,16 @@ function hand(svg, el, seed) {
   if (!out.length || total < 12) return;
   /* filled arrowheads and other small marks stay crisp */
   if (filled && total < 60) return;
-  var np = document.createElementNS(NS, 'path');
-  for (var i = 0; i < el.attributes.length; i++) { var at = el.attributes[i]; if (GEOM.indexOf(at.name) < 0) np.setAttribute(at.name, at.value); }
-  np.setAttribute('d', out.join(' '));
-  el.parentNode.replaceChild(np, el);
+  /* a filled shape keeps one closed outline (the fill needs it); an open drawing becomes one path per stroke, so the
+     drawing hand (trazo.js) can draw them one after another and stay on the line it is drawing */
+  var pieces = filled ? [out.join(' ')] : out, parent = el.parentNode, next = el.nextSibling;
+  pieces.forEach(function (d, j) {
+    var np = document.createElementNS(NS, 'path');
+    for (var i = 0; i < el.attributes.length; i++) { var at = el.attributes[i]; if (GEOM.indexOf(at.name) < 0) np.setAttribute(at.name, at.value); }
+    np.setAttribute('d', d);
+    parent.insertBefore(np, next);
+  });
+  parent.removeChild(el);
 }
 function run() {
   var n = 0;

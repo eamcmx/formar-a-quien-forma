@@ -142,3 +142,8 @@ section.shade-left::before { background: none; }
 .sw.anil { background: repeating-linear-gradient(45deg, #f1f4f8 0 2px, transparent 2px 7px) !important; border: 1.5px solid #f1f4f8; }
 .sw.rosa { background: repeating-linear-gradient(-45deg, #eec46a 0 2px, transparent 2px 6px) !important; border: 1.5px solid #eec46a; }
 .dwg tspan.b { fill: #eec46a; }
+
+/* trazo.js draws the drawings stroke by stroke: no slide-in or fade for their groups, no CSS dash transition */
+.dwg [data-step], .dwg[data-step] { transform: none !important; transition: none !important; }
+.dwg .draw { transition: none !important; }
+.trazo-pen { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; overflow: visible; z-index: 4; }
