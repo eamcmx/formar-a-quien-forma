@@ -107,6 +107,12 @@ aside textarea { font-size: 16px; }
   function orig(s) { return { clicks: s.clicks, hacer: s.hacer, fuente: s.fuente }; }
   function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   function copy(o) { return JSON.parse(JSON.stringify(o)); }
+  /* an edit the script now says word for word (its changes were applied and republished) is no longer an edit */
+  (function () {
+    var dropped = 0;
+    S.forEach(function (s) { var e = store[s.id]; if (e && same({ clicks: e.clicks, hacer: e.hacer, fuente: e.fuente }, orig(s))) { delete store[s.id]; dropped++; } });
+    if (dropped) persist();
+  })();
   function get(i) {
     var s = S[i], e = store[s.id];
     if (!e) return { s: s, clicks: s.clicks, hacer: s.hacer, fuente: s.fuente, edited: false, stale: false };
